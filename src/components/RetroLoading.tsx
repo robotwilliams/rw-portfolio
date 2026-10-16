@@ -3,22 +3,31 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { RetroLoadingProps } from "@/types";
 
-// Get responsive height for loading window
+// Height that fits the real viewport, including short cover displays.
 const getLoadingHeight = () => {
   if (typeof window === "undefined") return "400px";
   const screenWidth = window.innerWidth;
   const screenHeight = window.innerHeight;
+  const titlebar = 40;
+  const frame = 24;
+  const max = Math.max(120, screenHeight - titlebar - frame);
 
-  if (screenWidth <= 360) {
-    return `${Math.min(screenHeight * 0.5, 300)}px`;
-  } else if (screenWidth <= 480) {
-    return `${Math.min(screenHeight * 0.55, 350)}px`;
-  } else if (screenWidth <= 600) {
-    return `${Math.min(screenHeight * 0.6, 380)}px`;
-  } else if (screenWidth <= 768) {
-    return `${Math.min(screenHeight * 0.65, 400)}px`;
+  if (screenHeight <= 420) {
+    return `${Math.floor(max * 0.92)}px`;
   }
-  return "400px";
+  if (screenWidth <= 360) {
+    return `${Math.min(Math.floor(max * 0.62), 260)}px`;
+  }
+  if (screenWidth <= 480) {
+    return `${Math.min(Math.floor(max * 0.65), 300)}px`;
+  }
+  if (screenWidth <= 600) {
+    return `${Math.min(Math.floor(max * 0.68), 340)}px`;
+  }
+  if (screenWidth <= 768) {
+    return `${Math.min(Math.floor(max * 0.7), 380)}px`;
+  }
+  return `${Math.min(400, max)}px`;
 };
 
 function subscribeToResize(onStoreChange: () => void) {
@@ -49,18 +58,15 @@ export default function RetroLoading({
   const textRef = useRef<HTMLDivElement>(null);
   const spinnerChars = ["|", "/", "-", "\\"];
 
-  // Store random max dots for each message to create variety
   const maxDotsPerMessage = useRef<{ [index: number]: number }>({});
 
   function getMaxDots(index: number) {
     if (!maxDotsPerMessage.current[index]) {
-      // Random between 3 and 7 for variety
       maxDotsPerMessage.current[index] = Math.floor(Math.random() * 5) + 3;
     }
     return maxDotsPerMessage.current[index];
   }
 
-  // Main message progression timer
   useEffect(() => {
     const messageInterval = setInterval(() => {
       setCurrentMessageIndex((prev) => {
@@ -80,7 +86,6 @@ export default function RetroLoading({
     return () => clearInterval(messageInterval);
   }, [messages, duration, onComplete]);
 
-  // Spinner animation for visual feedback
   useEffect(() => {
     const spinnerInterval = setInterval(() => {
       setSpinnerChar((prev) => (prev + 1) % spinnerChars.length);
@@ -88,19 +93,16 @@ export default function RetroLoading({
     return () => clearInterval(spinnerInterval);
   }, [spinnerChars.length]);
 
-  // Animated dots that appear gradually for each message
   useEffect(() => {
     const dotsInterval = setInterval(() => {
       setDotCounts((prev) => {
         const newCounts = { ...prev };
 
-        // For each visible message with dots
         for (let i = 0; i <= currentMessageIndex; i++) {
           if (messages[i].includes("{{dots}}")) {
             const currentCount = newCounts[i] || 0;
             const maxDots = getMaxDots(i);
 
-            // Add one dot if not at max yet
             if (currentCount < maxDots) {
               newCounts[i] = currentCount + 1;
             }
@@ -109,12 +111,11 @@ export default function RetroLoading({
 
         return newCounts;
       });
-    }, 40); // Faster dot animation
+    }, 40);
 
     return () => clearInterval(dotsInterval);
   }, [currentMessageIndex, messages]);
 
-  // Auto-scroll to bottom when new messages appear
   useEffect(() => {
     if (textRef.current) {
       textRef.current.scrollTop = textRef.current.scrollHeight;
@@ -125,14 +126,11 @@ export default function RetroLoading({
     return null;
   }
 
-  // Helper to render message with animated dots
   function renderMessage(message: string, index: number) {
-    // Replace spinner
     const html = message.replace(
       /<span class="spinning-indicator"[^>]*><\/span>/g,
       spinnerChars[spinnerChar]
     );
-    // Split on {{dots}} token
     const parts = html.split("{{dots}}");
     if (parts.length === 1) {
       return <span dangerouslySetInnerHTML={{ __html: html }} />;
@@ -153,22 +151,20 @@ export default function RetroLoading({
   }
 
   return (
-    <div className="retro-window">
-      {/* Window Title Bar */}
+    <div className="retro-window loading-boot-window">
       <div className="window-titlebar">
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium">robotOS.ini startup</span>
         </div>
       </div>
 
-      {/* Window Content */}
       <div
         className="window-content loading-window-content"
         style={{
           height: loadingHeight,
           padding: "6px",
           paddingTop: "16px",
-          paddingBottom: "6px"
+          paddingBottom: "6px",
         }}
       >
         <div className="retro-loading-text" ref={textRef}>

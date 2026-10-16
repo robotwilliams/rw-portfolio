@@ -28,7 +28,7 @@ function readScreen(): { width: number; height: number } {
 export function getViewportLimits(screenWidth: number, screenHeight: number): WindowSize {
   return {
     width: Math.max(220, screenWidth - VIEWPORT_GUTTER * 2),
-    height: Math.max(160, screenHeight - TASKBAR_RESERVE),
+    height: Math.max(140, screenHeight - TASKBAR_RESERVE),
   };
 }
 
@@ -65,7 +65,7 @@ export function clampWindowPosition(
 /**
  * Preferred window size for the current screen.
  * Large desktops keep the original sizes. Short screens, including a phone
- * turned sideways, are capped so the window cannot hang off the bottom.
+ * turned sideways or a fold cover display, are capped to the real viewport.
  */
 export function getResponsiveWindowSize(
   screenWidth?: number,
@@ -74,38 +74,46 @@ export function getResponsiveWindowSize(
   const screen = readScreen();
   const width = screenWidth ?? screen.width;
   const height = screenHeight ?? screen.height;
-  const availableHeight = height - 60 - 20;
+  const availableHeight = Math.max(140, height - TASKBAR_RESERVE);
+  const limits = getViewportLimits(width, height);
 
   let preferred: WindowSize;
 
+  // Cover displays and landscape phones. Fit the real short side first.
+  if (height <= 480) {
+    preferred = {
+      width: Math.min(limits.width, width <= 600 ? width - VIEWPORT_GUTTER * 2 : Math.floor(BASE_WIDTH * 0.75)),
+      height: Math.floor(availableHeight * 0.94),
+    };
+    return fitToViewport(preferred, width, height);
+  }
+
   if (width <= 360) {
     preferred = {
-      width: 280,
-      height: Math.max(400, Math.min(availableHeight * 0.85, availableHeight)),
+      width: Math.min(300, limits.width),
+      height: Math.floor(availableHeight * 0.88),
     };
   } else if (width <= 480) {
     preferred = {
-      width: 320,
-      height: Math.max(450, Math.min(availableHeight * 0.85, availableHeight)),
+      width: Math.min(340, limits.width),
+      height: Math.floor(availableHeight * 0.88),
     };
   } else if (width <= 600) {
     preferred = {
-      width: 400,
-      height: Math.max(500, Math.min(availableHeight * 0.85, availableHeight)),
+      width: Math.min(400, limits.width),
+      height: Math.floor(availableHeight * 0.86),
     };
   } else if (width <= 768) {
     const widthScale = Math.max(0.6, width / 768);
-    const targetHeight = Math.floor(availableHeight * 0.8);
     preferred = {
       width: Math.floor(BASE_WIDTH * widthScale),
-      height: Math.max(500, targetHeight),
+      height: Math.floor(availableHeight * 0.82),
     };
   } else if (width <= 1024) {
     const widthScale = Math.max(0.75, width / 1024);
-    const targetHeight = Math.floor(availableHeight * 0.75);
     preferred = {
       width: Math.floor(BASE_WIDTH * widthScale),
-      height: Math.max(550, targetHeight),
+      height: Math.min(BASE_HEIGHT, Math.floor(availableHeight * 0.78)),
     };
   } else if (width < 1200) {
     const scale = Math.max(0.7, width / 1200);
