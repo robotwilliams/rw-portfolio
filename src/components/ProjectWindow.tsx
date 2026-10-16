@@ -20,7 +20,7 @@
  * stacking behavior.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import PageLayout, {
   ContentSection,
@@ -32,6 +32,7 @@ import PageLayout, {
 import ProjectImageGallery from "./ProjectImageGallery";
 import WindowLoader from "./WindowLoader";
 
+import { clampWindowPosition, getResponsiveWindowSize, getViewportLimits } from "@/lib/window-layout";
 import { ProjectWindowProps } from "@/types";
 
 export default function ProjectWindow({
@@ -43,7 +44,11 @@ export default function ProjectWindow({
   onMove,
 }: ProjectWindowProps) {
   const [htmlContent, setHtmlContent] = useState<string>("");
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [loading, setLoading] = useState(true);
   // const [isHovered, setIsHovered] = useState(false);
   const [position, setPosition] = useState(() => {
@@ -51,59 +56,6 @@ export default function ProjectWindow({
     if (externalPosition) {
       return externalPosition;
     }
-
-    // Use exact same size and positioning as work window
-    const getResponsiveWindowSize = () => {
-      const screenWidth = window.innerWidth;
-
-      const baseWidth = 850;
-      const baseHeight = 550; // Reduced from 650 to 550
-
-      // Mobile-first responsive design with more height for mobile
-      if (screenWidth <= 360) {
-        // Extra small mobile - more height
-        return {
-          width: 280,
-          height: 400, // Increased from 240
-        };
-      } else if (screenWidth <= 480) {
-        // Small mobile - more height
-        return {
-          width: 320,
-          height: 450, // Increased from 280
-        };
-      } else if (screenWidth <= 600) {
-        // Mobile - more height
-        return {
-          width: 400,
-          height: 500, // Increased from 350
-        };
-      } else if (screenWidth <= 768) {
-        // Tablet
-        const scale = Math.max(0.6, screenWidth / 768);
-        return {
-          width: Math.floor(baseWidth * scale),
-          height: Math.floor(baseHeight * scale),
-        };
-      } else if (screenWidth < 1200) {
-        // Small desktop
-        const scale = Math.max(0.7, screenWidth / 1200);
-        return {
-          width: Math.floor(baseWidth * scale),
-          height: Math.floor(baseHeight * scale),
-        };
-      }
-
-      // Scale up on extra large screens
-      if (screenWidth >= 1400) {
-        const scale = Math.min(1.4, screenWidth / 1400);
-        return {
-          width: Math.floor(baseWidth * scale),
-          height: Math.floor(baseHeight * scale),
-        };
-      }
-      return { width: baseWidth, height: baseHeight };
-    };
 
     const windowSize = getResponsiveWindowSize();
     const cascadeOffset = 35;
@@ -126,110 +78,15 @@ export default function ProjectWindow({
     };
   });
 
-  const [windowSize, setWindowSize] = useState(() => {
-    const screenWidth = window.innerWidth;
-    const baseWidth = 850;
-    const baseHeight = 550; // Reduced from 650 to 550
-
-    // Mobile-first responsive design with more height for mobile
-    if (screenWidth <= 360) {
-      // Extra small mobile - more height
-      return {
-        width: 280,
-        height: 400, // Increased from 240
-      };
-    } else if (screenWidth <= 480) {
-      // Small mobile - more height
-      return {
-        width: 320,
-        height: 450, // Increased from 280
-      };
-    } else if (screenWidth <= 600) {
-      // Mobile - more height
-      return {
-        width: 400,
-        height: 500, // Increased from 350
-      };
-    } else if (screenWidth <= 768) {
-      // Tablet
-      const scale = Math.max(0.6, screenWidth / 768);
-      return {
-        width: Math.floor(baseWidth * scale),
-        height: Math.floor(baseHeight * scale),
-      };
-    } else if (screenWidth < 1200) {
-      // Small desktop
-      const scale = Math.max(0.7, screenWidth / 1200);
-      return {
-        width: Math.floor(baseWidth * scale),
-        height: Math.floor(baseHeight * scale),
-      };
-    }
-    return { width: baseWidth, height: baseHeight };
-  });
+  const [windowSize, setWindowSize] = useState(() => getResponsiveWindowSize());
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [isResizing, setIsResizing] = useState(false);
   const [resizeStart, setResizeStart] = useState({ x: 0, y: 0, width: 0, height: 0 });
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // Handle window resize to keep window responsive
   useEffect(() => {
     const handleWindowResize = () => {
-      const getResponsiveWindowSize = () => {
-        const screenWidth = window.innerWidth;
-        const baseWidth = 850;
-        const baseHeight = 550; // Reduced from 600 to 550
-
-        // Mobile-first responsive design with more height for mobile
-        if (screenWidth <= 360) {
-          // Extra small mobile - more height
-          return {
-            width: 280,
-            height: 400, // Increased from 240
-          };
-        } else if (screenWidth <= 480) {
-          // Small mobile - more height
-          return {
-            width: 320,
-            height: 450, // Increased from 280
-          };
-        } else if (screenWidth <= 600) {
-          // Mobile - more height
-          return {
-            width: 400,
-            height: 500, // Increased from 350
-          };
-        } else if (screenWidth <= 768) {
-          // Tablet
-          const scale = Math.max(0.6, screenWidth / 768);
-          return {
-            width: Math.floor(baseWidth * scale),
-            height: Math.floor(baseHeight * scale),
-          };
-        } else if (screenWidth < 1200) {
-          // Small desktop
-          const scale = Math.max(0.7, screenWidth / 1200);
-          return {
-            width: Math.floor(baseWidth * scale),
-            height: Math.floor(baseHeight * scale),
-          };
-        }
-
-        // Scale up on extra large screens
-        if (screenWidth >= 1400) {
-          const scale = Math.min(1.4, screenWidth / 1400);
-          return {
-            width: Math.floor(baseWidth * scale),
-            height: Math.floor(baseHeight * scale),
-          };
-        }
-        return { width: baseWidth, height: baseHeight };
-      };
-
       const newWindowSize = getResponsiveWindowSize();
       setWindowSize(newWindowSize);
 
@@ -257,53 +114,49 @@ export default function ProjectWindow({
   }, []);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
       if (isDragging) {
-        const newX = e.clientX - dragOffset.x;
-        const newY = e.clientY - dragOffset.y;
+        const nextPosition = clampWindowPosition(
+          e.clientX - dragOffset.x,
+          e.clientY - dragOffset.y,
+          windowSize,
+          window.innerWidth,
+          window.innerHeight,
+        );
 
-        // Constrain to viewport bounds
-        const maxX = Math.max(0, window.innerWidth - windowSize.width - 20);
-        const maxY = Math.max(0, window.innerHeight - windowSize.height - 80);
-
-        const constrainedX = Math.min(Math.max(0, newX), maxX);
-        const constrainedY = Math.min(Math.max(0, newY), maxY);
-
-        setPosition({ x: constrainedX, y: constrainedY });
-        onMove?.(constrainedX, constrainedY);
+        setPosition(nextPosition);
+        onMove?.(nextPosition.x, nextPosition.y);
       } else if (isResizing) {
         const deltaX = e.clientX - resizeStart.x;
         const deltaY = e.clientY - resizeStart.y;
+        const limits = getViewportLimits(window.innerWidth, window.innerHeight);
+        const maxWidth = Math.max(220, Math.min(limits.width, window.innerWidth - position.x - 16));
+        const maxHeight = Math.max(160, Math.min(limits.height, window.innerHeight - position.y - 72));
 
-        const newWidth = Math.max(300, resizeStart.width + deltaX);
-        const newHeight = Math.max(200, resizeStart.height + deltaY);
-
-        // Constrain to viewport bounds
-        const maxWidth = window.innerWidth - position.x - 20;
-        const maxHeight = window.innerHeight - position.y - 80;
-
-        const constrainedWidth = Math.min(newWidth, maxWidth);
-        const constrainedHeight = Math.min(newHeight, maxHeight);
-
-        setWindowSize({ width: constrainedWidth, height: constrainedHeight });
+        setWindowSize({
+          width: Math.min(Math.max(220, resizeStart.width + deltaX), maxWidth),
+          height: Math.min(Math.max(160, resizeStart.height + deltaY), maxHeight),
+        });
       }
     };
 
-    const handleMouseUp = () => {
+    const handlePointerUp = () => {
       setIsDragging(false);
       setIsResizing(false);
     };
 
     if (isDragging || isResizing) {
-      document.addEventListener("mousemove", handleMouseMove);
-      document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener("pointermove", handlePointerMove);
+      document.addEventListener("pointerup", handlePointerUp);
+      document.addEventListener("pointercancel", handlePointerUp);
     }
 
     return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("pointerup", handlePointerUp);
+      document.removeEventListener("pointercancel", handlePointerUp);
     };
-  }, [isDragging, dragOffset, isResizing, resizeStart, windowSize.width, windowSize.height, position.x, position.y, onMove]);
+  }, [isDragging, dragOffset, isResizing, resizeStart, windowSize, position.x, position.y, onMove]);
 
   useEffect(() => {
     const convertMarkdown = async () => {
@@ -332,8 +185,25 @@ export default function ProjectWindow({
     convertMarkdown();
   }, [project.content]);
 
-  const startDrag = (e: React.MouseEvent) => {
+  const capturePointer = (e: React.PointerEvent<HTMLElement>) => {
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Synthetic events have no active pointer. Document listeners still run.
+    }
+  };
+
+  const startDrag = (e: React.PointerEvent<HTMLElement>) => {
+    const target = e.target;
+    if (target instanceof Element && target.closest("button")) {
+      return;
+    }
+    if (e.pointerType === "mouse" && e.button !== 0) {
+      return;
+    }
+
     e.preventDefault();
+    capturePointer(e);
     setIsDragging(true);
     setDragOffset({
       x: e.clientX - position.x,
@@ -341,9 +211,14 @@ export default function ProjectWindow({
     });
   };
 
-  const startResize = (e: React.MouseEvent) => {
+  const startResize = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) {
+      return;
+    }
+
     e.preventDefault();
     e.stopPropagation();
+    capturePointer(e);
     setIsResizing(true);
     setResizeStart({
       x: e.clientX,
@@ -374,7 +249,7 @@ export default function ProjectWindow({
         {/* Window Titlebar */}
         <div
           className={`window-titlebar cursor-move ${isActive ? "active" : ""}`}
-          onMouseDown={(e) => {
+          onPointerDown={(e) => {
             startDrag(e);
             if (onActivate) {
               onActivate();
@@ -417,7 +292,7 @@ export default function ProjectWindow({
         </div>
         {/* Window Content */}
         <div
-          className="window-content h-full relative"
+          className="window-content relative"
           style={{ overflow: loading ? 'hidden' : 'auto' }}
         >
           {/* Loader Overlay */}
@@ -505,8 +380,8 @@ export default function ProjectWindow({
 
         {/* Resize Handle - Windows 11 style */}
         <div
-          className="cursor-se-resize"
-          onMouseDown={startResize}
+          className="window-resize-handle cursor-se-resize"
+          onPointerDown={startResize}
           style={{
             position: "absolute",
             bottom: "0",

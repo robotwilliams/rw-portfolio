@@ -2,10 +2,15 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import WindowContent from "./WindowContent";
 import WindowLoader from "./WindowLoader";
 
+import {
+  clampWindowPosition,
+  getResponsiveWindowSize,
+  getViewportLimits,
+} from "@/lib/window-layout";
 import { Window } from "@/types";
 
 // Returns the right icon path based on nav item name
@@ -72,9 +77,12 @@ export default function RetroDesktop() {
 
   // Utility refs and state
   const initializedWindows = useRef<Set<string>>(new Set());
-  const [hasMounted, setHasMounted] = useState(false);
+  const hasMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [timeBasedGradient, setTimeBasedGradient] = useState("");
 
   // Background gradient changes based on time of day
   const getTimeBasedGradient = (hour: number) => {
@@ -93,6 +101,9 @@ export default function RetroDesktop() {
     }
   };
 
+  const timeBasedGradient = hasMounted
+    ? getTimeBasedGradient(currentTime.getHours())
+    : "";
 
   // Main nav items that show up as desktop icons
   const navigation = useMemo(() => [
@@ -100,74 +111,6 @@ export default function RetroDesktop() {
     { name: "Work", href: "/work", icon: "folder" },
     { name: "Contact", href: "/contact", icon: "contact" },
   ], []);
-
-  // Calculates window size based on screen - smaller screens get smaller windows
-  const getResponsiveWindowSize = () => {
-    const screenWidth = window.innerWidth;
-    const screenHeight = window.innerHeight;
-    const taskbarHeight = 60; // Account for taskbar
-    const availableHeight = screenHeight - taskbarHeight - 20; // Minimal margin for mobile/tablet
-
-    // Base sizes for large screens (desktop - keep original)
-    const baseWidth = 850;
-    const baseHeight = 550;
-
-    // Mobile and tablet: Use much more of the available height
-    if (screenWidth <= 360) {
-      // Extra small mobile - fill most of height
-      return {
-        width: 280,
-        height: Math.max(400, Math.min(availableHeight * 0.85, availableHeight)),
-      };
-    } else if (screenWidth <= 480) {
-      // Small mobile - fill most of height
-      return {
-        width: 320,
-        height: Math.max(450, Math.min(availableHeight * 0.85, availableHeight)),
-      };
-    } else if (screenWidth <= 600) {
-      // Mobile - fill most of height
-      return {
-        width: 400,
-        height: Math.max(500, Math.min(availableHeight * 0.85, availableHeight)),
-      };
-    } else if (screenWidth <= 768) {
-      // Tablet portrait - use 80% of available height
-      const widthScale = Math.max(0.6, screenWidth / 768);
-      const targetHeight = Math.floor(availableHeight * 0.8);
-      return {
-        width: Math.floor(baseWidth * widthScale),
-        height: Math.max(500, targetHeight),
-      };
-    } else if (screenWidth <= 1024) {
-      // Tablet landscape - use 75% of available height
-      const widthScale = Math.max(0.75, screenWidth / 1024);
-      const targetHeight = Math.floor(availableHeight * 0.75);
-      return {
-        width: Math.floor(baseWidth * widthScale),
-        height: Math.max(550, targetHeight),
-      };
-    } else if (screenWidth < 1200) {
-      // Small desktop - keep original behavior (don't change)
-      const scale = Math.max(0.7, screenWidth / 1200);
-      return {
-        width: Math.floor(baseWidth * scale),
-        height: Math.floor(baseHeight * scale),
-      };
-    }
-
-    // Desktop and larger - keep original behavior (don't change)
-    if (screenWidth >= 1400) {
-      const scale = Math.min(1.4, screenWidth / 1400);
-      return {
-        width: Math.floor(baseWidth * scale),
-        height: Math.floor(baseHeight * scale),
-      };
-    }
-
-    // Default desktop - keep original (don't change)
-    return { width: baseWidth, height: baseHeight };
-  };
 
   // Cascades new windows diagonally like old Windows - each one offset from the last
   const getCascadingPosition = useCallback(() => {
@@ -268,63 +211,47 @@ export default function RetroDesktop() {
     }
   }, [systemTrayMenuOpen]);
 
-  // Handles mouse move for dragging and resizing windows
+  // Handles pointer move for dragging and resizing windows. Pointer events
+  // cover a mouse, a finger, and a pen.
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
       if (draggedWindow) {
-        // Update window position during drag with bounds checking
         const newX = e.clientX - dragOffset.x;
         const newY = e.clientY - dragOffset.y;
 
-        // Get the window being dragged
         const draggedWin = windows.find((w) => w.id === draggedWindow);
         if (draggedWin) {
-          const taskbarHeight = 60;
-          const availableHeight = window.innerHeight - taskbarHeight;
-          const maxX = Math.max(
-            0,
-            window.innerWidth - draggedWin.size.width - 20
+          const position = clampWindowPosition(
+            newX,
+            newY,
+            draggedWin.size,
+            window.innerWidth,
+            window.innerHeight,
           );
-          const maxY = Math.max(
-            0,
-            availableHeight - draggedWin.size.height - 20
-          );
-
-          const constrainedX = Math.min(Math.max(0, newX), maxX);
-          const constrainedY = Math.min(Math.max(0, newY), maxY);
 
           setWindows((prev) =>
             prev.map((w) =>
               w.id === draggedWindow
                 ? {
                   ...w,
-                  position: {
-                    x: constrainedX,
-                    y: constrainedY,
-                  },
+                  position,
                 }
                 : w
             )
           );
         }
       } else if (resizingWindow) {
-        // Update window size during resize with bounds checking
         const deltaX = e.clientX - resizeStart.x;
         const deltaY = e.clientY - resizeStart.y;
         const responsiveSize = getResponsiveWindowSize();
-        const minWidth = Math.max(350, responsiveSize.width * 0.5);
-        const minHeight = Math.max(250, responsiveSize.height * 0.5);
+        const limits = getViewportLimits(window.innerWidth, window.innerHeight);
+        const minWidth = Math.min(limits.width, Math.max(220, responsiveSize.width * 0.5));
+        const minHeight = Math.min(limits.height, Math.max(160, responsiveSize.height * 0.5));
         const newWidth = Math.max(minWidth, resizeStart.width + deltaX);
         const newHeight = Math.max(minHeight, resizeStart.height + deltaY);
 
-        // Constrain maximum size to viewport (accounting for taskbar)
-        const taskbarHeight = 60;
-        const availableHeight = window.innerHeight - taskbarHeight;
-        const maxWidth = window.innerWidth - 40;
-        const maxHeight = availableHeight - 40;
-
-        const constrainedWidth = Math.min(newWidth, maxWidth);
-        const constrainedHeight = Math.min(newHeight, maxHeight);
+        const constrainedWidth = Math.min(newWidth, limits.width);
+        const constrainedHeight = Math.min(newHeight, limits.height);
 
         setWindows((prev) =>
           prev.map((w) =>
@@ -339,18 +266,19 @@ export default function RetroDesktop() {
       }
     };
 
-    const handleMouseUp = () => {
-      // End drag and resize operations
+    const handlePointerUp = () => {
       setDraggedWindow(null);
       setResizingWindow(null);
     };
 
     if (draggedWindow || resizingWindow) {
-      document.addEventListener("mousemove", handleMouseMove);
-      document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener("pointermove", handlePointerMove);
+      document.addEventListener("pointerup", handlePointerUp);
+      document.addEventListener("pointercancel", handlePointerUp);
       return () => {
-        document.removeEventListener("mousemove", handleMouseMove);
-        document.removeEventListener("mouseup", handleMouseUp);
+        document.removeEventListener("pointermove", handlePointerMove);
+        document.removeEventListener("pointerup", handlePointerUp);
+        document.removeEventListener("pointercancel", handlePointerUp);
       };
     }
   }, [draggedWindow, dragOffset, resizingWindow, resizeStart, windows]);
@@ -435,32 +363,54 @@ export default function RetroDesktop() {
     );
   };
 
-  // Starts dragging a window - tracks mouse offset from window position
-  const startDrag = (e: React.MouseEvent, windowId: string) => {
+  const capturePointer = (e: React.PointerEvent<HTMLElement>) => {
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // The pointer is not active for synthetic events. Document listeners still run.
+    }
+  };
+
+  // Starts dragging a window. Buttons in the titlebar keep their own taps.
+  const startDrag = (e: React.PointerEvent<HTMLElement>, windowId: string) => {
+    const target = e.target;
+    if (target instanceof Element && target.closest("button")) {
+      return;
+    }
+    if (e.pointerType === "mouse" && e.button !== 0) {
+      return;
+    }
+
     e.preventDefault();
-    const window = windows.find((w) => w.id === windowId);
-    if (window) {
+    const desktopWindow = windows.find((w) => w.id === windowId);
+    if (desktopWindow) {
+      capturePointer(e);
       setDraggedWindow(windowId);
       setDragOffset({
-        x: e.clientX - window.position.x,
-        y: e.clientY - window.position.y,
+        x: e.clientX - desktopWindow.position.x,
+        y: e.clientY - desktopWindow.position.y,
       });
       bringToFront(windowId);
     }
   };
 
-  // Starts resizing a window - tracks initial size and mouse position
-  const startResize = (e: React.MouseEvent, windowId: string) => {
+  // Starts resizing a window from the corner handle.
+  const startResize = (e: React.PointerEvent<HTMLElement>, windowId: string) => {
+    if (e.pointerType === "mouse" && e.button !== 0) {
+      return;
+    }
+
     e.preventDefault();
     e.stopPropagation();
-    const window = windows.find((w) => w.id === windowId);
-    if (window) {
+    const desktopWindow = windows.find((w) => w.id === windowId);
+    if (desktopWindow) {
+      capturePointer(e);
       setResizingWindow(windowId);
       setResizeStart({
         x: e.clientX,
         y: e.clientY,
-        width: window.size.width,
-        height: window.size.height,
+        width: desktopWindow.size.width,
+        height: desktopWindow.size.height,
       });
       bringToFront(windowId);
     }
@@ -483,11 +433,6 @@ export default function RetroDesktop() {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [startMenuOpen]);
-
-  // Set mounted flag for client-side only stuff like clock
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
 
   // Keeps windows in bounds when screen resizes and recalculates positions
   useEffect(() => {
@@ -529,12 +474,6 @@ export default function RetroDesktop() {
     window.addEventListener("resize", handleWindowResize);
     return () => window.removeEventListener("resize", handleWindowResize);
   }, []);
-
-  // Update time-based gradient when time changes
-  useEffect(() => {
-    const hour = currentTime.getHours();
-    setTimeBasedGradient(getTimeBasedGradient(hour));
-  }, [currentTime]);
 
   return (
     <div
@@ -631,7 +570,7 @@ export default function RetroDesktop() {
           {/* Window Titlebar */}
           <header
             className="window-titlebar cursor-move"
-            onMouseDown={(e) => startDrag(e, window.id)}
+            onPointerDown={(e) => startDrag(e, window.id)}
             role="banner"
             aria-label={`${window.title} window titlebar`}
           >
@@ -668,7 +607,7 @@ export default function RetroDesktop() {
 
           {/* Window Content */}
           <div
-            className="window-content h-full relative"
+            className="window-content relative"
             style={{ overflow: windowLoading[window.id] ? 'hidden' : 'auto' }}
           >
             {/* Loader Overlay */}
@@ -682,8 +621,8 @@ export default function RetroDesktop() {
 
           {/* Resize Handle - Windows 11 style */}
           <div
-            className="cursor-se-resize"
-            onMouseDown={(e) => startResize(e, window.id)}
+            className="window-resize-handle cursor-se-resize"
+            onPointerDown={(e) => startResize(e, window.id)}
             style={{
               position: "absolute",
               bottom: "0",

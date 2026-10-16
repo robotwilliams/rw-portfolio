@@ -22,10 +22,11 @@ jest.mock("next/image", () => ({
   __esModule: true,
   default: (props) => {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img {...props} />;
+    return <img alt="" {...props} />;
   },
 }));
 
+if (typeof window !== "undefined") {
 // Mock window.matchMedia
 Object.defineProperty(window, "matchMedia", {
   writable: true,
@@ -66,28 +67,4 @@ global.IntersectionObserver = jest.fn().mockImplementation(() => ({
   disconnect: jest.fn(),
 }));
 
-// Mock Next.js Request and Response for API testing
-global.Request = class Request {
-  constructor(url, options = {}) {
-    this.url = url;
-    this.method = options.method || 'GET';
-    this.headers = new Map(Object.entries(options.headers || {}));
-    this.body = options.body;
-  }
-};
-
-global.Response = class Response {
-  constructor(body, options = {}) {
-    this.body = body;
-    this.status = options.status || 200;
-    this.headers = new Map(Object.entries(options.headers || {}));
-  }
-  
-  json() {
-    return Promise.resolve(JSON.parse(this.body));
-  }
-  
-  text() {
-    return Promise.resolve(this.body);
-  }
-};
+}

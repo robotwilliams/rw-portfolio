@@ -98,7 +98,7 @@ export function ContentSection({
   className = "",
   headingLevel = 2,
 }: ContentSectionProps) {
-  const HeadingTag = `h${headingLevel}` as keyof JSX.IntrinsicElements;
+  const HeadingTag = `h${headingLevel}` as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
   return (
     <div className={`content-section ${className}`}>

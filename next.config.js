@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Next 15.5 generates .next/types/validator.ts with wrong relative
+  // imports for src/app on this Windows path (missing the src/ segment).
+  typedRoutes: false,
+  agentRules: false,
   // Enable experimental features if needed
   // experimental: {
   //   turbo: {

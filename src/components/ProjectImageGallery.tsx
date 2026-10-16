@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { clampWindowPosition, getResponsiveWindowSize } from "@/lib/window-layout";
 
 /**
  * Project Image Gallery Component
@@ -46,62 +47,23 @@ function ImageWindow({ image, onClose, onMinimize, position, zIndex }: ImageWind
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [windowPosition, setWindowPosition] = useState(position);
 
-  // Calculate responsive window size - EXACT copy from ProjectWindow
-  const getResponsiveWindowSize = () => {
-    const screenWidth = window.innerWidth;
-    const baseWidth = 850;
-    const baseHeight = 550; // Reduced from 650 to 550
-
-    // Mobile-first responsive design with more height for mobile
-    if (screenWidth <= 360) {
-      // Extra small mobile - more height
-      return {
-        width: 280,
-        height: 400, // Increased from 240
-      };
-    } else if (screenWidth <= 480) {
-      // Small mobile - more height
-      return {
-        width: 320,
-        height: 450, // Increased from 280
-      };
-    } else if (screenWidth <= 600) {
-      // Mobile - more height
-      return {
-        width: 400,
-        height: 500, // Increased from 350
-      };
-    } else if (screenWidth <= 768) {
-      // Tablet
-      const scale = Math.max(0.6, screenWidth / 768);
-      return {
-        width: Math.floor(baseWidth * scale),
-        height: Math.floor(baseHeight * scale),
-      };
-    } else if (screenWidth < 1200) {
-      // Small desktop
-      const scale = Math.max(0.7, screenWidth / 1200);
-      return {
-        width: Math.floor(baseWidth * scale),
-        height: Math.floor(baseHeight * scale),
-      };
-    }
-
-    // Scale up on extra large screens
-    if (screenWidth >= 1400) {
-      const scale = Math.min(1.4, screenWidth / 1400);
-      return {
-        width: Math.floor(baseWidth * scale),
-        height: Math.floor(baseHeight * scale),
-      };
-    }
-    return { width: baseWidth, height: baseHeight };
-  };
-
   const windowSize = getResponsiveWindowSize();
 
-  const startDrag = (e: React.MouseEvent) => {
+  const startDrag = (e: React.PointerEvent<HTMLElement>) => {
+    const target = e.target;
+    if (target instanceof Element && target.closest("button")) {
+      return;
+    }
+    if (e.pointerType === "mouse" && e.button !== 0) {
+      return;
+    }
+
     e.preventDefault();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Synthetic events have no active pointer. Document listeners still run.
+    }
     setIsDragging(true);
     setDragOffset({
       x: e.clientX - windowPosition.x,
@@ -109,47 +71,48 @@ function ImageWindow({ image, onClose, onMinimize, position, zIndex }: ImageWind
     });
   };
 
-  const handleMouseMove = useCallback((e: MouseEvent) => {
+  const handlePointerMove = useCallback((e: PointerEvent) => {
     if (isDragging) {
-      const newX = e.clientX - dragOffset.x;
-      const newY = e.clientY - dragOffset.y;
-      // Constrain to viewport bounds - account for taskbar
-      const taskbarHeight = 80;
-      const availableHeight = window.innerHeight - taskbarHeight;
-      const maxX = Math.max(0, window.innerWidth - windowSize.width - 20);
-      const maxY = Math.max(0, availableHeight - windowSize.height);
-      const constrainedX = Math.min(Math.max(0, newX), maxX);
-      const constrainedY = Math.min(Math.max(0, newY), maxY);
-      setWindowPosition({ x: constrainedX, y: constrainedY });
+      setWindowPosition(clampWindowPosition(
+        e.clientX - dragOffset.x,
+        e.clientY - dragOffset.y,
+        windowSize,
+        window.innerWidth,
+        window.innerHeight,
+      ));
     }
-  }, [isDragging, dragOffset, windowSize.width, windowSize.height]);
+  }, [isDragging, dragOffset, windowSize]);
 
-  const handleMouseUp = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     setIsDragging(false);
   }, []);
 
   useEffect(() => {
     if (isDragging) {
-      document.addEventListener("mousemove", handleMouseMove);
-      document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener("pointermove", handlePointerMove);
+      document.addEventListener("pointerup", handlePointerUp);
+      document.addEventListener("pointercancel", handlePointerUp);
       return () => {
-        document.removeEventListener("mousemove", handleMouseMove);
-        document.removeEventListener("mouseup", handleMouseUp);
+        document.removeEventListener("pointermove", handlePointerMove);
+        document.removeEventListener("pointerup", handlePointerUp);
+        document.removeEventListener("pointercancel", handlePointerUp);
       };
     }
-  }, [isDragging, handleMouseMove, handleMouseUp]);
+  }, [isDragging, handlePointerMove, handlePointerUp]);
 
   // Keep window centered when screen resizes
   useEffect(() => {
     const handleWindowResize = () => {
       const newWindowSize = getResponsiveWindowSize();
-      const newX = Math.max(0, (window.innerWidth - newWindowSize.width) / 2);
-      const newY = Math.max(0, (window.innerHeight - newWindowSize.height - 80) / 2);
+      const centered = clampWindowPosition(
+        (window.innerWidth - newWindowSize.width) / 2,
+        (window.innerHeight - newWindowSize.height) / 2,
+        newWindowSize,
+        window.innerWidth,
+        window.innerHeight,
+      );
 
-      setWindowPosition({
-        x: Math.min(Math.max(0, newX), Math.max(0, window.innerWidth - newWindowSize.width - 20)),
-        y: Math.min(Math.max(0, newY), Math.max(0, window.innerHeight - newWindowSize.height - 80)),
-      });
+      setWindowPosition(centered);
     };
 
     window.addEventListener("resize", handleWindowResize);
@@ -163,19 +126,19 @@ function ImageWindow({ image, onClose, onMinimize, position, zIndex }: ImageWind
         left: windowPosition.x,
         top: windowPosition.y,
         width: windowSize.width,
-        height: windowSize.height + 40, // 40px for titlebar
+        height: windowSize.height,
         zIndex: zIndex,
-        maxWidth: '90vw',
-        maxHeight: '90vh',
-        minWidth: 320,
-        minHeight: 200,
-        overflow: 'hidden',
+        maxWidth: "calc(100vw - 16px)",
+        maxHeight: "calc(100dvh - 72px)",
+        minWidth: 0,
+        minHeight: 0,
+        overflow: "hidden",
       }}
     >
       {/* Window Titlebar */}
       <div
         className="window-titlebar cursor-move"
-        onMouseDown={startDrag}
+        onPointerDown={startDrag}
       >
         <div className="flex items-center space-x-2">
           <span>{image.alt}</span>
@@ -213,10 +176,10 @@ function ImageWindow({ image, onClose, onMinimize, position, zIndex }: ImageWind
       </div>
 
       {/* Window Content */}
-      <div className="window-content h-full relative overflow-hidden">
+      <div className="window-content relative overflow-hidden">
         <div className="w-full h-full flex items-center justify-center p-4">
           <Image
-            src={`${image.src}?v=${Date.now()}`}
+            src={image.src}
             alt={image.alt}
             width={image.width}
             height={image.height}
@@ -250,67 +213,14 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
     // Clear all existing windows first - same as project windows
     setOpenWindows({});
 
-    // Calculate responsive window size like project windows
-    const getResponsiveWindowSize = () => {
-      const screenWidth = window.innerWidth;
-      const baseWidth = 800;
-      const baseHeight = 600;
-
-      // Mobile-first responsive design
-      if (screenWidth <= 360) {
-        return {
-          width: 280,
-          height: 400,
-        };
-      } else if (screenWidth <= 480) {
-        return {
-          width: 320,
-          height: 450,
-        };
-      } else if (screenWidth <= 600) {
-        return {
-          width: 400,
-          height: 500,
-        };
-      } else if (screenWidth <= 768) {
-        const scale = Math.max(0.6, screenWidth / 768);
-        return {
-          width: Math.floor(baseWidth * scale),
-          height: Math.floor(baseHeight * scale),
-        };
-      } else if (screenWidth < 1200) {
-        const scale = Math.max(0.7, screenWidth / 1200);
-        return {
-          width: Math.floor(baseWidth * scale),
-          height: Math.floor(baseHeight * scale),
-        };
-      }
-
-      // Scale up on extra large screens
-      if (screenWidth >= 1400) {
-        const scale = Math.min(1.4, screenWidth / 1400);
-        return {
-          width: Math.floor(baseWidth * scale),
-          height: Math.floor(baseHeight * scale),
-        };
-      }
-      return { width: baseWidth, height: baseHeight };
-    };
-
     const windowSize = getResponsiveWindowSize();
-
-    // Always center the window - no cascade offset
-    const x = Math.max(0, (window.innerWidth - windowSize.width) / 2);
-    const y = Math.max(0, (window.innerHeight - windowSize.height - 80) / 2); // Account for taskbar
-
-    // Ensure window doesn't go off-screen (leave space for taskbar)
-    const maxX = Math.max(0, window.innerWidth - windowSize.width - 20);
-    const maxY = Math.max(0, window.innerHeight - windowSize.height - 80); // Taskbar height is ~52px, so leave 80px margin
-
-    const position = {
-      x: Math.min(Math.max(0, x), maxX),
-      y: Math.min(Math.max(0, y), maxY),
-    };
+    const position = clampWindowPosition(
+      (window.innerWidth - windowSize.width) / 2,
+      (window.innerHeight - windowSize.height) / 2,
+      windowSize,
+      window.innerWidth,
+      window.innerHeight,
+    );
 
     setOpenWindows(prev => ({
       ...prev,
@@ -343,30 +253,14 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
     <>
       {/* Masonry Gallery */}
       <div className={`project-image-gallery ${className}`}>
-        <div
-          className="grid gap-4"
-          style={{
-            gridTemplateColumns: "repeat(2, 1fr)",
-            gridTemplateRows: "auto auto",
-            gridTemplateAreas: `
-              "first second"
-              "third second"
-            `,
-            alignItems: "stretch",
-          }}
-        >
+        <div className="gallery-grid">
           {/* First image in first column */}
           <div
-            className="cursor-pointer hover:opacity-80 transition-opacity"
+            className="gallery-slot gallery-slot-first cursor-pointer hover:opacity-80 transition-opacity"
             onClick={() => openImageWindow(images[0], 0)}
-            style={{
-              gridArea: "first",
-              aspectRatio: "32/24",
-              overflow: "hidden",
-            }}
           >
             <Image
-              src={`${images[0].src}?v=${Date.now()}`}
+              src={images[0].src}
               alt={images[0].alt}
               width={images[0].width}
               height={images[0].height}
@@ -385,16 +279,11 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
           {/* Second image in second column (spans both rows) */}
           {images[1] && (
             <div
-              className="cursor-pointer hover:opacity-80 transition-opacity"
+              className="gallery-slot gallery-slot-second cursor-pointer hover:opacity-80 transition-opacity"
               onClick={() => openImageWindow(images[1], 1)}
-              style={{
-                gridArea: "second",
-                aspectRatio: "32/24",
-                overflow: "hidden",
-              }}
             >
               <Image
-                src={`${images[1].src}?v=${Date.now()}`}
+                src={images[1].src}
                 alt={images[1].alt}
                 width={images[1].width}
                 height={images[1].height}
@@ -414,16 +303,11 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
           {/* Third image (thumbnail) in first column, below first image */}
           {images[2] && (
             <div
-              className="cursor-pointer hover:opacity-80 transition-opacity"
+              className="gallery-slot gallery-slot-third cursor-pointer hover:opacity-80 transition-opacity"
               onClick={() => openImageWindow(images[2], 2)}
-              style={{
-                gridArea: "third",
-                aspectRatio: "32/24",
-                overflow: "hidden",
-              }}
             >
               <Image
-                src={`${images[2].src}?v=${Date.now()}`}
+                src={images[2].src}
                 alt={images[2].alt}
                 width={images[2].width}
                 height={images[2].height}
@@ -465,14 +349,41 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
           image-rendering: auto !important;
         }
 
-        @media (max-width: 768px) {
-          .project-image-gallery .grid {
-            grid-template-columns: 1fr;
-            grid-template-rows: auto auto auto;
-          }
+        .gallery-grid {
+          display: grid;
+          gap: 1rem;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-areas:
+            "first second"
+            "third second";
+          align-items: stretch;
+        }
 
-          .project-image-gallery .grid > div:nth-child(2) {
-            grid-row: span 1;
+        .gallery-slot {
+          aspect-ratio: 32 / 24;
+          overflow: hidden;
+          min-width: 0;
+        }
+
+        .gallery-slot-first {
+          grid-area: first;
+        }
+
+        .gallery-slot-second {
+          grid-area: second;
+        }
+
+        .gallery-slot-third {
+          grid-area: third;
+        }
+
+        @media (max-width: 768px) {
+          .gallery-grid {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+              "first"
+              "second"
+              "third";
           }
         }
 

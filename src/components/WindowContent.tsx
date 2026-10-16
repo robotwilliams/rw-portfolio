@@ -6,6 +6,7 @@ import PageLayout, {
   ContentSection,
   InfoCard,
 } from "./PageLayout";
+import { ContactPageBody } from "./ContactForm";
 import ProjectWindow from "./ProjectWindow";
 import VintageButton from "./VintageButton";
 
@@ -31,65 +32,60 @@ export default function WindowContent({ page }: WindowContentProps) {
   const [html, setHtml] = useState<string>("");
   const [otherPageError, setOtherPageError] = useState<string | null>(null);
 
-  // Fetch projects for work page
-  const loadWorkPage = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      // Add cache-busting to ensure fresh content after admin updates
-      const response = await fetch(`/api/content/projects?t=${Date.now()}`, {
-        cache: "no-store",
-      });
-      const result = await response.json();
-
+  const applyProjects = useCallback(
+    (result: { success: boolean; data: PortfolioProject[]; error?: string }) => {
       if (result.success) {
         setProjects(result.data);
+        setError(null);
       } else {
         setError(result.error || "Failed to fetch projects");
       }
-    } catch (err) {
-      setError("Failed to fetch projects");
-      if (process.env.NODE_ENV === "development") {
-        console.error("Error fetching projects:", err);
-      }
-    } finally {
       setLoading(false);
-    }
-  }, []);
+    },
+    []
+  );
 
-  // Fetch markdown content for other pages
-  const loadOtherPage = useCallback(async () => {
-    try {
-      setOtherPageError(null);
-
-      // Add cache-busting to ensure fresh content after admin updates
-      const response = await fetch(`/api/content/${page}?t=${Date.now()}`, {
-        cache: "no-store",
+  const loadProjects = useCallback(() => {
+    return fetch(`/api/content/projects?t=${Date.now()}`, { cache: "no-store" })
+      .then((response) => response.json())
+      .then((result: { success: boolean; data: PortfolioProject[]; error?: string }) => {
+        applyProjects(result);
+      })
+      .catch((err: unknown) => {
+        setError("Failed to fetch projects");
+        setLoading(false);
+        if (process.env.NODE_ENV === "development") {
+          console.error("Error fetching projects:", err);
+        }
       });
-      if (!response.ok) throw new Error("Not found");
+  }, [applyProjects]);
 
-      const data = await response.json();
-      setHtml(data.html);
-    } catch (err) {
-      setOtherPageError("Failed to load content");
-      if (process.env.NODE_ENV === "development") {
-        console.error("Error loading content:", err);
-      }
-    }
+  const loadPage = useCallback(() => {
+    return fetch(`/api/content/${page}?t=${Date.now()}`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Not found");
+        return response.json();
+      })
+      .then((data: { html: string }) => {
+        setHtml(data.html);
+        setOtherPageError(null);
+      })
+      .catch((err: unknown) => {
+        setOtherPageError("Failed to load content");
+        if (process.env.NODE_ENV === "development") {
+          console.error("Error loading content:", err);
+        }
+      });
   }, [page]);
 
-  // Load content based on page type
-  // Only load markdown content for "about" and "contact" pages
-  // "home" is the desktop interface itself, not a content page
+  // Home is the desktop itself and does not fetch markdown.
   useEffect(() => {
     if (page === "work") {
-      loadWorkPage();
+      void loadProjects();
     } else if (page === "about" || page === "contact") {
-      loadOtherPage();
+      void loadPage();
     }
-    // Note: "home" doesn't need content loading - it's the desktop interface
-  }, [page, loadWorkPage, loadOtherPage]);
+  }, [page, loadProjects, loadPage]);
 
   /**
    * Work Page Window Management
@@ -179,7 +175,10 @@ export default function WindowContent({ page }: WindowContentProps) {
         description={config.description}
         icon={config.icon}
         error={otherPageError}
-        onRetry={loadOtherPage}
+        onRetry={() => {
+          setOtherPageError(null);
+          void loadPage();
+        }}
       >
         {/* Google Map for contact page - appears between description and content */}
         {page === "contact" && (
@@ -196,28 +195,42 @@ export default function WindowContent({ page }: WindowContentProps) {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Seattle Space Needle Location"
-                      />
-                    </div>
+                />
+              </div>
               <p className="text-sm mt-3" style={{ color: '#2F4F4F' }}>
                 Located in Seattle, Washington - near the Space Needle
               </p>
-                    </div>
-                  </div>
+            </div>
+          </div>
         )}
 
         {/* Display markdown content from API - this is what gets edited in admin */}
         {html ? (
-          <div
-            className="prose prose-sm max-w-none"
-            style={
-              {
-                "--tw-prose-body": "#0077AA",
-                "--tw-prose-headings": "#000080",
-                "--tw-prose-links": "#000080",
-              } as React.CSSProperties
-            }
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
+          page === "contact" ? (
+            <ContactPageBody
+              html={html}
+              className="prose prose-sm max-w-none"
+              style={
+                {
+                  "--tw-prose-body": "#0077AA",
+                  "--tw-prose-headings": "#000080",
+                  "--tw-prose-links": "#000080",
+                } as React.CSSProperties
+              }
+            />
+          ) : (
+            <div
+              className="prose prose-sm max-w-none"
+              style={
+                {
+                  "--tw-prose-body": "#0077AA",
+                  "--tw-prose-headings": "#000080",
+                  "--tw-prose-links": "#000080",
+                } as React.CSSProperties
+              }
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          )
         ) : (
           <div className="text-center text-gray-500">Loading content...</div>
         )}
@@ -247,7 +260,11 @@ export default function WindowContent({ page }: WindowContentProps) {
           <p className="text-sm text-[#000000] mb-5">{error}</p>
           <VintageButton
             variant="purple"
-            onClick={loadWorkPage}
+            onClick={() => {
+              setLoading(true);
+              setError(null);
+              void loadProjects();
+            }}
           >
             Try Again
           </VintageButton>
