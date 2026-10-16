@@ -18,7 +18,7 @@ describe("window layout", () => {
 
     expect(size.width).toBeLessThanOrEqual(390 - VIEWPORT_GUTTER * 2);
     expect(size.height).toBeLessThanOrEqual(844 - TASKBAR_RESERVE);
-    expect(size.height).toBeGreaterThan(400);
+    expect(size.height).toBeGreaterThan(500);
   });
 
   it("shrinks a landscape phone window to the short screen", () => {
@@ -27,6 +27,14 @@ describe("window layout", () => {
     expect(size.width).toBeLessThanOrEqual(844 - VIEWPORT_GUTTER * 2);
     expect(size.height).toBeLessThanOrEqual(390 - TASKBAR_RESERVE);
     expect(size.height).toBeLessThan(550);
+  });
+
+  it("fits a fold cover display", () => {
+    const size = getResponsiveWindowSize(512, 260);
+
+    expect(size.width).toBeLessThanOrEqual(512 - VIEWPORT_GUTTER * 2);
+    expect(size.height).toBeLessThanOrEqual(260 - TASKBAR_RESERVE);
+    expect(size.height).toBeGreaterThan(100);
   });
 
   it("shrinks a wide window when the screen is short", () => {

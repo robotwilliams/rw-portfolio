@@ -345,7 +345,6 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
         }
 
         .gallery-image {
-          filter: none !important;
           image-rendering: auto !important;
         }
 
