@@ -1,3 +1,4 @@
+import { ContactPageBody } from "@/components/ContactForm";
 import { getPageContent, markdownToHtml } from "@/lib/markdown";
 import { Metadata } from "next";
 
@@ -58,7 +59,8 @@ export default async function ContactPage() {
         {/* Main Content - Windows 98 Style */}
         <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
           <h2 className="text-lg font-bold mb-4">📄 Contact Information</h2>
-          <div
+          <ContactPageBody
+            html={htmlContent}
             className="prose prose-sm max-w-none"
             style={
               {
@@ -67,7 +69,6 @@ export default async function ContactPage() {
                 "--tw-prose-links": "#000080",
               } as React.CSSProperties
             }
-            dangerouslySetInnerHTML={{ __html: htmlContent }}
           />
         </div>
       </div>

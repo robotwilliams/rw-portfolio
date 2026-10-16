@@ -58,7 +58,7 @@ export const setWindowDimensions = (width: number, height: number) => {
 /**
  * Mock fetch for API testing
  */
-export const mockFetch = (data: any, status = 200) => {
+export const mockFetch = (data: unknown, status = 200) => {
   return jest.fn().mockImplementation(() =>
     Promise.resolve({
       ok: status < 400,

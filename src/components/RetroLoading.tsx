@@ -1,5 +1,5 @@
 // Terminal loading animation with retro console messages
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { RetroLoadingProps } from "@/types";
 
@@ -21,6 +21,11 @@ const getLoadingHeight = () => {
   return "400px";
 };
 
+function subscribeToResize(onStoreChange: () => void) {
+  window.addEventListener("resize", onStoreChange);
+  return () => window.removeEventListener("resize", onStoreChange);
+}
+
 export default function RetroLoading({
   messages = [
     "> Initializing retro interface {{dots}}",
@@ -36,7 +41,11 @@ export default function RetroLoading({
   const [isComplete, setIsComplete] = useState(false);
   const [spinnerChar, setSpinnerChar] = useState(0);
   const [dotCounts, setDotCounts] = useState<{ [index: number]: number }>({});
-  const [loadingHeight, setLoadingHeight] = useState("400px");
+  const loadingHeight = useSyncExternalStore(
+    subscribeToResize,
+    getLoadingHeight,
+    () => "400px"
+  );
   const textRef = useRef<HTMLDivElement>(null);
   const spinnerChars = ["|", "/", "-", "\\"];
 
@@ -104,16 +113,6 @@ export default function RetroLoading({
 
     return () => clearInterval(dotsInterval);
   }, [currentMessageIndex, messages]);
-
-  // Set responsive height on mount and resize
-  useEffect(() => {
-    setLoadingHeight(getLoadingHeight());
-    const handleResize = () => {
-      setLoadingHeight(getLoadingHeight());
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   // Auto-scroll to bottom when new messages appear
   useEffect(() => {

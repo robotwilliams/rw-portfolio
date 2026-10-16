@@ -100,9 +100,14 @@ describe("Digital-7 Font Configuration", () => {
       clockElement.style.borderRadius = '4px';
       clockElement.style.transformOrigin = 'center';
       clockElement.style.whiteSpace = 'nowrap';
-      (clockElement.style as any).fontSmooth = 'never';
-      (clockElement.style as any).webkitFontSmoothing = 'none';
-      (clockElement.style as any).mozOsxFontSmoothing = 'unset';
+      const fontStyle = clockElement.style as CSSStyleDeclaration & {
+        fontSmooth: string;
+        webkitFontSmoothing: string;
+        mozOsxFontSmoothing: string;
+      };
+      fontStyle.fontSmooth = "never";
+      fontStyle.webkitFontSmoothing = "none";
+      fontStyle.mozOsxFontSmoothing = "unset";
 
       document.body.appendChild(clockElement);
 

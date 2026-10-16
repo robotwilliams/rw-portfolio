@@ -1,4 +1,6 @@
 /**
+ * @jest-environment node
+ *
  * API Content Tests
  *
  * Tests for API routes that handle content delivery and markdown processing.
@@ -14,31 +16,43 @@ jest.mock("@/lib/markdown", () => ({
   markdownToHtml: jest.fn(),
 }));
 
-import { GET } from "@/app/api/content/[page]";
+jest.mock("remark", () => ({
+  remark: () => ({
+    use: () => ({
+      process: async (markdown: string) => ({
+        toString: (): string =>
+          markdown
+            .split("\n")
+            .map((line) => {
+              if (line.startsWith("# ")) return `<h1>${line.slice(2)}</h1>`;
+              if (line.trim() === "") return "";
+              return `<p>${line}</p>`;
+            })
+            .filter(Boolean)
+            .join("\n"),
+      }),
+    }),
+  }),
+}));
+
+jest.mock("remark-html", () => () => undefined);
+
+import { GET } from "@/app/api/content/[page]/route";
 import * as markdownModule from "@/lib/markdown";
 import fs from "fs";
 import { NextRequest } from "next/server";
 
-const mockGetPageData = markdownModule.getPageData as jest.MockedFunction<
-  typeof markdownModule.getPageData
->;
-const mockGetPageContent = markdownModule.getPageContent as jest.MockedFunction<
-  typeof markdownModule.getPageContent
->;
 const mockGetAllPortfolioProjects =
   markdownModule.getAllPortfolioProjects as jest.MockedFunction<
     typeof markdownModule.getAllPortfolioProjects
   >;
-const mockGetPortfolioProject = markdownModule.getPortfolioProject as jest.MockedFunction<
-  typeof markdownModule.getPortfolioProject
->;
-const mockMarkdownToHtml = markdownModule.markdownToHtml as jest.MockedFunction<
-  typeof markdownModule.markdownToHtml
->;
-
-describe.skip("Content API", () => {
+describe("Content API", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   describe("GET /api/content/[page]", () => {
@@ -55,7 +69,7 @@ describe.skip("Content API", () => {
       const request = new NextRequest(
         "http://localhost:3000/api/content/about"
       );
-      const response = await GET(request, { params: { page: "about" } });
+      const response = await GET(request, { params: Promise.resolve({ page: "about" }) });
 
       expect(response.status).toBe(200);
       const data = await response.json();
@@ -69,7 +83,7 @@ describe.skip("Content API", () => {
       const request = new NextRequest(
         "http://localhost:3000/api/content/invalid"
       );
-      const response = await GET(request, { params: { page: "invalid" } });
+      const response = await GET(request, { params: Promise.resolve({ page: "invalid" }) });
 
       expect(response.status).toBe(404);
       const data = await response.json();
@@ -83,7 +97,7 @@ describe.skip("Content API", () => {
       const request = new NextRequest(
         "http://localhost:3000/api/content/about"
       );
-      const response = await GET(request, { params: { page: "about" } });
+      const response = await GET(request, { params: Promise.resolve({ page: "about" }) });
 
       expect(response.status).toBe(404);
       const data = await response.json();
@@ -104,7 +118,7 @@ describe.skip("Content API", () => {
       const request = new NextRequest(
         "http://localhost:3000/api/content/about"
       );
-      const response = await GET(request, { params: { page: "about" } });
+      const response = await GET(request, { params: Promise.resolve({ page: "about" }) });
 
       expect(response.status).toBe(500);
       const data = await response.json();
@@ -215,7 +229,11 @@ describe.skip("Content API", () => {
 
       expect(response.status).toBe(200);
       const data = await response.json();
-      expect(data.data.filter((p: any) => p.featured)).toHaveLength(2);
+      expect(
+        data.data.filter(
+          (project: { featured?: boolean }) => project.featured
+        )
+      ).toHaveLength(2);
     });
 
     it("should return all projects when no featured filter", async () => {
