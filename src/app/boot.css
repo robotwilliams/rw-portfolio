@@ -1,0 +1,309 @@
+/* Boot screen: a small CRT terminal shown over the desktop on first load. */
+
+.boot {
+  --boot-glass: #150c2e;
+  --boot-edge: #0b0718;
+  --boot-text: #d8f5e6;
+  --boot-command: #ffd75e;
+  --boot-prompt: #ff8fc4;
+  --boot-status: #6ff7b0;
+  --boot-hint: #b9a9e6;
+
+  --boot-size: 20px;
+  --boot-row: 28px;
+  --boot-rows: 12;
+
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  grid-template:
+    "logo" auto
+    "log" minmax(0, calc(var(--boot-row) * var(--boot-rows)))
+    "footer" auto / min(100%, 768px);
+  place-content: center;
+  gap: 20px;
+  padding: max(24px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #21143f,
+    var(--boot-glass) 55%,
+    var(--boot-edge)
+  );
+  color: var(--boot-text);
+  font: 400 var(--boot-size) / var(--boot-row) var(--font-terminal, monospace);
+  user-select: none;
+}
+
+/* Scanlines */
+.boot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent 0 2px,
+    rgb(11 7 24 / 0.22) 2px 4px
+  );
+  pointer-events: none;
+}
+
+/* Beam: a faint band of light rolling down the glass, and the power-off flash */
+.boot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgb(216 245 230 / 0.05), transparent);
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+/* The art is 160 pixels wide */
+.boot-logo {
+  grid-area: logo;
+  justify-self: center;
+  width: 320px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 16px rgb(53 224 234 / 0.35));
+}
+
+/* Anchored to the bottom, so each new line pushes the rest up the glass. */
+.boot-log {
+  grid-area: log;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 calc(var(--boot-row) * 2));
+}
+
+.boot-line {
+  display: flex;
+  flex: none;
+  gap: 1ch;
+  height: var(--boot-row);
+  white-space: pre;
+  text-shadow: 0 0 8px rgb(111 247 176 / 0.4);
+}
+
+.boot-line.command {
+  color: var(--boot-command);
+  text-shadow: 0 0 8px rgb(255 215 94 / 0.4);
+}
+
+.boot-line.command::before {
+  content: "$";
+  color: var(--boot-prompt);
+}
+
+.boot-status {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1ch;
+  color: var(--boot-status);
+}
+
+/* Dotted leader */
+.boot-status::before {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 10px
+  );
+  opacity: 0.5;
+}
+
+/* Block cursor */
+.boot-line:last-child > span:only-child::after {
+  content: "";
+  display: inline-block;
+  width: 1ch;
+  height: 0.75em;
+  margin-left: 0.5ch;
+  vertical-align: -0.05em;
+  background: currentColor;
+}
+
+.boot-footer {
+  grid-area: footer;
+}
+
+.boot-progress {
+  display: flex;
+  gap: 2px;
+  margin: 4px;
+  padding: 4px;
+  background: var(--boot-edge);
+  /* Pixel frame with notched corners */
+  box-shadow:
+    0 -2px 0 var(--boot-hint),
+    0 2px 0 var(--boot-hint),
+    -2px 0 0 var(--boot-hint),
+    2px 0 0 var(--boot-hint);
+}
+
+.boot-progress span {
+  flex: 1;
+  height: 16px;
+  background: #21143f;
+}
+
+.boot-progress span[data-filled] {
+  background: linear-gradient(
+    #e2ffef 0 2px,
+    #a5ffd0 2px 4px,
+    #6ff7b0 4px 10px,
+    #36c98a 10px 14px,
+    #16805f 14px
+  );
+}
+
+.boot-hint {
+  margin: 8px 0 0;
+  text-align: center;
+  color: var(--boot-hint);
+}
+
+@media (min-width: 768px) and (min-height: 481px) {
+  .boot {
+    --boot-size: 32px;
+    --boot-row: 36px;
+    --boot-rows: 10;
+    gap: 28px;
+  }
+
+  .boot-logo {
+    width: 640px;
+  }
+
+  .boot-progress span {
+    height: 20px;
+  }
+
+  .boot-hint {
+    font-size: 24px;
+  }
+}
+
+/* Landscape phones: logo and progress on the left, log on the right */
+@media (max-height: 480px) and (orientation: landscape) {
+  .boot {
+    grid-template:
+      "logo log" 1fr
+      "footer log" 1fr / minmax(0, 4fr) minmax(0, 5fr);
+    place-content: stretch;
+    gap: 16px 32px;
+  }
+
+  .boot-logo {
+    align-self: end;
+    width: 240px;
+  }
+
+  /* Out of flow sizing, so a long log cannot stretch the rows */
+  .boot-log {
+    contain: size;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boot::after {
+    animation: boot-beam 3s linear infinite;
+  }
+
+  .boot-logo {
+    animation: boot-draw 420ms steps(7);
+  }
+
+  .boot-line {
+    animation: boot-roll 150ms linear;
+  }
+
+  .boot-line.command > span {
+    animation: boot-type 240ms steps(14);
+  }
+
+  .boot-status {
+    animation: boot-appear 110ms step-end;
+  }
+
+  .boot-line:last-child > span:only-child::after {
+    animation: boot-blink 700ms step-end infinite;
+  }
+
+  .boot[data-closing] {
+    animation: boot-off 350ms ease-in forwards;
+  }
+
+  .boot[data-closing]::after {
+    background: var(--boot-text);
+    transform: none;
+    animation: boot-flash 200ms ease-in both;
+  }
+}
+
+@keyframes boot-beam {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes boot-draw {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes boot-roll {
+  from {
+    margin-bottom: calc(var(--boot-row) * -1);
+  }
+}
+
+@keyframes boot-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes boot-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes boot-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Squeeze to a bright line, then to a dot */
+@keyframes boot-off {
+  60% {
+    transform: scale(1, 0.006);
+  }
+  to {
+    transform: scale(0, 0.006);
+  }
+}
+
+@keyframes boot-flash {
+  from {
+    opacity: 0;
+  }
+}

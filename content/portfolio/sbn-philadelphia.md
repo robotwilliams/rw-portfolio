@@ -42,8 +42,6 @@ Built on WordPress for easy content management, with custom development for the 
 
 The redesigned website has strengthened SBN Philadelphia's online presence:
 
-- **40% increase** in website traffic
-- **25% growth** in new member inquiries
 - **Improved engagement** with resource materials
 - **Better visibility** in local search results
 - **Positive feedback** from existing members

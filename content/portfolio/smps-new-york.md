@@ -68,8 +68,6 @@ Built on WordPress for easy content management by the organization's staff. Cust
 
 The redesigned website has significantly improved the organization's digital presence:
 
-- **50% increase** in member engagement with online resources
-- **30% improvement** in event registration rates
 - **Better search engine visibility** for industry-related keywords
 - **Positive feedback** from members about the improved user experience
 - **Reduced administrative workload** through automated processes

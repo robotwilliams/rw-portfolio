@@ -2,13 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import PageLoadWrapper from "./PageLoadWrapper";
-import { ProjectWindowContextProvider } from "./ProjectWindowContext";
 import RetroDesktop from "./RetroDesktop";
 
 /**
  * Conditional Layout Wrapper
  *
- * Shows full Windows 98 desktop interface for the portfolio routes. Everything
+ * Shows the desktop for the portfolio routes. Everything
  * else, such as admin and the 404 page, renders its own content.
  */
 export default function ConditionalLayout({
@@ -34,9 +33,7 @@ export default function ConditionalLayout({
 
   return (
     <PageLoadWrapper>
-      <ProjectWindowContextProvider>
-        <RetroDesktop />
-      </ProjectWindowContextProvider>
+      <RetroDesktop />
     </PageLoadWrapper>
   );
 }

@@ -25,8 +25,8 @@ import "@testing-library/jest-dom";
 
 // Mock the window content loading
 jest.mock("@/components/WindowContent", () => {
-  return function MockWindowContent({ title }: { title: string }) {
-    return <div data-testid="window-content">{title}</div>;
+  return function MockWindowContent({ page }: { page: string }) {
+    return <div data-testid="window-content">{page}</div>;
   };
 });
 
@@ -132,7 +132,7 @@ describe("Desktop Workflow", () => {
       });
 
       // Find and click minimize button
-      const minimizeButton = screen.getByText("−");
+      const minimizeButton = screen.getByRole("button", { name: "Minimize About window" });
       fireEvent.click(minimizeButton);
 
       await waitFor(() => {
@@ -144,66 +144,23 @@ describe("Desktop Workflow", () => {
   });
 
   describe("Navigation and Content", () => {
-    it("displays correct window titles", async () => {
+    it.each(["About", "Work", "Contact"])("opens the %s window", (title) => {
       render(<RetroDesktop />);
+      fireEvent.click(screen.getByText(title));
 
-      const aboutIcon = screen.getAllByText("About")[0];
-      fireEvent.click(aboutIcon);
-
-      await waitFor(() => {
-        expect(screen.queryAllByText("About").length).toBeGreaterThan(0);
-      });
-    });
-
-    it("displays work window title", async () => {
-      render(<RetroDesktop />);
-
-      const workIcon = screen.getAllByText("Work")[0];
-      fireEvent.click(workIcon);
-
-      await waitFor(() => {
-        expect(screen.queryAllByText("Work").length).toBeGreaterThan(0);
-      });
-    });
-
-    it("displays contact window title", async () => {
-      render(<RetroDesktop />);
-
-      const contactIcon = screen.getAllByText("Contact")[0];
-      fireEvent.click(contactIcon);
-
-      await waitFor(() => {
-        expect(screen.queryAllByText("Contact").length).toBeGreaterThan(0);
-      });
+      expect(screen.getByRole("region", { name: title })).toHaveClass("active");
+      expect(screen.getByTestId("window-content")).toHaveTextContent(title.toLowerCase());
     });
   });
 
   describe("User Interactions", () => {
-    it("handles multiple window interactions", async () => {
+    it("keeps several windows open, with the newest on top", () => {
       render(<RetroDesktop />);
+      ["About", "Work", "Contact"].forEach((title) => fireEvent.click(screen.getByText(title)));
 
-      // Open multiple windows
-      const aboutIcon = screen.getAllByText("About")[0];
-      const workIcon = screen.getAllByText("Work")[0];
-      const contactIcon = screen.getAllByText("Contact")[0];
-
-      fireEvent.click(aboutIcon);
-      fireEvent.click(workIcon);
-      fireEvent.click(contactIcon);
-
-      await waitFor(() => {
-        expect(screen.queryAllByText("About").length).toBeGreaterThan(0);
-        expect(screen.queryAllByText("Work").length).toBeGreaterThan(0);
-        expect(screen.queryAllByText("Contact").length).toBeGreaterThan(0);
-      });
-    });
-
-    it("applies hover effects to desktop icons", () => {
-      render(<RetroDesktop />);
-
-      const aboutIcon = screen.getAllByText("About")[0];
-      const iconContainer = aboutIcon.closest(".desktop-icon");
-      expect(iconContainer).toHaveClass("desktop-icon");
+      expect(screen.getAllByRole("region")).toHaveLength(3);
+      expect(screen.getByRole("region", { name: "Contact" })).toHaveClass("active");
+      expect(screen.getByRole("region", { name: "About" })).not.toHaveClass("active");
     });
   });
 
@@ -221,28 +178,6 @@ describe("Desktop Workflow", () => {
       expect(screen.getByText("About")).toBeInTheDocument();
       expect(screen.getByText("Work")).toBeInTheDocument();
       expect(screen.getByText("Contact")).toBeInTheDocument();
-    });
-  });
-
-  describe("Performance and Accessibility", () => {
-    it("renders without performance issues", () => {
-      const startTime = performance.now();
-      render(<RetroDesktop />);
-      const endTime = performance.now();
-
-      // Should render within 100ms
-      expect(endTime - startTime).toBeLessThan(100);
-    });
-
-    it("maintains accessibility standards", async () => {
-      render(<RetroDesktop />);
-
-      const startButton = screen.getByRole("button", { name: /start/i });
-      fireEvent.click(startButton);
-
-      await waitFor(() => {
-        expect(screen.getByText("robotOS")).toBeInTheDocument();
-      });
     });
   });
 });

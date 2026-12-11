@@ -1,20 +1,22 @@
 import Link from "next/link";
+import DesktopSky from "@/components/DesktopSky";
+import WindowTitlebar from "@/components/WindowTitlebar";
 
 export default function NotFound() {
   return (
-    <main className="desktop-bg flex min-h-screen items-center justify-center p-4">
-      <div className="retro-window active">
-        <div className="window-titlebar">
-          <span>Error 404</span>
-        </div>
-        <div className="window-content flex flex-col items-center justify-center text-center">
-          <h1>Page not found</h1>
-          <p className="my-6">There is nothing at this address.</p>
-          <Link href="/" className="text-base underline">
-            Back to the desktop
-          </Link>
+    <main className="desktop flex items-center justify-center p-4">
+      <DesktopSky />
+      <div className="retro-window active relative">
+        <WindowTitlebar title="Error 404" icon="folder" />
+        <div className="window-content">
+          <div className="message">
+            <h1>Page not found</h1>
+            <p>This robot looked everywhere. Nothing lives at this address.</p>
+            <Link href="/">Back to the desktop</Link>
+          </div>
         </div>
       </div>
+      <div className="crt" aria-hidden="true" />
     </main>
   );
 }

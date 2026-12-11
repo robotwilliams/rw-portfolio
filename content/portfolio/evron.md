@@ -42,8 +42,6 @@ Built on Shopify for reliable e-commerce functionality, with custom Liquid templ
 
 The new platform has transformed Evron's online presence:
 
-- **200% increase** in online sales
-- **150% improvement** in conversion rates
 - **Stronger brand recognition** through consistent visual identity
 - **Better customer engagement** with improved user experience
 - **Increased organic traffic** through SEO optimization

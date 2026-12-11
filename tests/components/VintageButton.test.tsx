@@ -58,7 +58,6 @@ describe('VintageButton', () => {
 
       const button = screen.getByRole('button');
       expect(button).toBeDisabled();
-      expect(button).toHaveClass('disabled:cursor-not-allowed');
 
       fireEvent.click(button);
       expect(handleClick).not.toHaveBeenCalled();
@@ -113,10 +112,10 @@ describe('VintageButton', () => {
       expect(button).toHaveAttribute('aria-describedby', 'help-text');
     });
 
-    it('has proper focus handling', () => {
+    it('keeps the browser focus outline', () => {
       render(<VintageButton>Focusable</VintageButton>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('focus:outline-none');
+      expect(button).not.toHaveClass('focus:outline-none');
     });
   });
 

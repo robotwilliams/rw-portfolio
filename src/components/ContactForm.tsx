@@ -1,43 +1,59 @@
 "use client";
 
-import { CSSProperties, FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
+import VintageButton from "./VintageButton";
 
 const CONTACT_EMAIL = "robwilliamsdeveloper@gmail.com";
 
+type FieldName = "name" | "email" | "message";
+
 export default function ContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ field: FieldName; text: string } | null>(null);
   const [sent, setSent] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const read = (field: FieldName) => String(data.get(field)).trim();
+    const name = read("name");
+    const email = read("email");
+    const message = read("message");
 
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setError("Name, email, and a message are required.");
+    const fail = (field: FieldName, text: string) => {
+      setError({ field, text });
       setSent(false);
+      form.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
+    };
+
+    if (!name || !email || !message) {
+      fail(
+        !name ? "name" : !email ? "email" : "message",
+        "Name, email, and a message are required."
+      );
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setError("Enter a valid email address.");
-      setSent(false);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      fail("email", "Enter a valid email address.");
       return;
     }
 
     setError(null);
-    const subject = encodeURIComponent(`Portfolio inquiry from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `${trimmedMessage}\n\nFrom: ${trimmedName}\nEmail: ${trimmedEmail}`
-    );
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setSent(true);
   }
+
+  const fieldProps = (field: FieldName) => ({
+    name: field,
+    className: "form-input",
+    required: true,
+    "aria-invalid": error?.field === field,
+    "aria-describedby": error?.field === field ? "contact-error" : undefined,
+  });
 
   return (
     <form className="contact-form" id="contact-form" onSubmit={onSubmit} noValidate>
@@ -46,15 +62,11 @@ export default function ContactForm() {
           Name
         </label>
         <input
-          type="text"
-          name="name"
+          {...fieldProps("name")}
           id="contact-user-name"
-          className="form-input retro-input"
+          type="text"
           placeholder="Enter your name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
           autoComplete="name"
-          required
         />
       </div>
 
@@ -63,15 +75,11 @@ export default function ContactForm() {
           Email
         </label>
         <input
-          type="email"
-          name="email"
+          {...fieldProps("email")}
           id="contact-user-email"
-          className="form-input retro-input"
+          type="email"
           placeholder="Enter your email address"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
           autoComplete="email"
-          required
         />
       </div>
 
@@ -80,69 +88,41 @@ export default function ContactForm() {
           Message
         </label>
         <textarea
-          name="message"
+          {...fieldProps("message")}
           id="contact-message"
-          className="form-textarea retro-textarea"
           rows={5}
           placeholder="Enter your message"
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          required
         />
       </div>
 
-      {error ? (
-        <p className="text-sm" style={{ color: "#800000" }} role="alert">
-          {error}
+      {error && (
+        <p className="form-note error" id="contact-error" role="alert">
+          {error.text}
         </p>
-      ) : null}
+      )}
 
-      {sent ? (
-        <p className="text-sm" style={{ color: "#004400" }} role="status">
+      {sent && (
+        <p className="form-note success" role="status">
           Your email app should open with this message addressed to {CONTACT_EMAIL}.
         </p>
-      ) : null}
+      )}
 
-      <div className="form-row form-submit">
-        <button type="submit" className="retro-button">
-          Send Message
-        </button>
+      <div className="form-row">
+        <VintageButton type="submit">Send Message</VintageButton>
       </div>
     </form>
   );
 }
 
-export function ContactPageBody({
-  html,
-  className,
-  style,
-}: {
-  html: string;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  const parts = html.split(/<p>\s*CONTACT_FORM_SLOT\s*<\/p>|CONTACT_FORM_SLOT/);
-  const prose = { className, style };
-
-  if (parts.length < 2) {
-    return (
-      <>
-        <div {...prose} dangerouslySetInnerHTML={{ __html: html }} />
-        <ContactForm />
-      </>
-    );
-  }
+// Puts the form where the markdown asks for it, or after the text
+export function ContactPageBody({ html }: { html: string }) {
+  const [before, after] = html.split(/<p>\s*CONTACT_FORM_SLOT\s*<\/p>|CONTACT_FORM_SLOT/);
 
   return (
     <>
-      {parts.map((part, index) => (
-        <div key={index}>
-          {part ? (
-            <div {...prose} dangerouslySetInnerHTML={{ __html: part }} />
-          ) : null}
-          {index < parts.length - 1 ? <ContactForm /> : null}
-        </div>
-      ))}
+      <div className="prose" dangerouslySetInnerHTML={{ __html: before }} />
+      <ContactForm />
+      {after && <div className="prose" dangerouslySetInnerHTML={{ __html: after }} />}
     </>
   );
 }

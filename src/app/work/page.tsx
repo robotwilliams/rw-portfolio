@@ -1,8 +1,9 @@
 "use client";
 
-import { useProjectWindows } from "@/components/ProjectWindowContext";
+import { OpenWindowContext } from "@/components/OpenWindowContext";
+import ProjectWindow from "@/components/ProjectWindow";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import VintageButton from "@/components/VintageButton";
 
 import { PortfolioProject } from "@/types";
@@ -27,8 +28,7 @@ export default function WorkPage() {
   const [error, setError] = useState<string | null>(null);
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
 
-  // Use the global project window context
-  const { openProjectWindow } = useProjectWindows();
+  const openWindow = useContext(OpenWindowContext);
 
   // Fetch projects on component mount
   useEffect(() => {
@@ -133,7 +133,14 @@ export default function WorkPage() {
           {projects.map((project) => (
             <button
               key={project.slug}
-              onClick={() => openProjectWindow(project)}
+              onClick={() =>
+                openWindow({
+                  id: `/work/${project.slug}`,
+                  title: project.title,
+                  icon: "folder",
+                  content: <ProjectWindow project={project} />,
+                })
+              }
               className="project-icon"
               onMouseEnter={() => setHoveredProject(project.slug)}
               onMouseLeave={() => setHoveredProject(null)}

@@ -42,7 +42,6 @@ Built with React and Next.js for optimal performance and SEO. The site features 
 
 The new website has strengthened U3 Studio's market position:
 
-- **40% increase** in client inquiries
 - **Better project showcase** leading to higher-value projects
 - **Improved brand recognition** in the creative industry
 - **Positive feedback** from clients about the professional presentation

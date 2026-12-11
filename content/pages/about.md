@@ -44,7 +44,7 @@ I have had the pleasure of working with a variety of clients, including:
 - **Edgewater Landscapes LLC** – Landscape design and development
 - **SMPS New York** – Professional services marketing
 - **SBN Philadelphia** – Sustainable business network
-- **Evron** – Digital agency and creative studio
+- **Evron** – Sustainable lifestyle brand
 - **Springboard Collaborative** – Educational nonprofit
 - **U3 Studio** – Creative design studio
 
