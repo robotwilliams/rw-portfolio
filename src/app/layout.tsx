@@ -32,6 +32,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
+  themeColor: "#241a40",
+  colorScheme: "only light", // Keeps Samsung and Chrome from recoloring the pixel art
   viewportFit: "cover", // Required for safe-area-inset to work on iOS
 };
 
