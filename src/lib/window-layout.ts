@@ -55,8 +55,8 @@ export function getResponsiveWindowSize(
   }
 
   return {
-    width: Math.min(limits.width, clamp(screenWidth * 0.68, 720, 1120)),
-    height: Math.min(limits.height, clamp(screenHeight * 0.74, 480, 820)),
+    width: Math.min(limits.width, clamp(screenWidth * 0.68, 720, 1280)),
+    height: Math.min(limits.height, clamp(screenHeight * 0.74, 480, 900)),
   };
 }
 

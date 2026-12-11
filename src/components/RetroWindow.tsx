@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import {
   clampWindowPosition,
   getCascadedPosition,
@@ -129,14 +129,16 @@ export default function RetroWindow({
     <section
       ref={windowRef}
       tabIndex={-1}
-      className={`retro-window absolute ${isActive ? "active" : ""} ${isMinimized ? "hidden" : ""}`}
-      style={{
-        left: frame.x,
-        top: frame.y,
-        width: frame.width,
-        height: frame.height,
-        zIndex,
-      }}
+      className={`retro-window desktop-window ${isActive ? "active" : ""} ${isMinimized ? "hidden" : ""}`}
+      style={
+        {
+          "--x": `${frame.x}px`,
+          "--y": `${frame.y}px`,
+          "--w": `${frame.width}px`,
+          "--h": `${frame.height}px`,
+          zIndex,
+        } as CSSProperties
+      }
       aria-label={title}
       onPointerDown={onActivate}
       onFocus={() => !isActive && onActivate()}

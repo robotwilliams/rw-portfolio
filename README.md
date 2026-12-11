@@ -188,30 +188,13 @@ Detailed project description...
 - **Efficient Re-rendering**: Proper state updates to prevent unnecessary renders
 - **Window Position Caching**: Cached calculations to avoid recalculation
 - **Event Listener Cleanup**: Proper cleanup to prevent memory leaks
-- **Portal Rendering**: Project windows rendered outside main tree for performance
 
 ## Responsive Design
 
-### Breakpoint System
-
-- **360px**: Extra small mobile devices
-- **480px**: Small mobile devices
-- **600px**: Mobile devices
-- **768px**: Tablet devices
-- **1200px+**: Desktop devices
-
-### Window Sizing Strategy
-
-- **Mobile**: 280-400px width, 400-500px height (more vertical space)
-- **Desktop**: 850px width, 550px height (optimal viewing)
-- **Tablet**: Proportional scaling based on screen size
-- **Touch Interactions**: Mobile-friendly window management
-
-### Typography Scaling
-
-- **Responsive Font Sizes**: Progressive scaling from mobile to desktop
-- **Line Height Optimization**: Improved readability on small screens
-- **Spacing Adjustments**: Optimized padding and margins for each breakpoint
+- **Phones and short screens** (under 640px wide or up to 480px tall): Windows fill the screen and icons sit in a row
+- **Tablets and desktops**: Windows take a share of the screen and can be dragged and resized
+- **Big monitors** (from 2400px wide and 1200px tall): The scene and icons are drawn larger
+- **Page layouts**: Follow the width of their window, not of the screen
 
 ## Testing Infrastructure
 

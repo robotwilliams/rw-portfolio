@@ -12,7 +12,7 @@ describe("window layout", () => {
   });
 
   it("caps a window on a huge screen", () => {
-    expect(getResponsiveWindowSize(2560, 1440)).toEqual({ width: 1120, height: 820 });
+    expect(getResponsiveWindowSize(2560, 1440)).toEqual({ width: 1280, height: 900 });
   });
 
   it("fills a phone screen inside the gutters", () => {

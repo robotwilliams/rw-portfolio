@@ -82,6 +82,10 @@
     line-height: 1.6;
   }
 
+  body:has(.desktop) {
+    background: var(--ink);
+  }
+
   ::selection {
     background: var(--purple);
     color: var(--paper);
@@ -369,6 +373,7 @@
   .wordmark {
     --side: 144px;
     --ems: 5.8;
+    --largest: 124px;
     position: absolute;
     inset: 0 var(--side) 96px;
     display: flex;
@@ -382,7 +387,7 @@
 
   .wordmark > h1 {
     color: var(--paper);
-    font-size: min((100vw - 2 * var(--side)) / var(--ems), 124px);
+    font-size: min((100vw - 2 * var(--side)) / var(--ems), var(--largest));
     line-height: 0.95;
     -webkit-text-stroke: 8px var(--ink);
     paint-order: stroke fill;
@@ -498,6 +503,14 @@
     background: var(--face);
     box-shadow: var(--frame), 9px 9px 0 var(--shade), var(--bevel);
     outline: 0;
+  }
+
+  .desktop-window {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
   }
 
   .window-titlebar {
@@ -786,7 +799,7 @@
     bottom: calc(var(--taskbar-height) + 10px);
     z-index: 9500;
     min-width: 240px;
-    max-height: calc(100vh - var(--taskbar-height) - 24px);
+    max-height: calc(100dvh - var(--taskbar-height) - 24px);
     padding: 6px;
     overflow: auto;
     background: var(--face);
@@ -1339,6 +1352,30 @@
     }
   }
 
+  /* Big monitors draw the scene and icons larger, in whole pixels */
+  @media (min-width: 2400px) and (min-height: 1200px) {
+    .sky,
+    .desktop-icons {
+      --zoom: 1.5;
+      zoom: var(--zoom);
+    }
+
+    .wordmark {
+      --largest: 96px;
+    }
+
+    .desktop:has(.taskbar) .sky {
+      bottom: calc(var(--taskbar-height) / var(--zoom));
+    }
+  }
+
+  @media (min-width: 3600px) and (min-height: 1800px) {
+    .sky,
+    .desktop-icons {
+      --zoom: 2;
+    }
+  }
+
   @media (max-width: 959px) {
     .sky-orb {
       right: 8px;
@@ -1356,6 +1393,29 @@
       flex-direction: row;
       gap: 4px;
     }
+
+    /* Windows fill the screen, clear of notches and the taskbar */
+    .desktop-window {
+      inset: max(9px, env(safe-area-inset-top)) max(9px, env(safe-area-inset-right))
+        calc(var(--taskbar-height) + 9px) max(9px, env(safe-area-inset-left));
+      width: auto;
+      height: auto;
+      padding: 4px;
+      box-shadow: var(--frame), var(--bevel);
+    }
+
+    .window-resize-handle {
+      display: none;
+    }
+
+    .window-content::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    .window-content::-webkit-scrollbar-track {
+      margin: 0;
+    }
   }
 
   @media (max-height: 480px) {
@@ -1367,24 +1427,49 @@
       bottom: -48px;
     }
 
+    .desktop-icons {
+      top: 8px;
+    }
+
     .wordmark {
-      inset-block: 132px 12px;
-      gap: 12px;
+      inset-block: 124px 8px;
+      gap: 8px;
     }
 
     .wordmark > h1 {
-      font-size: 56px;
+      font-size: min((100vw - 2 * var(--side)) / 10.6, 20dvh);
       -webkit-text-stroke-width: 5px;
     }
 
     .window-titlebar {
       min-height: 38px;
     }
+
+    .page-header {
+      padding-block: 8px 16px;
+    }
+
+    .page-header .pixel-icon {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  @media (max-height: 320px) {
+    .wordmark > p {
+      display: none;
+    }
+  }
+
+  @media (max-width: 639px) and (max-height: 480px) {
+    .sky-orb {
+      display: none;
+    }
   }
 
   @media (max-width: 639px) and (min-height: 481px) {
     .wordmark {
-      top: 200px;
+      inset-block: 148px 64px;
       gap: 16px;
     }
   }
@@ -1394,16 +1479,27 @@
       border-radius: 10px;
     }
 
+    .desktop-icons {
+      right: max(8px, env(safe-area-inset-right));
+      justify-content: space-around;
+    }
+
     .desktop-icon {
       width: min(112px, 29vw);
     }
 
     .sky-orb {
-      top: 120px;
+      top: 140px;
+      left: 16px;
+    }
+
+    /* Below the icons */
+    .sky-cloud {
+      top: calc(100px + var(--y) * 0.8);
     }
 
     .wordmark > h1 {
-      font-size: min(16vw, 14vh);
+      font-size: min(16vw, 14dvh);
       -webkit-text-stroke-width: 5px;
     }
 
