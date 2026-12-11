@@ -1,25 +1,17 @@
-import {
-  COMPACT_BOOT_MESSAGES,
-  DESKTOP_BOOT_MESSAGES,
-  getBootMessages,
-  shouldUseCompactBoot,
-} from "@/lib/boot-messages";
+import { BOOT_LINES } from "@/lib/boot-messages";
 
 describe("boot messages", () => {
-  it("keeps the desktop ASCII boot log on large screens", () => {
-    expect(shouldUseCompactBoot(1200, 800)).toBe(false);
-    expect(getBootMessages(1200, 800)).toBe(DESKTOP_BOOT_MESSAGES);
-    expect(DESKTOP_BOOT_MESSAGES.some((line) => line.includes("__"))).toBe(true);
+  it("keeps the log short, with no repeated lines", () => {
+    const texts = BOOT_LINES.map(({ text }) => text);
+    expect(texts.length).toBeLessThanOrEqual(14);
+    expect(new Set(texts).size).toBe(texts.length);
   });
 
-  it("uses the compact boot log on phones", () => {
-    expect(shouldUseCompactBoot(390, 844)).toBe(true);
-    expect(getBootMessages(390, 844)).toBe(COMPACT_BOOT_MESSAGES);
-    expect(COMPACT_BOOT_MESSAGES.some((line) => line.includes("__"))).toBe(false);
-  });
-
-  it("uses the compact boot log on short fold covers", () => {
-    expect(shouldUseCompactBoot(512, 260)).toBe(true);
-    expect(getBootMessages(512, 260)).toBe(COMPACT_BOOT_MESSAGES);
+  it("fits every line on a 320px phone", () => {
+    BOOT_LINES.forEach(({ kind, text, status }) => {
+      const prompt = kind === "command" ? "$ " : "";
+      const result = status ? ` [ ${status} ]` : "";
+      expect((prompt + text + result).length).toBeLessThanOrEqual(36);
+    });
   });
 });

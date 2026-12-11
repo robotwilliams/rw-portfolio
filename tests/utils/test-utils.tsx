@@ -1,44 +1,9 @@
 /**
  * Test Utilities for React Testing Library
  *
- * This file contains reusable test utilities and custom render functions
- * that provide common testing functionality across all component tests.
- * It includes providers, mocks, and helper functions for consistent testing.
+ * This file contains reusable test utilities that provide common testing functionality across all component tests.
+ * It includes mocks and helper functions for consistent testing.
  */
-
-import React from "react";
-import {
-  render,
-  RenderOptions,
-  screen,
-  fireEvent,
-} from "@testing-library/react";
-import { ProjectWindowContextProvider } from "@/components/ProjectWindowContext";
-
-/**
- * Custom Render Function with Providers
- *
- * This custom render function wraps components with necessary providers
- * for testing, specifically the ProjectWindowContextProvider which is required
- * for components that use the project window context.
- *
- * Usage:
- * const { getByText } = renderWithProviders(<MyComponent />);
- *
- * @param ui - The React component to render
- * @param options - Additional render options
- * @returns Render result with all necessary providers
- */
-const AllTheProviders = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <ProjectWindowContextProvider>{children}</ProjectWindowContextProvider>
-  );
-};
-
-const customRender = (
-  ui: React.ReactElement,
-  options?: Omit<RenderOptions, "wrapper">
-) => render(ui, { wrapper: AllTheProviders, ...options });
 
 /**
  * Mock window dimensions for responsive testing
@@ -164,7 +129,7 @@ export const testData = {
 
 // Re-export everything from testing library
 export * from "@testing-library/react";
-export { customRender as render, screen, fireEvent, waitFor as rtlWaitFor };
+export { waitFor as rtlWaitFor } from "@testing-library/react";
 
 /**
  * Mock Data for Testing

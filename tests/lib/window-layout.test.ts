@@ -1,16 +1,32 @@
 import {
   clampWindowPosition,
+  getCascadedPosition,
   getResponsiveWindowSize,
   TASKBAR_RESERVE,
   VIEWPORT_GUTTER,
 } from "@/lib/window-layout";
 
 describe("window layout", () => {
-  it("keeps the original desktop window size", () => {
-    expect(getResponsiveWindowSize(1200, 800)).toEqual({
-      width: 850,
-      height: 550,
-    });
+  it("gives a desktop window a share of the screen", () => {
+    expect(getResponsiveWindowSize(1280, 800)).toEqual({ width: 870, height: 592 });
+  });
+
+  it("caps a window on a huge screen", () => {
+    expect(getResponsiveWindowSize(2560, 1440)).toEqual({ width: 1120, height: 820 });
+  });
+
+  it("fills a phone screen inside the gutters", () => {
+    const size = getResponsiveWindowSize(390, 844);
+
+    expect(size).toEqual({ width: 358, height: 756 });
+    expect(getCascadedPosition(size, 2, 390, 844)).toEqual({ x: 16, y: 16 });
+  });
+
+  it("centers the first window and cascades the next", () => {
+    const size = { width: 800, height: 400 };
+
+    expect(getCascadedPosition(size, 0, 1200, 800)).toEqual({ x: 200, y: 172 });
+    expect(getCascadedPosition(size, 1, 1200, 800)).toEqual({ x: 235, y: 207 });
   });
 
   it("keeps a tall phone window on screen", () => {

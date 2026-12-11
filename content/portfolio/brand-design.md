@@ -57,8 +57,6 @@ Built with React and Next.js for optimal performance and SEO. The site uses Tail
 
 The new website has significantly improved the company's online presence, with:
 
-- 40% increase in contact form submissions
-- 60% improvement in page load times
 - Better search engine rankings for local landscape services
 - Positive feedback from clients about the professional appearance
 

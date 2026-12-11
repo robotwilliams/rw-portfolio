@@ -2,51 +2,29 @@ import ConditionalLayout from "@/components/ConditionalLayout";
 import { getAllPortfolioProjects } from "@/lib/markdown";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import {
-  IBM_Plex_Mono,
-  Press_Start_2P,
-  Source_Code_Pro,
-} from "next/font/google";
+import { IBM_Plex_Sans, Jersey_10, VT323 } from "next/font/google";
 import "./globals.css";
+import "./boot.css";
 
-// Fonts: IBM Plex Mono for retro terminal look, Press Start 2P for pixelated headings, Source Code Pro for code
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+const uiFont = Jersey_10({ variable: "--font-ui", subsets: ["latin"], weight: "400" });
+
+const bodyFont = IBM_Plex_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600", "700"],
 });
 
-const pressStart2P = Press_Start_2P({
-  variable: "--font-press-start-2p",
+const terminalFont = VT323({
+  variable: "--font-terminal",
   subsets: ["latin"],
   weight: "400",
 });
 
-const sourceCodePro = Source_Code_Pro({
-  variable: "--font-source-code-pro",
-  subsets: ["latin"],
-  weight: ["400", "600"],
-});
-
 // Site metadata for SEO and social sharing
 export const metadata: Metadata = {
-  title: "Rob W - Creative Developer & Designer",
+  title: "Robot Williams | Rob Williams, Frontend Maker",
   description:
-    "Portfolio of Rob W, a creative developer and designer building digital experiences that matter.",
-  // Additional metadata can be added here:
-  // keywords: ["web development", "design", "portfolio"],
-  // authors: [{ name: "Rob W" }],
-  // creator: "Rob W",
-  // openGraph: {
-  //   title: "Rob W - Creative Developer & Designer",
-  //   description: "Portfolio of Rob W, a creative developer and designer building digital experiences that matter.",
-  //   type: "website",
-  // },
-  // twitter: {
-  //   card: "summary_large_image",
-  //   title: "Rob W - Creative Developer & Designer",
-  //   description: "Portfolio of Rob W, a creative developer and designer building digital experiences that matter.",
-  // },
+    "The robotOS portfolio of Rob Williams, a frontend maker in Seattle. Click around!",
 };
 
 export const viewport: Viewport = {
@@ -64,10 +42,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body
-        className={`${ibmPlexMono.variable} ${pressStart2P.variable} ${sourceCodePro.variable} antialiased`}
-      >
+    <html lang="en" className={`${uiFont.variable} ${bodyFont.variable} ${terminalFont.variable}`}>
+      <body className="antialiased">
         {/* Desktop interface for main site, plain layout for admin and 404 */}
         <ConditionalLayout projectSlugs={getAllPortfolioProjects().map((project) => project.slug)}>
           {children}

@@ -42,8 +42,6 @@ Built on WordPress with custom development for the learning management system. T
 
 The new platform has significantly expanded Springboard Collaborative's reach:
 
-- **300% increase** in program registrations
-- **50% improvement** in resource downloads
 - **Better engagement** with educational content
 - **Increased donor support** through improved transparency
 - **Positive feedback** from educators and parents

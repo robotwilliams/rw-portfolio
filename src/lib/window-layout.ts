@@ -8,41 +8,25 @@ export type WindowPosition = {
   y: number;
 };
 
-/** Space kept clear for the taskbar and a small gap above it. */
-export const TASKBAR_RESERVE = 72;
-
 /** Gap between a window edge and the screen edge. */
 export const VIEWPORT_GUTTER = 16;
 
-const BASE_WIDTH = 850;
-const BASE_HEIGHT = 550;
+const TASKBAR_HEIGHT = 56;
 
-function readScreen(): { width: number; height: number } {
-  if (typeof window === "undefined") {
-    return { width: 1200, height: 800 };
-  }
+/** Space kept clear for the taskbar and a small gap above it. */
+export const TASKBAR_RESERVE = TASKBAR_HEIGHT + VIEWPORT_GUTTER;
 
-  return { width: window.innerWidth, height: window.innerHeight };
+const CASCADE_OFFSET = 35;
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.round(Math.min(Math.max(value, min), max));
 }
 
+/** Largest window that fits the screen with a gutter on every side. */
 export function getViewportLimits(screenWidth: number, screenHeight: number): WindowSize {
   return {
     width: Math.max(220, screenWidth - VIEWPORT_GUTTER * 2),
-    height: Math.max(140, screenHeight - TASKBAR_RESERVE),
-  };
-}
-
-/** Shrinks a preferred size so the window stays on screen above the taskbar. */
-export function fitToViewport(
-  size: WindowSize,
-  screenWidth: number,
-  screenHeight: number,
-): WindowSize {
-  const limits = getViewportLimits(screenWidth, screenHeight);
-
-  return {
-    width: Math.round(Math.min(size.width, limits.width)),
-    height: Math.round(Math.min(size.height, limits.height)),
+    height: Math.max(140, screenHeight - VIEWPORT_GUTTER - TASKBAR_RESERVE),
   };
 }
 
@@ -53,85 +37,45 @@ export function clampWindowPosition(
   screenWidth: number,
   screenHeight: number,
 ): WindowPosition {
-  const maxX = Math.max(0, screenWidth - size.width - VIEWPORT_GUTTER);
-  const maxY = Math.max(0, screenHeight - size.height - TASKBAR_RESERVE);
-
   return {
-    x: Math.min(Math.max(0, x), maxX),
-    y: Math.min(Math.max(0, y), maxY),
+    x: clamp(x, 0, Math.max(0, screenWidth - size.width - VIEWPORT_GUTTER)),
+    y: clamp(y, 0, Math.max(0, screenHeight - size.height - TASKBAR_RESERVE)),
   };
 }
 
-/**
- * Preferred window size for the current screen.
- * Large desktops keep the original sizes. Short screens, including a phone
- * turned sideways or a fold cover display, are capped to the real viewport.
- */
+/** Small and short screens get the whole viewport, larger ones a share of it. */
 export function getResponsiveWindowSize(
-  screenWidth?: number,
-  screenHeight?: number,
+  screenWidth = window.innerWidth,
+  screenHeight = window.innerHeight,
 ): WindowSize {
-  const screen = readScreen();
-  const width = screenWidth ?? screen.width;
-  const height = screenHeight ?? screen.height;
-  const availableHeight = Math.max(140, height - TASKBAR_RESERVE);
-  const limits = getViewportLimits(width, height);
+  const limits = getViewportLimits(screenWidth, screenHeight);
 
-  let preferred: WindowSize;
-
-  // Cover displays and landscape phones. Fit the real short side first.
-  if (height <= 480) {
-    preferred = {
-      width: Math.min(limits.width, width <= 600 ? width - VIEWPORT_GUTTER * 2 : Math.floor(BASE_WIDTH * 0.75)),
-      height: Math.floor(availableHeight * 0.94),
-    };
-    return fitToViewport(preferred, width, height);
+  if (screenWidth <= 768 || screenHeight <= 480) {
+    return limits;
   }
 
-  if (width <= 360) {
-    preferred = {
-      width: Math.min(300, limits.width),
-      height: Math.floor(availableHeight * 0.88),
-    };
-  } else if (width <= 480) {
-    preferred = {
-      width: Math.min(340, limits.width),
-      height: Math.floor(availableHeight * 0.88),
-    };
-  } else if (width <= 600) {
-    preferred = {
-      width: Math.min(400, limits.width),
-      height: Math.floor(availableHeight * 0.86),
-    };
-  } else if (width <= 768) {
-    const widthScale = Math.max(0.6, width / 768);
-    preferred = {
-      width: Math.floor(BASE_WIDTH * widthScale),
-      height: Math.floor(availableHeight * 0.82),
-    };
-  } else if (width <= 1024) {
-    const widthScale = Math.max(0.75, width / 1024);
-    preferred = {
-      width: Math.floor(BASE_WIDTH * widthScale),
-      height: Math.min(BASE_HEIGHT, Math.floor(availableHeight * 0.78)),
-    };
-  } else if (width < 1200) {
-    const scale = Math.max(0.7, width / 1200);
-    preferred = {
-      width: Math.floor(BASE_WIDTH * scale),
-      height: Math.floor(BASE_HEIGHT * scale),
-    };
-  } else if (width >= 1400) {
-    const scale = Math.min(1.4, width / 1400);
-    preferred = {
-      width: Math.floor(BASE_WIDTH * scale),
-      height: Math.floor(BASE_HEIGHT * scale),
-    };
-  } else {
-    preferred = { width: BASE_WIDTH, height: BASE_HEIGHT };
-  }
+  return {
+    width: Math.min(limits.width, clamp(screenWidth * 0.68, 720, 1120)),
+    height: Math.min(limits.height, clamp(screenHeight * 0.74, 480, 820)),
+  };
+}
 
-  return fitToViewport(preferred, width, height);
+/** Centers a window above the taskbar. Each further index sits a step down and right. */
+export function getCascadedPosition(
+  size: WindowSize,
+  index = 0,
+  screenWidth = window.innerWidth,
+  screenHeight = window.innerHeight,
+): WindowPosition {
+  const offset = index * CASCADE_OFFSET;
+
+  return clampWindowPosition(
+    (screenWidth - size.width) / 2 + offset,
+    (screenHeight - TASKBAR_HEIGHT - size.height) / 2 + offset,
+    size,
+    screenWidth,
+    screenHeight,
+  );
 }
 
 let topZIndex = 0;

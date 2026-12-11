@@ -1,23 +1,9 @@
-/**
- * WindowLoader Component
- *
- * A spinning dot loader that appears when windows are opening.
- * Uses a pixel-perfect spinning animation with RobotOS styling.
- * Fades out to reveal the window content when loading is complete.
- */
-
-interface WindowLoaderProps {
-  isLoading: boolean;
-}
-
-export default function WindowLoader({ isLoading }: WindowLoaderProps) {
-  if (!isLoading) return null;
-
+// Covers a window's content while it opens
+export default function WindowLoader() {
   return (
-    <div className="window-loader-overlay">
-      <div className="window-loader">
-        <div className="window-loader-spinner"></div>
-      </div>
+    <div className="window-loader-overlay" role="status">
+      <div className="window-loader" aria-hidden="true" />
+      <span className="sr-only">Loading</span>
     </div>
   );
 }

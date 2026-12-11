@@ -43,7 +43,7 @@ The site features a **Windows 98-inspired desktop interface** that includes:
 - **Taskbar**: Bottom taskbar with start menu and running applications
 - **Authentic Pixel Art Icons**: Pixel-perfect replicas of classic Windows 98 icons
 - **Interactive Work Environment**: Project grid that opens detailed project windows
-- **Window Management**: Only one project window open at a time with proper stacking
+- **Window Management**: Projects and photos open in their own windows, several at a time
 - **Authentic Styling**: Accurate recreation of Windows 98 visual design and interactions
 - **Time-based Backgrounds**: Dynamic gradients that change based on time of day
 - **Live Clock**: Authentic digital clock in the taskbar
@@ -78,64 +78,32 @@ rw-portfolio/
 │   ├── app/                   # Next.js app router
 │   │   ├── api/               # API routes
 │   │   │   └── content/       # Content API endpoints
-│   │   ├── globals.css        # 3,436 lines of RobotOS styling
+│   │   ├── globals.css        # robotOS styles
+│   │   ├── boot.css           # Boot screen styles
 │   │   ├── layout.tsx         # Root layout with fonts
 │   │   └── page.tsx           # Home page component
 │   ├── components/            # React components
-│   │   ├── RetroDesktop.tsx   # Main desktop interface (993 lines)
-│   │   ├── WindowContent.tsx  # Dynamic content loader (556 lines)
-│   │   ├── ProjectWindow.tsx  # Project detail windows (587 lines)
-│   │   ├── PageLayout.tsx     # Reusable layout system (261 lines)
+│   │   ├── RetroDesktop.tsx   # Main desktop interface
+│   │   ├── WindowContent.tsx  # Dynamic content loader
+│   │   ├── ProjectWindow.tsx  # Project detail windows
+│   │   ├── PageLayout.tsx     # Reusable layout system
 │   │   └── ...                # Additional components
 │   └── lib/                   # Utility functions
-│       └── markdown.ts        # Content processing (192 lines)
+│       └── markdown.ts        # Content processing
 ├── tests/                     # Comprehensive test suite
 ├── public/                    # Static assets and icons
 └── package.json
 ```
 
-## Core Components Architecture
+## Core Components
 
-### RetroDesktop.tsx (993 lines)
-
-The main desktop interface providing:
-
-- **Window Management System**: Open, close, minimize, drag, resize windows with cascading positioning
-- **Desktop Icons**: Navigation with authentic Windows 98 styling and hover effects
-- **Taskbar**: Start menu, running applications, live digital clock
-- **Time-based Backgrounds**: Dynamic gradients that change based on time of day (morning/afternoon/evening/night)
-- **Responsive Design**: Mobile-first window sizing and positioning
-- **Z-Index Management**: Proper window stacking order and activation
-
-### WindowContent.tsx (556 lines)
-
-Dynamic content loader handling:
-
-- **Page-specific Rendering**: Home, about, work, contact pages with consistent layouts
-- **Interactive Work Grid**: Project icons that open detailed windows (only one at a time)
-- **API Integration**: Content loading from markdown files via API routes
-- **Window State Management**: Single project window policy with proper cleanup
-- **Error Handling**: Graceful error states with retry functionality
-
-### ProjectWindow.tsx (587 lines)
-
-Individual project detail windows featuring:
-
-- **Draggable Interface**: Move windows around the desktop with mouse event handling
-- **Markdown Rendering**: Convert project content to HTML with proper styling
-- **Project Metadata**: Client, duration, technologies, live links, GitHub links
-- **Responsive Positioning**: Mobile and desktop layouts with proper constraints
-- **Portal Rendering**: Windows rendered outside main component tree for proper z-indexing
-
-### PageLayout.tsx (261 lines)
-
-Reusable layout system with:
-
-- **ContentSection**: Organized content areas with icons and headings
-- **InfoGrid**: Responsive information cards with hover effects
-- **InfoCard**: Styled cards with 3D button effects and hover states
-- **LinkButton**: Styled external links with RobotOS aesthetics
-- **Error Handling**: Graceful error states and retry mechanisms
+- **RetroDesktop.tsx**: Desktop icons, open windows, Start menu and taskbar
+- **DesktopSky.tsx**: The sky, clouds and hills, which follow the time of day
+- **RetroWindow.tsx**: A window that can be dragged, resized, minimized and closed
+- **WindowContent.tsx**: What the About, Work and Contact windows show
+- **ProjectWindow.tsx**: What a project window shows
+- **PageLayout.tsx**: The header, sections and messages that window pages share
+- **BootScreen.tsx**: The boot screen shown on first load
 
 ## API Architecture
 
@@ -151,30 +119,6 @@ Reusable layout system with:
 1. **Markdown Files** → **Gray-matter Parsing** → **Frontmatter + Content**
 2. **Content** → **Remark Processing** → **HTML Output**
 3. **API Response** → **Client-side Rendering** → **Desktop Windows**
-
-## State Management
-
-### Window Management System
-
-```typescript
-interface Window {
-  id: string;
-  title: string;
-  isOpen: boolean;
-  isMinimized: boolean;
-  zIndex: number;
-  position: { x: number; y: number };
-  size: { width: number; height: number };
-}
-```
-
-### Key Features
-
-- **Cascading Positioning**: Windows open in staggered positions to avoid overlap
-- **Drag & Resize**: Mouse event handling for window manipulation with constraints
-- **Z-Index Management**: Proper window stacking order and activation
-- **Responsive Sizing**: Mobile-first window dimensions (280-850px width)
-- **Single Project Window**: Only one project detail open at a time for performance
 
 ## CMS System
 
@@ -345,29 +289,12 @@ npm run build
 npm start
 ```
 
-## Advanced Features
+## Design
 
-### Time-based Interface
-
-- **Dynamic Backgrounds**: Morning, afternoon, evening, night gradients with smooth transitions
-- **Animated Clouds**: Pixel art clouds with parallax movement across the desktop
-- **Live Clock**: Authentic digital clock in taskbar with hourglass animation
-- **Icon Text Colors**: Adaptive text colors based on time of day for optimal contrast
-
-### Authentic Windows 98 Experience
-
-- **3D Button Effects**: Inset/outset borders for authentic Windows 98 feel
-- **Pixel Art Enhancement**: CSS filters for retro appearance and authentic pixelation
-- **Window Controls**: Minimize, close, resize handles with proper styling
-- **Start Menu**: Dropdown navigation with hover effects and icon animations
-- **Taskbar**: Running applications, system tray, and live clock display
-
-### Interactive Elements
-
-- **Hover Effects**: Authentic Windows 98 hover states throughout the interface
-- **Click Animations**: Button press effects and visual feedback
-- **Window Transitions**: Smooth opening, closing, and minimizing animations
-- **Icon Selection**: Visual feedback for selected desktop icons
+- **Pixel art**: All art is drawn small and shown at twice its size, in a 16-to-32-bit style
+- **Time of day**: Morning, afternoon, evening and night each have their own sky
+- **Type**: A pixel font for the desktop itself, and a plain sans font for reading
+- **Motion**: Animations stop for visitors who prefer reduced motion
 
 ## Development Workflow
 
