@@ -1,4 +1,5 @@
 import { requireAuth } from "@/lib/admin-auth-server";
+import { isValidSlug } from "@/lib/utils";
 import fs from "fs";
 import matter from "gray-matter";
 import { NextRequest, NextResponse } from "next/server";
@@ -108,10 +109,7 @@ export async function POST(request: NextRequest) {
     // Check authentication
     const auth = await requireAuth();
     if (!auth.authenticated) {
-      return NextResponse.json(
-        { success: false, error: "Unauthorized" },
-        { status: 401 }
-      );
+      return auth.response;
     }
 
     const { type, slug, frontmatter, content } = await request.json();
@@ -119,6 +117,13 @@ export async function POST(request: NextRequest) {
     if (!type || !slug || !content) {
       return NextResponse.json(
         { success: false, error: "Missing required fields" },
+        { status: 400 }
+      );
+    }
+
+    if (!isValidSlug(slug)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid slug" },
         { status: 400 }
       );
     }

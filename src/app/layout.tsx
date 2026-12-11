@@ -1,4 +1,5 @@
 import ConditionalLayout from "@/components/ConditionalLayout";
+import { getAllPortfolioProjects } from "@/lib/markdown";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import {
@@ -67,8 +68,10 @@ export default function RootLayout({
       <body
         className={`${ibmPlexMono.variable} ${pressStart2P.variable} ${sourceCodePro.variable} antialiased`}
       >
-        {/* Desktop interface for main site, plain layout for admin */}
-        <ConditionalLayout>{children}</ConditionalLayout>
+        {/* Desktop interface for main site, plain layout for admin and 404 */}
+        <ConditionalLayout projectSlugs={getAllPortfolioProjects().map((project) => project.slug)}>
+          {children}
+        </ConditionalLayout>
         <Analytics />
       </body>
     </html>

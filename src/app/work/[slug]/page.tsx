@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="bg-[#ffffff] border border-[#808080] p-3">
               <span className="text-xs text-[#808080]">Date</span>
               <p className="font-medium text-sm">
-                {new Date(project.date).toLocaleDateString()}
+                {new Date(project.date).toLocaleDateString(undefined, { timeZone: "UTC" })}
               </p>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { requireAuth } from "@/lib/admin-auth-server";
+import { isValidSlug } from "@/lib/utils";
 
 /**
  * GET /api/admin/get-raw-project/[slug]
@@ -21,6 +22,10 @@ export async function GET(
     }
 
     const { slug } = await params;
+    if (!isValidSlug(slug)) {
+      return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
+    }
+
     const filePath = path.join(
       process.cwd(),
       "content",

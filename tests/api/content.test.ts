@@ -111,7 +111,7 @@ describe("Content API", () => {
       const mockExistsSync = jest.spyOn(fs, "existsSync");
 
       mockExistsSync.mockReturnValue(true);
-      mockReadFileSync.mockImplementation(() => {
+      mockReadFileSync.mockImplementationOnce(() => {
         throw new Error("File read error");
       });
 

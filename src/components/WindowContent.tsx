@@ -2,6 +2,7 @@
 import { PortfolioProject, WindowContentProps } from "@/types";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { nextZIndex } from "@/lib/window-layout";
 import PageLayout, {
   ContentSection,
   InfoCard,
@@ -23,6 +24,7 @@ export default function WindowContent({ page }: WindowContentProps) {
       project: PortfolioProject;
       position: { x: number; y: number };
       isActive: boolean;
+      zIndex: number;
     };
   }>({});
   const [activeWindow, setActiveWindow] = useState<string | null>(null);
@@ -113,6 +115,7 @@ export default function WindowContent({ page }: WindowContentProps) {
         project,
         position: { x, y },
         isActive: true,
+        zIndex: nextZIndex(),
       },
     });
     setActiveWindow(windowId);
@@ -130,14 +133,13 @@ export default function WindowContent({ page }: WindowContentProps) {
   };
 
   const activateWindow = (windowId: string) => {
+    const zIndex = nextZIndex();
     setActiveWindow(windowId);
-    setOpenWindows((prev) => {
-      const newWindows = { ...prev };
-      Object.keys(newWindows).forEach((id) => {
-        newWindows[id].isActive = id === windowId;
-      });
-      return newWindows;
-    });
+    setOpenWindows((prev) =>
+      prev[windowId]
+        ? { ...prev, [windowId]: { ...prev[windowId], isActive: true, zIndex } }
+        : prev
+    );
   };
 
   const moveWindow = (windowId: string, x: number, y: number) => {
@@ -354,7 +356,7 @@ export default function WindowContent({ page }: WindowContentProps) {
               return (
                 <div key={category} style={{ minWidth: '200px', flex: '1 1 200px' }}>
                   <InfoCard title={category}>
-                    {categoryProjects.length} projects
+                    {categoryProjects.length} {categoryProjects.length === 1 ? "project" : "projects"}
                   </InfoCard>
                 </div>
               );
@@ -372,6 +374,7 @@ export default function WindowContent({ page }: WindowContentProps) {
             onActivate={() => activateWindow(windowId)}
             position={windowData.position}
             onMove={(x, y) => moveWindow(windowId, x, y)}
+            zIndex={windowData.zIndex}
           />
         ))}
       </PageLayout>

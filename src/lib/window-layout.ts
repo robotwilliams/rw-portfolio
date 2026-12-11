@@ -133,3 +133,11 @@ export function getResponsiveWindowSize(
 
   return fitToViewport(preferred, width, height);
 }
+
+let topZIndex = 0;
+
+// Every window takes its z-index from here, so the last one opened or clicked is on top
+export function nextZIndex(): number {
+  topZIndex += 1;
+  return topZIndex;
+}

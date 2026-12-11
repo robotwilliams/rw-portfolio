@@ -97,6 +97,7 @@ export interface ProjectWindowProps {
   onActivate?: () => void;
   position?: { x: number; y: number };
   onMove?: (x: number, y: number) => void;
+  zIndex?: number;
 }
 
 /**
