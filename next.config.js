@@ -4,6 +4,7 @@ const nextConfig = {
   // imports for src/app on this Windows path (missing the src/ segment).
   typedRoutes: false,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   // Enable experimental features if needed
   // experimental: {
   //   turbo: {

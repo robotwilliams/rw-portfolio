@@ -10,6 +10,7 @@ import {
   clampWindowPosition,
   getResponsiveWindowSize,
   getViewportLimits,
+  nextZIndex,
 } from "@/lib/window-layout";
 import { Window } from "@/types";
 
@@ -142,11 +143,6 @@ export default function RetroDesktop() {
 
   // Auto-open window for current route on mount/pathname change
   useEffect(() => {
-    // Skip window management for work page - it has its own window system
-    if (pathname === "/work") {
-      return;
-    }
-
     const currentPage = navigation.find((item) =>
       item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href) ?? false
     );
@@ -160,7 +156,7 @@ export default function RetroDesktop() {
         title: currentPage.name,
         isOpen: true,
         isMinimized: false,
-        zIndex: windows.length + 1,
+        zIndex: nextZIndex(),
         position: cascadePos,
         size: windowSize,
       };
@@ -285,6 +281,7 @@ export default function RetroDesktop() {
 
   // Opens a window or brings existing one to front
   const openWindow = (href: string, title: string) => {
+    const zIndex = nextZIndex();
     const existingWindow = windows.find((w) => w.id === href);
     if (existingWindow) {
       // Bring existing window to front
@@ -295,7 +292,7 @@ export default function RetroDesktop() {
             ? {
               ...w,
               isMinimized: false,
-              zIndex: Math.max(...prev.map((w) => w.zIndex)) + 1,
+              zIndex,
             }
             : w
         )
@@ -312,7 +309,7 @@ export default function RetroDesktop() {
         title,
         isOpen: true,
         isMinimized: false,
-        zIndex: Math.max(...windows.map((w) => w.zIndex), 0) + 1,
+        zIndex,
         position: cascadePos,
         size: windowSize,
       };
@@ -345,8 +342,9 @@ export default function RetroDesktop() {
   };
 
   const unminimizeWindow = (id: string) => {
+    const zIndex = nextZIndex();
     setWindows((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, isMinimized: false } : w))
+      prev.map((w) => (w.id === id ? { ...w, isMinimized: false, zIndex } : w))
     );
     setActiveWindow(id);
   };
@@ -354,13 +352,8 @@ export default function RetroDesktop() {
   // Brings window to front by bumping its z-index
   const bringToFront = (id: string) => {
     setActiveWindow(id);
-    setWindows((prev) =>
-      prev.map((w) => ({
-        ...w,
-        zIndex:
-          w.id === id ? Math.max(...prev.map((w) => w.zIndex)) + 1 : w.zIndex,
-      }))
-    );
+    const zIndex = nextZIndex();
+    setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, zIndex } : w)));
   };
 
   const capturePointer = (e: React.PointerEvent<HTMLElement>) => {
@@ -565,7 +558,7 @@ export default function RetroDesktop() {
             height: window.size.height,
             zIndex: window.zIndex,
           }}
-          onClick={() => bringToFront(window.id)}
+          onPointerDown={() => bringToFront(window.id)}
         >
           {/* Window Titlebar */}
           <header

@@ -42,6 +42,7 @@ export default function ProjectWindow({
   onActivate,
   position: externalPosition,
   onMove,
+  zIndex,
 }: ProjectWindowProps) {
   const [htmlContent, setHtmlContent] = useState<string>("");
   const mounted = useSyncExternalStore(
@@ -217,7 +218,6 @@ export default function ProjectWindow({
     }
 
     e.preventDefault();
-    e.stopPropagation();
     capturePointer(e);
     setIsResizing(true);
     setResizeStart({
@@ -237,24 +237,17 @@ export default function ProjectWindow({
           top: position.y,
           width: windowSize.width,
           height: windowSize.height,
-          zIndex: 999, // Higher than main windows but lower than taskbar (1000)
+          zIndex,
         }}
-        onClick={(e) => {
-          e.stopPropagation();
-          if (onActivate) {
-            onActivate();
-          }
+        onPointerDown={(e) => {
+          e.stopPropagation(); // Keep the Work window behind this one
+          onActivate?.();
         }}
       >
         {/* Window Titlebar */}
         <div
           className={`window-titlebar cursor-move ${isActive ? "active" : ""}`}
-          onPointerDown={(e) => {
-            startDrag(e);
-            if (onActivate) {
-              onActivate();
-            }
-          }}
+          onPointerDown={startDrag}
         >
           <div className="flex items-center space-x-2">
             <span>{project.title}</span>
@@ -318,7 +311,7 @@ export default function ProjectWindow({
                   {project.duration}
                 </InfoCard>
                 <InfoCard title="Date">
-                  {new Date(project.date).toLocaleDateString()}
+                  {new Date(project.date).toLocaleDateString(undefined, { timeZone: "UTC" })}
                 </InfoCard>
               </InfoGrid>
             </ContentSection>

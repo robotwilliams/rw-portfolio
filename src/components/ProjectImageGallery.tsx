@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { clampWindowPosition, getResponsiveWindowSize } from "@/lib/window-layout";
+import { clampWindowPosition, getResponsiveWindowSize, nextZIndex } from "@/lib/window-layout";
 
 /**
  * Project Image Gallery Component
@@ -38,11 +38,12 @@ interface ImageWindowProps {
   image: ProjectImage;
   onClose: () => void;
   onMinimize: () => void;
+  onActivate: () => void;
   position: { x: number; y: number };
   zIndex: number;
 }
 
-function ImageWindow({ image, onClose, onMinimize, position, zIndex }: ImageWindowProps) {
+function ImageWindow({ image, onClose, onMinimize, onActivate, position, zIndex }: ImageWindowProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [windowPosition, setWindowPosition] = useState(position);
@@ -134,6 +135,10 @@ function ImageWindow({ image, onClose, onMinimize, position, zIndex }: ImageWind
         minHeight: 0,
         overflow: "hidden",
       }}
+      onPointerDown={(e) => {
+        e.stopPropagation(); // Keep the project window behind this one
+        onActivate();
+      }}
     >
       {/* Window Titlebar */}
       <div
@@ -205,7 +210,6 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
       zIndex: number;
     };
   }>({});
-  const [nextZIndex, setNextZIndex] = useState(1000);
 
   const openImageWindow = (image: ProjectImage, index: number) => {
     const windowId = `image-${index}`;
@@ -227,11 +231,9 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
       [windowId]: {
         image,
         position,
-        zIndex: nextZIndex,
+        zIndex: nextZIndex(),
       },
     }));
-
-    setNextZIndex(prev => prev + 1);
   };
 
   const closeImageWindow = (windowId: string) => {
@@ -240,6 +242,13 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
       delete newWindows[windowId];
       return newWindows;
     });
+  };
+
+  const activateImageWindow = (windowId: string) => {
+    const zIndex = nextZIndex();
+    setOpenWindows(prev =>
+      prev[windowId] ? { ...prev, [windowId]: { ...prev[windowId], zIndex } } : prev
+    );
   };
 
   const minimizeImageWindow = (windowId: string) => {
@@ -333,6 +342,7 @@ export default function ProjectImageGallery({ images, className = "" }: ProjectI
           image={windowData.image}
           onClose={() => closeImageWindow(windowId)}
           onMinimize={() => minimizeImageWindow(windowId)}
+          onActivate={() => activateImageWindow(windowId)}
           position={windowData.position}
           zIndex={windowData.zIndex}
         />
