@@ -2148,6 +2148,7 @@
 
     .retro-window.sticky-note {
       width: auto;
+      max-width: calc(100vw - 96px); /* Leaves room for the helper */
       margin-bottom: 2px;
       box-shadow: 4px 4px 0 var(--shade);
     }
@@ -2181,6 +2182,7 @@
 
     .sticky-note-paper > a {
       margin-top: 0;
+      white-space: normal;
       font-size: min(18px, 5.6vw);
     }
   }

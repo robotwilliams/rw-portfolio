@@ -1,5 +1,5 @@
 ---
-title: Rob Williams
+title: About
 description: Frontend developer and designer in Seattle.
 ---
 

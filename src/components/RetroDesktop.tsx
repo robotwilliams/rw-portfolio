@@ -167,7 +167,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
           </div>
         </DesktopSky>
 
-        <DesktopHelper />
+        <DesktopHelper featured={content.projects.find((project) => project.featured)} />
 
         <nav className="desktop-icons" aria-label="Desktop">
           {apps.map((app) => (

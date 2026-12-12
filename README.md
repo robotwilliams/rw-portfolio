@@ -44,7 +44,7 @@ After that you are on a desktop. Opening another window does not load a new page
 
 Next.js wants every address to have its own page. I want every address to show the same desktop. `ConditionalLayout.tsx` sorts that out. If the address belongs to the portfolio it ignores the page and shows `RetroDesktop`. Anything else like `/admin` gets its normal page.
 
-It has one catch. What the pages in `src/app/about`, `src/app/work` and `src/app/contact` draw never reaches the screen. They are there so the address exists and so search engines get a title. If you want to change what a window says then go to `src/components/WindowContent.tsx` or the markdown.
+It has one catch. What the pages in `src/app/about`, `src/app/work` and `src/app/contact` draw never reaches the screen. They are there so the address exists and so search engines get a title. If you want to change what a window says then go to the markdown or `src/components/WindowContent.tsx`.
 
 ## Windows
 
@@ -119,7 +119,7 @@ If your device asks for less motion then the clouds stop and the boot screen hol
 
 ## Changing the words
 
-Most of it is in `content`. The window titles are in `WindowContent.tsx`.
+Most of it is in `content`. The top of each page file has the heading and intro for its window.
 
 ```
 content/
@@ -152,13 +152,13 @@ gallery:
 The write up goes here.
 ```
 
-Drop a new file in `content/portfolio` and it shows up in Work. Name the file after the slug. Newest projects come first. `featured: true` puts a yellow tab on the folder.
+Drop a new file in `content/portfolio` and it shows up in Work. Name the file after the slug. Newest projects come first. `featured: true` puts a yellow tab on the folder and the robot's note links to it. So feature one project at a time.
 
-The email address, social links and the robot's note are in `src/lib/site.ts`. There is a Resume button too. It stays hidden until you put `resume.pdf` in `public` and set `RESUME_URL` in that same file.
+The email address, social links and the rest of the note are in `src/lib/site.ts`. There is a Resume button too. It stays hidden until you put `resume.pdf` in `public` and set `RESUME_URL` in that same file.
 
 ### Editing from the browser
 
-Go to `/admin` and log in. You can edit the About and Contact pages and any project that already exists. New projects start as a file.
+Go to `/admin` and log in. You can edit the About, Contact and Privacy pages and any project that already exists. New projects start as a file.
 
 Saving does one of two things:
 

@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { nextZIndex } from "@/lib/window-layout";
-import StickyNote from "./StickyNote";
+import StickyNote, { type StickyNoteProps } from "./StickyNote";
 
 // A small robot that looks over the taskbar and holds the sticky note
-export default function DesktopHelper() {
+export default function DesktopHelper({ featured }: Pick<StickyNoteProps, "featured">) {
   const [isOpen, setIsOpen] = useState(false);
   const [zIndex, setZIndex] = useState(0);
   const helperRef = useRef<HTMLDivElement>(null);
@@ -58,7 +58,7 @@ export default function DesktopHelper() {
           unoptimized
         />
       </button>
-      {isOpen && <StickyNote onClose={close} />}
+      {isOpen && <StickyNote featured={featured} onClose={close} />}
     </div>
   );
 }

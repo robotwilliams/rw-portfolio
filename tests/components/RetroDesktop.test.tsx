@@ -1,4 +1,3 @@
-import { existsSync } from "fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import RetroDesktop from "@/components/RetroDesktop";
 import { NOTE } from "@/lib/site";
@@ -7,7 +6,7 @@ import { mockContent, mockProject } from "../__mocks__/content";
 let mockPath = "/";
 jest.mock("next/navigation", () => ({ usePathname: () => mockPath }));
 
-const projects = [mockProject({ slug: NOTE.featured.slug, title: "Edgewater Landscapes LLC" })];
+const projects = [mockProject({ title: "Edgewater Landscapes LLC", featured: true })];
 const content = mockContent({ projects });
 
 describe("desktop", () => {
@@ -30,7 +29,7 @@ describe("desktop", () => {
   });
 
   it("opens a project on top of Work once", () => {
-    mockPath = `/work/${NOTE.featured.slug}`;
+    mockPath = `/work/${projects[0].slug}`;
     render(<RetroDesktop content={content} />);
     const isOpen = () => screen.queryByRole("region", { name: projects[0].title }) !== null;
     expect(isOpen()).toBe(true);
@@ -93,10 +92,6 @@ describe("desktop", () => {
     fireEvent.click(screen.getByRole("button", { name: "What I'm up to" }));
     fireEvent.click(screen.getByRole("link", { name: /See featured/ }));
     expect(screen.getByRole("region", { name: projects[0].title })).toBeInTheDocument();
-  });
-
-  it("features a project that exists", () => {
-    expect(existsSync(`content/portfolio/${NOTE.featured.slug}.md`)).toBe(true);
   });
 
   it("shows a dialog with the missing address that OK closes", () => {

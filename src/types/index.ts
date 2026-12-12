@@ -13,7 +13,7 @@ export interface PortfolioProject {
   category: string; // Project category (e.g., "Web Development")
   client: string; // Client name
   date: string; // Project completion date
-  duration: string; // Project duration (e.g., "3 months")
+  duration?: string; // Project duration (e.g., "3 months")
 
   // Technical information
   technologies: string[]; // Array of technologies used
@@ -34,10 +34,17 @@ export interface PortfolioProject {
 /** A project with its markdown turned into HTML */
 export type ProjectView = Omit<PortfolioProject, "content"> & { html: string };
 
+/** A page with its markdown turned into HTML */
+export interface PageView {
+  title: string;
+  description: string;
+  html: string;
+}
+
 /** Everything the windows show */
 export interface DesktopContent {
-  about: string;
-  contact: string;
-  privacy: string;
+  about: PageView;
+  contact: PageView;
+  privacy: PageView;
   projects: ProjectView[];
 }

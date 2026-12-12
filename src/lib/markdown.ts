@@ -8,7 +8,7 @@ import type { Root, Heading } from "mdast";
 
 const contentDirectory = path.join(process.cwd(), "content");
 
-import type { DesktopContent, PortfolioProject, ProjectImage } from "@/types";
+import type { DesktopContent, PageView, PortfolioProject, ProjectImage } from "@/types";
 
 // Older projects list gallery images as plain paths
 function transformGalleryData(gallery: unknown): ProjectImage[] {
@@ -30,12 +30,16 @@ function transformGalleryData(gallery: unknown): ProjectImage[] {
   }));
 }
 
-export function getPageContent(pageName: string): string {
+async function getPage(pageName: string): Promise<PageView> {
   const fullPath = path.join(contentDirectory, "pages", `${pageName}.md`);
   const fileContents = fs.readFileSync(fullPath, "utf8");
-  const { content } = matter(fileContents);
+  const { data, content } = matter(fileContents);
 
-  return content;
+  return {
+    title: data.title,
+    description: data.description,
+    html: await markdownToHtml(content),
+  };
 }
 
 // Newest first
@@ -94,9 +98,9 @@ export async function markdownToHtml(markdown: string, headingShift = 0): Promis
 /** The words for every window, so they arrive with the page. */
 export async function getDesktopContent(): Promise<DesktopContent> {
   return {
-    about: await markdownToHtml(getPageContent("about")),
-    contact: await markdownToHtml(getPageContent("contact")),
-    privacy: await markdownToHtml(getPageContent("privacy")),
+    about: await getPage("about"),
+    contact: await getPage("contact"),
+    privacy: await getPage("privacy"),
     projects: await Promise.all(
       getAllPortfolioProjects().map(async ({ content, ...project }) => ({
         ...project,
