@@ -35,9 +35,17 @@
   --purple: #5b2bb5;
   --purple-light: #9067dc;
   --purple-dark: #3d1a85;
-  --teal: #0f7377;
-  --teal-light: #4fb0ac;
-  --teal-dark: #0a5a60;
+  --t0: #073f45;
+  --t1: #0a5a60;
+  --t2: #0f7377;
+  --t3: #1f8580;
+  --t4: #4fb0ac;
+  --t5: #8fd8ce;
+  --t6: #c9eee6;
+  --t7: #d5f1ea;
+  --teal: var(--t2);
+  --teal-light: var(--t4);
+  --teal-dark: var(--t1);
   --sun: #ffcf3f;
   --sun-light: #fff0a8;
   --sun-dark: #d18f1c;
@@ -50,6 +58,8 @@
   --inactive-light: #8f86a5;
   --inactive-dark: #463d5c;
   --field: #7b7289;
+  --title-face: #fdfaff;
+  --subtitle: #3f3560;
 
   --font-display: "Wheaton Capitals", "Arial Black", sans-serif;
   --font-clock: "Digital-7", monospace;
@@ -96,28 +106,26 @@
     outline-offset: 3px;
   }
 
-  /* Headings inside robotOS. Admin pages keep plain Tailwind headings. */
-  :where(.desktop) :is(h1, h2, h4, h5, h6) {
-    color: var(--purple);
+  /* Headings inside robotOS. Admin pages keep plain Tailwind headings.
+     Project markdown arrives two levels down, so its ## is h4 and ### is h5. */
+  :where(.desktop) :is(h1, h2, h4) {
     font-family: var(--font-display);
-    font-size: 22px;
     font-weight: 400;
-    line-height: 1.15;
     text-wrap: balance;
   }
 
-  :where(.desktop) h1 {
-    font-size: clamp(24px, 6cqi, 40px);
+  :where(.desktop) :is(.prose h1, h2, h4) {
+    color: var(--purple-dark);
+    font-size: 24px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 0 var(--lilac-dark);
   }
 
-  :where(.desktop) h2 {
-    font-size: clamp(22px, 5cqi, 28px);
-  }
-
-  :where(.desktop) h3 {
+  :where(.desktop) :is(h3, h5, h6) {
     font-size: 19px;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.3;
   }
 
   :where(.window-content) a:not([class]) {
@@ -614,6 +622,7 @@
     border-color: var(--face-shadow) var(--face-light) var(--face-light) var(--face-shadow);
     background: var(--paper);
     color: var(--ink);
+    line-height: 1.5;
     container: window / inline-size;
   }
 
@@ -906,30 +915,44 @@
      Layout follows the window's width, not the screen's
      ======================================================================== */
 
+  .page-header,
+  .page-body {
+    --gutter: 40px;
+  }
+
   .page-header {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 20px clamp(16px, 4cqi, 40px) 28px;
-    border-bottom: 3px solid var(--ink);
+    gap: 24px;
+    padding: 28px var(--gutter) 30px;
+    border-bottom: 3px solid var(--purple);
     background:
-      repeating-conic-gradient(var(--lilac-dark) 0 25%, transparent 0 50%) 0 100% / 8px 8px repeat-x,
+      repeating-conic-gradient(var(--purple-light) 0 25%, transparent 0 50%) 0 100% / 4px 4px repeat-x,
       var(--lilac);
   }
 
-  .page-header h1 {
-    overflow-wrap: anywhere;
+  .page-header h1,
+  .message > h1 {
+    color: var(--title-face);
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: 2px;
+    overflow-wrap: break-word;
+    -webkit-text-stroke: 4px var(--purple);
+    paint-order: stroke fill;
+    text-shadow: 2px 2px 0 var(--purple), 4px 4px 0 var(--purple-dark);
   }
 
   .page-header p {
     max-width: 60ch;
     margin-top: 4px;
-    color: var(--ink-soft);
-    line-height: 1.5;
+    color: var(--subtitle);
+    font-size: 20px;
+    line-height: 1.45;
   }
 
   .page-body {
-    padding: clamp(20px, 4cqi, 40px) clamp(16px, 4cqi, 40px) 48px;
+    padding: clamp(20px, 4cqi, 40px) var(--gutter) 48px;
   }
 
   .content-section:not(:first-child) {
@@ -979,7 +1002,7 @@
   .project-tile-meta {
     margin-bottom: 4px;
     color: var(--ink-soft);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.4;
   }
 
@@ -994,7 +1017,7 @@
     border: 2px solid var(--field);
     background: var(--white);
     color: var(--ink);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1.5;
   }
@@ -1049,7 +1072,7 @@
 
   .project-facts dt {
     color: var(--ink-soft);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 1.4;
   }
@@ -1158,7 +1181,6 @@
     background: var(--white);
     box-shadow: inset 2px 2px 0 var(--lilac);
     color: var(--ink);
-    font-size: 17px;
   }
 
   textarea.form-input {
@@ -1189,7 +1211,6 @@
     margin-bottom: 20px;
     padding: 10px 16px;
     font-weight: 600;
-    line-height: 1.5;
   }
 
   .form-note.error {
@@ -1240,7 +1261,7 @@
   .prose ul > li::before {
     content: "";
     position: absolute;
-    top: 10px;
+    top: 9px;
     left: -20px;
     width: 8px;
     height: 8px;
@@ -1306,7 +1327,7 @@
     .prose,
     .page-body:has(> .prose) {
       display: grid;
-      grid-template-columns: 13rem minmax(0, 66ch);
+      grid-template-columns: minmax(13rem, min-content) minmax(0, 66ch);
       column-gap: 2rem;
     }
 
@@ -1330,7 +1351,6 @@
     .prose > :is(h1, h2, h4, h5, h6),
     .prose ~ .content-section > h2 {
       grid-column: 1;
-      font-size: 22px;
     }
 
     .contact-form {
@@ -1416,6 +1436,17 @@
     .window-content::-webkit-scrollbar-track {
       margin: 0;
     }
+
+    .page-header h1,
+    .message > h1 {
+      font-size: 34px;
+      text-shadow: 2px 2px 0 var(--purple), 3px 3px 0 var(--purple-dark);
+    }
+
+    .page-header .pixel-icon {
+      width: 48px;
+      height: 48px;
+    }
   }
 
   @media (max-height: 480px) {
@@ -1445,13 +1476,18 @@
       min-height: 38px;
     }
 
-    .page-header {
-      padding-block: 8px 16px;
+    .page-header,
+    .page-body {
+      --gutter: 24px;
     }
 
-    .page-header .pixel-icon {
-      width: 32px;
-      height: 32px;
+    .page-header {
+      gap: 16px;
+      padding-block: 12px 14px;
+    }
+
+    .page-header p {
+      font-size: 16px;
     }
   }
 
@@ -1535,19 +1571,87 @@
       height: 34px;
     }
 
+    .window-content {
+      font-size: 16px;
+    }
+
+    .window-content :is(.prose h1, h2, h4) {
+      font-size: 20px;
+    }
+
+    .window-content :is(h3, h5, h6) {
+      font-size: 17px;
+    }
+
+    .message > h1 {
+      letter-spacing: 1px;
+    }
+  }
+
+  /* Phones and narrow windows. The title drops below the icon when its
+     longest word does not fit beside it. */
+  @container window (max-width: 590px) {
+    .page-header,
+    .page-body {
+      --gutter: 16px;
+    }
+
     .page-header {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 12px 16px;
+      flex-wrap: wrap;
+      gap: 12px 14px;
+      padding-block: 20px 22px;
+    }
+
+    .page-header .pixel-icon {
+      width: 48px;
+      height: 48px;
     }
 
     .page-header > div {
       display: contents;
     }
 
+    .page-header h1 {
+      flex: 1 1 0;
+      min-width: min-content;
+      font-size: 34px;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 var(--purple), 3px 3px 0 var(--purple-dark);
+    }
+
     .page-header p {
-      grid-column: 1 / -1;
+      flex-basis: 100%;
       margin-top: 0;
+      font-size: 18px;
+    }
+  }
+
+  @container window (max-width: 340px) {
+    .page-header h1 {
+      font-size: 32px;
+    }
+  }
+
+  @container window (max-width: 300px) {
+    .page-header h1 {
+      font-size: 28px;
+    }
+  }
+
+  @container window (max-width: 260px) {
+    .page-header h1 {
+      flex-basis: 100%;
+      min-width: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .page-header h1,
+    .message > h1 {
+      -webkit-text-stroke: 0;
+      text-shadow: none;
     }
   }
 
