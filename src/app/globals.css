@@ -943,9 +943,15 @@
     text-shadow: 2px 2px 0 var(--purple), 4px 4px 0 var(--purple-dark);
   }
 
+  /* Keeps the drop shadow inside the title's box */
+  .page-header h1 {
+    margin-left: 2px;
+    padding: 0 4px 4px 0;
+  }
+
   .page-header p {
     max-width: 60ch;
-    margin-top: 4px;
+    margin-top: 8px;
     color: var(--subtitle);
     font-size: 20px;
     line-height: 1.45;
@@ -956,7 +962,7 @@
   }
 
   .content-section:not(:first-child) {
-    margin-top: 40px;
+    margin-top: 48px;
   }
 
   .content-section > :is(h1, h2, h3, h4) {
@@ -1327,7 +1333,7 @@
     .prose,
     .page-body:has(> .prose) {
       display: grid;
-      grid-template-columns: minmax(13rem, min-content) minmax(0, 66ch);
+      grid-template-columns: 232px minmax(0, 66ch);
       column-gap: 2rem;
     }
 
@@ -1586,6 +1592,10 @@
     .message > h1 {
       letter-spacing: 1px;
     }
+
+    .content-section:not(:first-child) {
+      margin-top: 36px;
+    }
   }
 
   /* Phones and narrow windows. The title drops below the icon when its
@@ -1614,6 +1624,7 @@
     .page-header h1 {
       flex: 1 1 0;
       min-width: min-content;
+      padding: 0 3px 3px 0;
       font-size: 34px;
       letter-spacing: 1px;
       text-shadow: 2px 2px 0 var(--purple), 3px 3px 0 var(--purple-dark);
@@ -1621,7 +1632,7 @@
 
     .page-header p {
       flex-basis: 100%;
-      margin-top: 0;
+      margin-top: 2px;
       font-size: 18px;
     }
   }

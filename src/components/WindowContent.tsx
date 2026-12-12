@@ -16,7 +16,7 @@ import ProjectWindow from "./ProjectWindow";
 
 const markdownPages = {
   about: {
-    title: "About Robot Williams",
+    title: "About",
     description: "Learn more about Rob Williams, Frontend Maker and creative developer.",
   },
   contact: {
@@ -163,7 +163,7 @@ function WorkPage() {
 
   return (
     <PageLayout
-      title="My Work"
+      title="Work"
       description="Things I've worked on. Click a folder to peek inside."
       icon="work"
     >
