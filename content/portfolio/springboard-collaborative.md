@@ -6,7 +6,7 @@ category: "Web Development"
 client: "Springboard Collaborative"
 duration: "4 months"
 date: "2020-11-20"
-featured: true
+featured: false
 live_url: "https://springboardcollaborative.org"
 github_url: ""
 technologies: ["WordPress", "PHP", "CSS3", "JavaScript", "MySQL", "LMS"]

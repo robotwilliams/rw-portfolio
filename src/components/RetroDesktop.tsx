@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { NOTE, RESUME_URL } from "@/lib/site";
 import { nextZIndex } from "@/lib/window-layout";
 import CrtGlass from "./CrtGlass";
+import { DesktopContext, type DesktopApp } from "./DesktopContext";
 import DesktopSky from "./DesktopSky";
-import { OpenWindowContext, type DesktopApp } from "./OpenWindowContext";
 import PixelIcon from "./PixelIcon";
 import { ProjectWindowBySlug } from "./ProjectWindow";
 import RetroWindow from "./RetroWindow";
@@ -81,10 +81,15 @@ export default function RetroDesktop() {
     );
   }, []);
 
+  const closeWindow = useCallback(({ id, onClose }: Pick<DesktopApp, "id" | "onClose">) => {
+    setWindows((prev) => prev.filter((w) => w.id !== id));
+    onClose?.();
+  }, []);
+
+  const desktop = useMemo(() => ({ openWindow, closeWindow }), [openWindow, closeWindow]);
+
   const minimizeWindow = (id: string) =>
     setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, isMinimized: true } : w)));
-
-  const closeWindow = (id: string) => setWindows((prev) => prev.filter((w) => w.id !== id));
 
   const toggleMenu = (menu: "start" | "tray") =>
     setOpenMenu((prev) => (prev === menu ? null : menu));
@@ -121,7 +126,7 @@ export default function RetroDesktop() {
   }, [openMenu]);
 
   return (
-    <OpenWindowContext.Provider value={openWindow}>
+    <DesktopContext.Provider value={desktop}>
       <div
         className="desktop"
         onPointerDown={(e) => {
@@ -184,7 +189,7 @@ export default function RetroDesktop() {
             isMinimized={w.isMinimized}
             onActivate={() => openWindow(w)}
             onMinimize={() => minimizeWindow(w.id)}
-            onClose={() => closeWindow(w.id)}
+            onClose={() => closeWindow(w)}
           >
             {w.content}
           </RetroWindow>
@@ -287,6 +292,6 @@ export default function RetroDesktop() {
 
         <CrtGlass />
       </div>
-    </OpenWindowContext.Provider>
+    </DesktopContext.Provider>
   );
 }

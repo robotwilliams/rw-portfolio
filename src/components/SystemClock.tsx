@@ -17,7 +17,7 @@ export default function SystemClock() {
   if (!time) return null;
 
   return (
-    <div className="clock">
+    <div className="lcd clock">
       <Image
         className="hourglass pixel-icon"
         src="/images/hourglass.png"

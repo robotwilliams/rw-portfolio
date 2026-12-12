@@ -10,6 +10,7 @@ export type IconName =
   | "calculator"
   | "paint"
   | "note"
+  | "image"
   | "resume";
 
 interface PixelIconProps {

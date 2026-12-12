@@ -1,6 +1,6 @@
 "use client";
 
-import { OpenWindowContext } from "@/components/OpenWindowContext";
+import { DesktopContext } from "@/components/DesktopContext";
 import ProjectWindow from "@/components/ProjectWindow";
 import Image from "next/image";
 import { useContext, useEffect, useState } from "react";
@@ -28,7 +28,7 @@ export default function WorkPage() {
   const [error, setError] = useState<string | null>(null);
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
 
-  const openWindow = useContext(OpenWindowContext);
+  const { openWindow } = useContext(DesktopContext);
 
   // Fetch projects on component mount
   useEffect(() => {
