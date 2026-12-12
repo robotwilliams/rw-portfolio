@@ -1,4 +1,4 @@
-import { ContactPageBody } from "@/components/ContactForm";
+import ContactPage from "@/components/ContactPage";
 import { getPageContent, markdownToHtml } from "@/lib/markdown";
 import { Metadata } from "next";
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
  * Content is loaded from the markdown CMS system, making it easy
  * to update without touching code.
  */
-export default async function ContactPage() {
+export default async function Page() {
   // Load page content from markdown CMS
   const content = getPageContent("contact");
   const htmlContent = await markdownToHtml(content);
@@ -59,7 +59,7 @@ export default async function ContactPage() {
         {/* Main Content - Windows 98 Style */}
         <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
           <h2 className="text-lg font-bold mb-4">📄 Contact Information</h2>
-          <ContactPageBody html={htmlContent} />
+          <ContactPage html={htmlContent} />
         </div>
       </div>
     </div>

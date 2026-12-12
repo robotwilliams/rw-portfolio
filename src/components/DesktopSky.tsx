@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { CSSProperties, ReactNode, useSyncExternalStore } from "react";
+import { every } from "@/lib/every";
 
 type TimeOfDay = "morning" | "afternoon" | "evening" | "night";
 
@@ -58,10 +59,7 @@ function getTimeOfDay(): TimeOfDay {
   return "evening";
 }
 
-function everyMinute(onChange: () => void) {
-  const timer = setInterval(onChange, 60_000);
-  return () => clearInterval(timer);
-}
+const everyMinute = every(60_000);
 
 // The server does not know the visitor's time
 const getServerTimeOfDay = () => null;
