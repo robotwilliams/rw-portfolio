@@ -33,6 +33,7 @@ export default function PixelIcon({ name, size = 32, className = "" }: PixelIcon
       width={size}
       height={size}
       className={`pixel-icon ${className}`}
+      loading="eager"
       unoptimized
     />
   );

@@ -22,6 +22,7 @@ export default function SystemClock() {
         alt=""
         width={14}
         height={20}
+        loading="eager"
         unoptimized
       />
       <span>{time}</span>

@@ -90,6 +90,7 @@ export default function DesktopSky({ children }: { children?: ReactNode }) {
           alt=""
           width={128}
           height={128}
+          loading="eager"
           unoptimized
         />
       )}
@@ -109,6 +110,7 @@ export default function DesktopSky({ children }: { children?: ReactNode }) {
               style={
                 { "--x": x, "--y": y, "--w": `${width}px`, "--speed": speed, "--delay": delay } as CSSProperties
               }
+              loading="eager"
               unoptimized
             />
           );
