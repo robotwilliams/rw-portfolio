@@ -15,7 +15,7 @@ import PixelIcon from "./PixelIcon";
 import RetroWindow from "./RetroWindow";
 import SystemClock from "./SystemClock";
 import { vintageButtonClass } from "./VintageButton";
-import { getApps, getProjectApps, WORK_PATH } from "./WindowContent";
+import { getApps, getPrivacyApp, getProjectApps, WORK_PATH } from "./WindowContent";
 
 interface DesktopWindow extends DesktopApp {
   isMinimized: boolean;
@@ -46,9 +46,10 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
   const pathname = usePathname();
 
   const apps = getApps(content);
+  const startMenuApps = [...apps, getPrivacyApp(content)];
 
   // Every app with an address of its own
-  const linkedApps = [...apps, ...getProjectApps(content)];
+  const linkedApps = [...startMenuApps, ...getProjectApps(content)];
 
   // The window's own heading leads on every page but the first
   const Wordmark = pathname === "/" ? "h1" : "div";
@@ -227,7 +228,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
                 />
               </div>
               <div className="os-menu-items">
-                {apps.map((app) => (
+                {startMenuApps.map((app) => (
                   <button
                     key={app.id}
                     type="button"

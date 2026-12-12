@@ -17,6 +17,7 @@ describe("page from the server", () => {
     ["/about", "About words"],
     ["/work", "Test Project"],
     ["/contact", "Contact words"],
+    ["/privacy", "Privacy words"],
     ["/work/test-project", "Project words"],
   ])("%s has its words, one main heading and links to the rest", (path, words) => {
     mockPath = path;

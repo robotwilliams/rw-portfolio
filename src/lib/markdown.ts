@@ -96,6 +96,7 @@ export async function getDesktopContent(): Promise<DesktopContent> {
   return {
     about: await markdownToHtml(getPageContent("about")),
     contact: await markdownToHtml(getPageContent("contact")),
+    privacy: await markdownToHtml(getPageContent("privacy")),
     projects: await Promise.all(
       getAllPortfolioProjects().map(async ({ content, ...project }) => ({
         ...project,

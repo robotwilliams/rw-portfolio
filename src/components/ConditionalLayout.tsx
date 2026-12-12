@@ -1,8 +1,8 @@
 "use client";
 
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { usePathname } from "next/navigation";
-import { GOOGLE_ANALYTICS_ID } from "@/lib/site";
+import { GOOGLE_TAG_MANAGER_ID } from "@/lib/site";
 import type { DesktopContent } from "@/types";
 import PageLoadWrapper from "./PageLoadWrapper";
 import RetroDesktop from "./RetroDesktop";
@@ -27,6 +27,7 @@ export default function ConditionalLayout({
     "/about",
     "/work",
     "/contact",
+    "/privacy",
     ...content.projects.map(({ slug }) => `/work/${slug}`),
   ].includes(pathname);
 
@@ -39,7 +40,7 @@ export default function ConditionalLayout({
       {children}
       <RetroDesktop content={content} />
       {process.env.NODE_ENV === "production" && (
-        <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} />
+        <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
       )}
     </PageLoadWrapper>
   );

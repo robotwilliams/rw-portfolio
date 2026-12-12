@@ -2,8 +2,8 @@
 
 export const SITE_URL = "https://robotwilliams.com";
 
-// Public id that visits are counted under
-export const GOOGLE_ANALYTICS_ID = "G-98SZQVHC9W";
+// Public id of the Tag Manager container that loads Google Analytics
+export const GOOGLE_TAG_MANAGER_ID = "GTM-N3CMX9GD";
 
 export const CONTACT_EMAIL = "robwilliamsdeveloper@gmail.com";
 
