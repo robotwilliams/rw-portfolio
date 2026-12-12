@@ -24,6 +24,7 @@ interface RetroWindowProps {
   zIndex: number;
   isActive: boolean;
   isMinimized: boolean;
+  isDialog?: boolean;
   onActivate: () => void;
   onMinimize: () => void;
   onClose: () => void;
@@ -65,6 +66,7 @@ export default function RetroWindow({
   zIndex,
   isActive,
   isMinimized,
+  isDialog = false,
   onActivate,
   onMinimize,
   onClose,
@@ -129,7 +131,7 @@ export default function RetroWindow({
     <section
       ref={windowRef}
       tabIndex={-1}
-      className={`retro-window desktop-window ${isActive ? "active" : ""} ${isMinimized ? "hidden" : ""}`}
+      className={`retro-window desktop-window ${isActive ? "active" : ""} ${isDialog ? "dialog-window" : ""} ${isMinimized ? "hidden" : ""}`}
       style={
         {
           "--x": `${frame.x}px`,
@@ -146,19 +148,21 @@ export default function RetroWindow({
       <WindowTitlebar
         title={title}
         icon={icon}
-        onDragStart={startDrag}
-        onMinimize={onMinimize}
+        onDragStart={isDialog ? undefined : startDrag}
+        onMinimize={isDialog ? undefined : onMinimize}
         onClose={onClose}
       />
       <div className={`window-content ${isLoading ? "is-loading" : ""}`}>
         {isLoading && <WindowLoader />}
         {children}
       </div>
-      <div
-        className="window-resize-handle"
-        onPointerDown={startResize}
-        aria-hidden="true"
-      />
+      {!isDialog && (
+        <div
+          className="window-resize-handle"
+          onPointerDown={startResize}
+          aria-hidden="true"
+        />
+      )}
     </section>
   );
 }

@@ -15,7 +15,8 @@ export type IconName =
   | "code"
   | "case"
   | "pen"
-  | "home";
+  | "home"
+  | "alert";
 
 interface PixelIconProps {
   name: IconName;

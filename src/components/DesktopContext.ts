@@ -9,6 +9,8 @@ export interface DesktopApp {
   icon: IconName;
   content: ReactNode;
   onClose?: () => void;
+  /** Dialogs fit their message and stay put */
+  isDialog?: boolean;
 }
 
 // Lets anything on the desktop open and close windows.
