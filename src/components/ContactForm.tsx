@@ -1,9 +1,8 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { CONTACT_EMAIL } from "@/lib/site";
 import VintageButton from "./VintageButton";
-
-const CONTACT_EMAIL = "robwilliamsdeveloper@gmail.com";
 
 type FieldName = "name" | "email" | "message";
 

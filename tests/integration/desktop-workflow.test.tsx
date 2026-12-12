@@ -153,6 +153,22 @@ describe("Desktop Workflow", () => {
     });
   });
 
+  describe("Links on the desktop", () => {
+    it("opens Work from the button under the name", () => {
+      render(<RetroDesktop />);
+      fireEvent.click(screen.getByRole("button", { name: "View Work" }));
+
+      expect(screen.getByRole("region", { name: "Work" })).toHaveClass("active");
+    });
+
+    it("closes the sticky note", () => {
+      render(<RetroDesktop />);
+      fireEvent.click(screen.getByRole("button", { name: "Close NOW.txt window" }));
+
+      expect(screen.queryByRole("complementary", { name: "NOW.txt" })).not.toBeInTheDocument();
+    });
+  });
+
   describe("User Interactions", () => {
     it("keeps several windows open, with the newest on top", () => {
       render(<RetroDesktop />);
