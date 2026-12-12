@@ -11,7 +11,7 @@ export type WindowPosition = {
 /** Gap between a window edge and the screen edge. */
 export const VIEWPORT_GUTTER = 16;
 
-const TASKBAR_HEIGHT = 56;
+const TASKBAR_HEIGHT = 68;
 
 /** Space kept clear for the taskbar and a small gap above it. */
 export const TASKBAR_RESERVE = TASKBAR_HEIGHT + VIEWPORT_GUTTER;

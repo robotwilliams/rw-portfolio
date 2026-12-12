@@ -18,15 +18,15 @@ describe("window layout", () => {
   it("fills a phone screen inside the gutters", () => {
     const size = getResponsiveWindowSize(390, 844);
 
-    expect(size).toEqual({ width: 358, height: 756 });
+    expect(size).toEqual({ width: 358, height: 744 });
     expect(getCascadedPosition(size, 2, 390, 844)).toEqual({ x: 16, y: 16 });
   });
 
   it("centers the first window and cascades the next", () => {
     const size = { width: 800, height: 400 };
 
-    expect(getCascadedPosition(size, 0, 1200, 800)).toEqual({ x: 200, y: 172 });
-    expect(getCascadedPosition(size, 1, 1200, 800)).toEqual({ x: 235, y: 207 });
+    expect(getCascadedPosition(size, 0, 1200, 800)).toEqual({ x: 200, y: 166 });
+    expect(getCascadedPosition(size, 1, 1200, 800)).toEqual({ x: 235, y: 201 });
   });
 
   it("keeps a tall phone window on screen", () => {

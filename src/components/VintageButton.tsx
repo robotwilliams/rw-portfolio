@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 interface ButtonStyle {
-  variant?: "teal" | "purple";
+  variant?: "face" | "teal" | "purple";
   size?: "sm" | "md" | "lg";
   className?: string;
 }

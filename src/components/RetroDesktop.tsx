@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { nextZIndex } from "@/lib/window-layout";
+import CrtGlass from "./CrtGlass";
 import DesktopSky from "./DesktopSky";
 import { OpenWindowContext, type DesktopApp } from "./OpenWindowContext";
 import PixelIcon from "./PixelIcon";
@@ -230,7 +231,7 @@ export default function RetroDesktop() {
           </div>
         </nav>
 
-        <div className="crt" aria-hidden="true" />
+        <CrtGlass />
       </div>
     </OpenWindowContext.Provider>
   );
