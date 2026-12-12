@@ -2123,6 +2123,61 @@
     }
   }
 
+  /* A small note beside the helper, clear of the name and the button */
+  @media (max-width: 639px), (max-height: 480px) {
+    .desktop-helper {
+      flex-direction: row-reverse;
+      gap: 6px;
+    }
+
+    .retro-window.sticky-note {
+      width: auto;
+      margin-bottom: 2px;
+      box-shadow: 4px 4px 0 var(--shade);
+    }
+
+    .sticky-note::after,
+    .sticky-note .window-title {
+      display: none;
+    }
+
+    .sticky-note > .window-titlebar {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      min-height: 0;
+      padding: 0;
+      background: none;
+    }
+
+    .sticky-note .window-button {
+      width: 28px;
+      height: 28px;
+    }
+
+    .sticky-note-paper {
+      padding: 4px 10px 6px;
+      background: #fff6c9;
+      font-size: min(20px, 6.2vw);
+      line-height: 22px;
+      white-space: nowrap;
+    }
+
+    .sticky-note-paper > a {
+      margin-top: 0;
+      font-size: min(18px, 5.6vw);
+    }
+  }
+
+  /* Short screens have more room in the top corner */
+  @media (max-height: 480px) {
+    .retro-window.sticky-note {
+      position: fixed;
+      top: 14px;
+      right: max(20px, env(safe-area-inset-right));
+    }
+  }
+
   @media (max-width: 639px) and (min-height: 481px) {
     .wordmark {
       inset-block: 148px 64px;
