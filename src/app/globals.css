@@ -628,7 +628,9 @@
     pointer-events: none;
   }
 
-  .wordmark > h1 {
+  .wordmark-name {
+    font-family: var(--font-display);
+    text-wrap: balance;
     color: var(--paper);
     font-size: min((100vw - 2 * var(--side)) / var(--ems), var(--largest));
     line-height: 0.95;
@@ -2101,7 +2103,7 @@
       margin-top: 0;
     }
 
-    .wordmark > h1 {
+    .wordmark-name {
       font-size: min((100vw - 2 * var(--side)) / 10.6, 20dvh);
       -webkit-text-stroke-width: 5px;
     }
@@ -2242,7 +2244,7 @@
       padding: 4px 12px;
     }
 
-    .wordmark > h1 {
+    .wordmark-name {
       font-size: min(16vw, 14dvh);
       -webkit-text-stroke-width: 5px;
     }

@@ -31,11 +31,12 @@ export interface PortfolioProject {
   content: string; // Full markdown content
 }
 
-/** What a link to a project needs */
-export type ProjectLink = Pick<PortfolioProject, "slug" | "title">;
+/** A project with its markdown turned into HTML */
+export type ProjectView = Omit<PortfolioProject, "content"> & { html: string };
 
-export interface PageData {
-  title: string; // Page title for SEO and display
-  description: string; // Page description for SEO
-  [key: string]: string | number | boolean | string[]; // Additional frontmatter fields
+/** Everything the windows show */
+export interface DesktopContent {
+  about: string;
+  contact: string;
+  projects: ProjectView[];
 }

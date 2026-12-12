@@ -1,5 +1,5 @@
 import ConditionalLayout from "@/components/ConditionalLayout";
-import { getProjectLinks } from "@/lib/markdown";
+import { getDesktopContent } from "@/lib/markdown";
 import { sceneScript } from "@/lib/scenes";
 import { SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
@@ -26,12 +26,14 @@ const terminalFont = VT323({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Robot Williams | Rob Williams, Frontend Maker",
+    default: "Robot Williams | Frontend Developer in Seattle",
     template: "%s | Robot Williams",
   },
   description:
-    "The robotOS portfolio of Rob Williams, a frontend maker in Seattle. Click around!",
-  alternates: { canonical: "./" }, // The www address shows the same pages
+    "I'm Rob Williams, a frontend developer in Seattle. My portfolio works like an old desktop computer, so click around and open a few windows.",
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "Robot Williams", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -45,7 +47,7 @@ export const viewport: Viewport = {
 };
 
 // Root layout - wraps everything with fonts, styles, and desktop interface
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -61,7 +63,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         {/* Desktop interface for main site, admin and 404 render their own page */}
-        <ConditionalLayout projects={getProjectLinks()}>
+        <ConditionalLayout content={await getDesktopContent()}>
           {children}
         </ConditionalLayout>
         <Analytics />

@@ -3,39 +3,9 @@
  */
 
 // Mock the markdown module before importing
-jest.mock("@/lib/markdown", () => ({
-  getPageData: jest.fn(),
-  getPageContent: jest.fn(),
-  getAllPortfolioProjects: jest.fn(),
-  getPortfolioProject: jest.fn(),
-  markdownToHtml: jest.fn(),
-}));
+jest.mock("@/lib/markdown", () => ({ getAllPortfolioProjects: jest.fn() }));
 
-jest.mock("remark", () => ({
-  remark: () => ({
-    use: () => ({
-      process: async (markdown: string) => ({
-        toString: (): string =>
-          markdown
-            .split("\n")
-            .map((line) => {
-              if (line.startsWith("# ")) return `<h1>${line.slice(2)}</h1>`;
-              if (line.trim() === "") return "";
-              return `<p>${line}</p>`;
-            })
-            .filter(Boolean)
-            .join("\n"),
-      }),
-    }),
-  }),
-}));
-
-jest.mock("remark-html", () => () => undefined);
-
-import { GET } from "@/app/api/content/[page]/route";
 import * as markdownModule from "@/lib/markdown";
-import fs from "fs";
-import { NextRequest } from "next/server";
 
 const mockGetAllPortfolioProjects =
   markdownModule.getAllPortfolioProjects as jest.MockedFunction<
@@ -48,80 +18,6 @@ describe("Content API", () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
-  });
-
-  describe("GET /api/content/[page]", () => {
-    it("should return HTML content for valid pages", async () => {
-      // Mock file system operations
-      const mockReadFileSync = jest.spyOn(fs, "readFileSync");
-      const mockExistsSync = jest.spyOn(fs, "existsSync");
-
-      mockExistsSync.mockReturnValue(true);
-      mockReadFileSync.mockReturnValue(
-        '---\ntitle: "Test Page"\n---\n# Test Content\nThis is test content.'
-      );
-
-      const request = new NextRequest(
-        "http://localhost:3000/api/content/about"
-      );
-      const response = await GET(request, { params: Promise.resolve({ page: "about" }) });
-
-      expect(response.status).toBe(200);
-      const data = await response.json();
-      expect(data.html).toContain("<h1>Test Content</h1>");
-
-      mockReadFileSync.mockRestore();
-      mockExistsSync.mockRestore();
-    });
-
-    it("should return 404 for invalid pages", async () => {
-      const request = new NextRequest(
-        "http://localhost:3000/api/content/invalid"
-      );
-      const response = await GET(request, { params: Promise.resolve({ page: "invalid" }) });
-
-      expect(response.status).toBe(404);
-      const data = await response.json();
-      expect(data.error).toBe("Not found");
-    });
-
-    it("should return 404 for non-existent files", async () => {
-      const mockExistsSync = jest.spyOn(fs, "existsSync");
-      mockExistsSync.mockReturnValue(false);
-
-      const request = new NextRequest(
-        "http://localhost:3000/api/content/about"
-      );
-      const response = await GET(request, { params: Promise.resolve({ page: "about" }) });
-
-      expect(response.status).toBe(404);
-      const data = await response.json();
-      expect(data.error).toBe("Not found");
-
-      mockExistsSync.mockRestore();
-    });
-
-    it("should return 500 for file processing errors", async () => {
-      const mockReadFileSync = jest.spyOn(fs, "readFileSync");
-      const mockExistsSync = jest.spyOn(fs, "existsSync");
-
-      mockExistsSync.mockReturnValue(true);
-      mockReadFileSync.mockImplementationOnce(() => {
-        throw new Error("File read error");
-      });
-
-      const request = new NextRequest(
-        "http://localhost:3000/api/content/about"
-      );
-      const response = await GET(request, { params: Promise.resolve({ page: "about" }) });
-
-      expect(response.status).toBe(500);
-      const data = await response.json();
-      expect(data.error).toBe("Internal server error");
-
-      mockReadFileSync.mockRestore();
-      mockExistsSync.mockRestore();
-    });
   });
 
   describe("Projects API", () => {
