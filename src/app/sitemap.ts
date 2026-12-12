@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getAllPortfolioProjects().map(({ slug }) => `/work/${slug}`);
-  return ["/", "/about", "/work", "/contact", ...projects].map((path) => ({
+  return ["/", "/about", "/work", "/contact", "/privacy", ...projects].map((path) => ({
     url: `${SITE_URL}${path}`,
   }));
 }

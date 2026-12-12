@@ -123,7 +123,7 @@ Most of it is in `content`. The window titles are in `WindowContent.tsx`.
 
 ```
 content/
-  pages/       about.md and contact.md
+  pages/       about.md, contact.md and privacy.md
   portfolio/   one file for each project
 ```
 
@@ -183,7 +183,7 @@ You can skip all of them if you never open `/admin`. Vercel only picks up a chan
 
 ## Counting visits
 
-Vercel Analytics and Google Analytics both count visits on the live site. The Google id is in `src/lib/site.ts`. If you copy this project then swap it for your own.
+Vercel Analytics and Google Analytics both count visits on the live site. Google Analytics loads through Google Tag Manager and the container id is in `src/lib/site.ts`. If you copy this project then swap it for your own. The Privacy window in the Start menu tells visitors what gets counted so keep `content/pages/privacy.md` true if this changes.
 
 ## Putting it live
 

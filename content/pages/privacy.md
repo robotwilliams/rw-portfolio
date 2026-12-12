@@ -1,0 +1,30 @@
+---
+title: Privacy
+description: What this site collects and what it doesn't.
+---
+
+I like to know if anyone visits this site. Here's what gets collected and what doesn't.
+
+## Counting visits
+
+I use Google Analytics and Vercel Analytics. They tell me things like which pages get opened, roughly where visitors are, what kind of device they use and which site sent them here. I look at this to see what people are interested in, not to work out who you are.
+
+Google Analytics puts cookies in your browser so it can tell a new visit from a return one. I've set it to delete visit details after 14 months, and I keep Google signals turned off, which is the setting that links visits to people's Google accounts.
+
+## The contact form
+
+The form opens your own email app with your message filled in. Nothing is sent until you press send there, and this site doesn't keep a copy. If you email me, I'll have your message and address in my inbox like any other email.
+
+## Your browser
+
+The site remembers which background you saw last so it can show you a different one next time. That stays in your browser.
+
+## Opting out
+
+You can block cookies in your browser settings, or use [Google's opt-out add-on](https://tools.google.com/dlpage/gaoptout). The site works fine without them.
+
+## Questions
+
+Email me at [robwilliamsdeveloper@gmail.com](mailto:robwilliamsdeveloper@gmail.com).
+
+Last updated December 12, 2026

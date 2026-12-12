@@ -38,5 +38,6 @@ export type ProjectView = Omit<PortfolioProject, "content"> & { html: string };
 export interface DesktopContent {
   about: string;
   contact: string;
+  privacy: string;
   projects: ProjectView[];
 }

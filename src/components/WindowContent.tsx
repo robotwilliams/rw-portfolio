@@ -83,6 +83,22 @@ export const getApps = ({ about, contact, projects }: DesktopContent): DesktopAp
   },
 ];
 
+// Opens from the Start menu only
+export const getPrivacyApp = ({ privacy }: DesktopContent): DesktopApp => ({
+  id: "/privacy",
+  title: "Privacy",
+  icon: "start",
+  content: (
+    <PageLayout
+      title="Privacy"
+      description="What this site collects and what it doesn't."
+      icon="start"
+    >
+      <div className="prose" dangerouslySetInnerHTML={{ __html: privacy }} />
+    </PageLayout>
+  ),
+});
+
 export const getProjectApps = ({ projects }: DesktopContent): DesktopApp[] =>
   projects.map((project) => ({
     id: `/work/${project.slug}`,

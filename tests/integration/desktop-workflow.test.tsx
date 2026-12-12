@@ -68,6 +68,15 @@ describe("Desktop Workflow", () => {
       });
     });
 
+    it("opens the privacy window from the start menu", async () => {
+      render(<RetroDesktop content={mockContent()} />);
+
+      fireEvent.click(screen.getByRole("button", { name: /start/i }));
+      fireEvent.click(screen.getByRole("button", { name: "Privacy" }));
+
+      expect(await screen.findByText("Privacy words")).toBeInTheDocument();
+    });
+
     it("closes start menu when clicking outside", async () => {
       render(<RetroDesktop content={mockContent()} />);
 
