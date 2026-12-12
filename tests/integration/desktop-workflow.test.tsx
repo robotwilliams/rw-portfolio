@@ -1,27 +1,9 @@
-/**
- * Desktop Workflow Integration Tests
- *
- * Tests the complete desktop workflow including:
- * - Desktop initialization and layout
- * - Start menu functionality
- * - Window management
- * - Navigation between different sections
- * - User interactions and state changes
- */
-
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import RetroDesktop from "@/components/RetroDesktop";
 
 // Import Jest DOM matchers
 import "@testing-library/jest-dom";
-
-/**
- * Desktop Workflow Integration Tests
- *
- * Tests for the complete desktop workflow including window management,
- * navigation, and user interactions. Demonstrates integration testing patterns.
- */
 
 // Mock the window content loading
 jest.mock("@/components/WindowContent", () => {

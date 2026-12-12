@@ -1,16 +1,3 @@
-/**
- * Centralized Type Definitions
- *
- * This file contains all shared TypeScript interfaces and types
- * used throughout the application to ensure consistency and
- * eliminate duplication.
- */
-
-/**
- * Project Image Interface
- *
- * Defines the structure for project gallery images.
- */
 export interface ProjectImage {
   src: string; // Image source path
   alt: string; // Alt text for accessibility
@@ -18,13 +5,6 @@ export interface ProjectImage {
   height: number; // Image height
 }
 
-/**
- * Portfolio Project Interface
- *
- * Defines the complete structure for portfolio project data.
- * This includes both metadata (from frontmatter) and content (from markdown body).
- * All fields are used throughout the portfolio pages for display and filtering.
- */
 export interface PortfolioProject {
   // Basic project information
   title: string; // Project title
@@ -54,13 +34,6 @@ export interface PortfolioProject {
 /** What a link to a project needs */
 export type ProjectLink = Pick<PortfolioProject, "slug" | "title">;
 
-/**
- * Page Data Interface
- *
- * Defines the structure for page metadata extracted from markdown frontmatter.
- * This interface is flexible to accommodate various frontmatter fields
- * that different pages might have.
- */
 export interface PageData {
   title: string; // Page title for SEO and display
   description: string; // Page description for SEO

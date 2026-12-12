@@ -36,7 +36,7 @@ Say you go to `/about`.
 1. A tiny script in the page head picks the scenery before anything is drawn. Otherwise you would see one background flash into another.
 2. The boot screen plays. Any key or tap skips it. The real desktop is already loaded underneath and it just can't be clicked yet.
 3. The desktop looks at the address and sees `/about` so the About window is open when the boot screen goes away.
-4. The window asks the server for its words and shows a little loading bar until they land.
+4. The window shows a little loading bar while it asks the server for its words.
 
 After that you are on a desktop. Opening another window does not load a new page or change the address. The addresses are there so you can send somebody a link straight to a window. `/work/evron` opens Work with the Evron project on top of it.
 
@@ -119,7 +119,7 @@ If your device asks for less motion then the clouds stop and the boot screen hol
 
 ## Changing the words
 
-All of it is in `content`.
+Most of it is in `content`. The window titles are in `WindowContent.tsx`.
 
 ```
 content/
@@ -162,7 +162,7 @@ Go to `/admin` and log in. You can edit the About and Contact pages and any proj
 
 Saving does one of two things:
 
-- **On your computer** it writes the markdown file.
+- **On your computer** with `npm run dev` it writes the markdown file.
 - **On the live site** it commits the file to GitHub. That commit starts a deploy and the change is up once it finishes.
 
 The login is checked on the server. It gives you a signed cookie that lasts a day. Change the password and everyone is logged out.

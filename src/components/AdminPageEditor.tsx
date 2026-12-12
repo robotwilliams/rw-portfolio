@@ -10,11 +10,6 @@ interface AdminPageEditorProps {
   onCancel: () => void;
 }
 
-/**
- * Admin Page Editor
- *
- * Form for editing page markdown content.
- */
 export default function AdminPageEditor({
   slug,
   onSave,

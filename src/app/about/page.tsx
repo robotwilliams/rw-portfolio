@@ -7,36 +7,13 @@ import Image from "next/image";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-/**
- * About Page Metadata
- *
- * Defines SEO metadata for the about page including:
- * - Page title for browser tab and search results
- * - Description for search engine snippets
- * - Other SEO-related information
- */
 export const metadata: Metadata = {
   title: "About",
   description:
     "Learn more about Rob Williams, Frontend Maker and creative developer.",
 };
 
-/**
- * About Page Component
- *
- * This page displays detailed information about Rob Williams including:
- * - Personal introduction and background
- * - Skills and expertise areas
- * - Professional experience
- * - Contact information and social links
- *
- * The page uses a Windows 98-style layout with:
- * - Main content area displaying markdown content
- * - Sidebar with profile image, quick info, and social links
- *
- * Content is loaded from the markdown CMS system, making it easy
- * to update without touching code.
- */
+// Never shown. ConditionalLayout draws the desktop instead.
 export default async function AboutPage() {
   // Load page content from markdown CMS
   const content = getPageContent("about");
@@ -45,11 +22,7 @@ export default async function AboutPage() {
   return (
     <div className="min-h-screen bg-[#c0c0c0] p-4">
       <div className="max-w-4xl mx-auto">
-        {/*
-          Page Header - Windows 98 Style
-          Main title and subtitle section that introduces the page
-          with classic Windows 98 styling.
-        */}
+        {/* Page Header */}
         <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
           <div className="flex items-center gap-3 mb-5">
             <Image
@@ -70,11 +43,7 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        {/*
-          Main Content Area - Windows 98 Style
-          Two-column layout with main content and sidebar.
-          The main content displays the markdown content converted to HTML.
-        */}
+        {/* Main Content Area */}
         <div className="grid grid-cols-1 lg-grid-cols-3 gap-6">
           {/* Main Content Column */}
           <div className="lg-col-span-2">
@@ -98,11 +67,7 @@ export default async function AboutPage() {
 
           {/* Sidebar Column */}
           <div className="space-y-6">
-            {/*
-              Profile Image - Windows 98 Style
-              Placeholder for profile photo with fallback text.
-              This can be replaced with an actual image when available.
-            */}
+            {/* Profile Image */}
             <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
               <h3 className="text-sm font-bold">
                 🖼️ Profile
@@ -112,11 +77,7 @@ export default async function AboutPage() {
               </div>
             </div>
 
-            {/*
-              Quick Info Section - Windows 98 Style
-              Displays key information about skills, specialty, and contact.
-              Provides a quick overview for visitors.
-            */}
+            {/* Quick Info Section */}
             <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
               <h3 className="text-sm font-bold">
                 ℹ️ Quick Info
@@ -144,11 +105,7 @@ export default async function AboutPage() {
               </div>
             </div>
 
-            {/*
-              Social Links Section - Windows 98 Style
-              Provides links to professional social media profiles
-              and online presence. Helps visitors connect and learn more.
-            */}
+            {/* Social Links Section */}
             <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
               <h3 className="text-sm font-bold">
                 🔗 Connect
@@ -183,11 +140,7 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        {/*
-          Call-to-Action Section - Windows 98 Style
-          Encourages visitors to get in touch for projects or collaboration.
-          Uses classic Windows 98 button styling.
-        */}
+        {/* Call-to-Action Section */}
         <div className="text-center">
           <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-6">
             <h2 className="text-lg font-bold">
