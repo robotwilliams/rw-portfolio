@@ -11,7 +11,11 @@ export type IconName =
   | "paint"
   | "note"
   | "image"
-  | "resume";
+  | "resume"
+  | "code"
+  | "case"
+  | "pen"
+  | "home";
 
 interface PixelIconProps {
   name: IconName;

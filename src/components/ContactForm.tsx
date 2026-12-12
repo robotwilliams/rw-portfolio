@@ -1,10 +1,31 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type ReactNode, useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import VintageButton from "./VintageButton";
 
 type FieldName = "name" | "email" | "message";
+
+interface FormRowProps {
+  field: FieldName;
+  label: string;
+  hint: string;
+  children: ReactNode;
+}
+
+function FormRow({ field, label, hint, children }: FormRowProps) {
+  return (
+    <div className="form-row">
+      <label className="form-label" htmlFor={`contact-${field}`}>
+        {label}
+      </label>
+      <p className="form-hint" id={`contact-${field}-hint`}>
+        {hint}
+      </p>
+      {children}
+    </div>
+  );
+}
 
 export default function ContactForm() {
   const [error, setError] = useState<{ field: FieldName; text: string } | null>(null);
@@ -47,52 +68,27 @@ export default function ContactForm() {
   }
 
   const fieldProps = (field: FieldName) => ({
+    id: `contact-${field}`,
     name: field,
     className: "form-input",
     required: true,
     "aria-invalid": error?.field === field,
-    "aria-describedby": error?.field === field ? "contact-error" : undefined,
+    "aria-describedby": `contact-${field}-hint${error?.field === field ? " contact-error" : ""}`,
   });
 
   return (
-    <form className="contact-form" id="contact-form" onSubmit={onSubmit} noValidate>
-      <div className="form-row">
-        <label className="form-label" htmlFor="contact-user-name">
-          Name
-        </label>
-        <input
-          {...fieldProps("name")}
-          id="contact-user-name"
-          type="text"
-          placeholder="Enter your name"
-          autoComplete="name"
-        />
-      </div>
+    <form className="contact-form" onSubmit={onSubmit} noValidate>
+      <FormRow field="name" label="Your name" hint="First name is plenty.">
+        <input {...fieldProps("name")} type="text" autoComplete="name" />
+      </FormRow>
 
-      <div className="form-row">
-        <label className="form-label" htmlFor="contact-user-email">
-          Email
-        </label>
-        <input
-          {...fieldProps("email")}
-          id="contact-user-email"
-          type="email"
-          placeholder="Enter your email address"
-          autoComplete="email"
-        />
-      </div>
+      <FormRow field="email" label="Where can I reply?" hint="An email address, so I can write back.">
+        <input {...fieldProps("email")} type="email" autoComplete="email" />
+      </FormRow>
 
-      <div className="form-row">
-        <label className="form-label" htmlFor="contact-message">
-          Message
-        </label>
-        <textarea
-          {...fieldProps("message")}
-          id="contact-message"
-          rows={5}
-          placeholder="Enter your message"
-        />
-      </div>
+      <FormRow field="message" label="What's up?" hint="A project, a question or just hello.">
+        <textarea {...fieldProps("message")} rows={5} />
+      </FormRow>
 
       {error && (
         <p className="form-note error" id="contact-error" role="alert">
@@ -106,22 +102,9 @@ export default function ContactForm() {
         </p>
       )}
 
-      <div className="form-row">
-        <VintageButton type="submit">Send Message</VintageButton>
-      </div>
+      <VintageButton type="submit" size="lg">
+        Send
+      </VintageButton>
     </form>
-  );
-}
-
-// Puts the form where the markdown asks for it, or after the text
-export function ContactPageBody({ html }: { html: string }) {
-  const [before, after] = html.split(/<p>\s*CONTACT_FORM_SLOT\s*<\/p>|CONTACT_FORM_SLOT/);
-
-  return (
-    <>
-      <div className="prose" dangerouslySetInnerHTML={{ __html: before }} />
-      <ContactForm />
-      {after && <div className="prose" dangerouslySetInnerHTML={{ __html: after }} />}
-    </>
   );
 }

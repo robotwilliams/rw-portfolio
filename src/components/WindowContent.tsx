@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useContext, useEffect } from "react";
 import { useContent } from "@/lib/useContent";
 import type { PortfolioProject } from "@/types";
-import { ContactPageBody } from "./ContactForm";
+import ContactPage from "./ContactPage";
 import { DesktopContext, type DesktopApp } from "./DesktopContext";
 import PageLayout, {
   ContentSection,
@@ -21,13 +21,10 @@ const markdownPages = {
     description: "Learn more about Rob Williams, Frontend Maker and creative developer.",
   },
   contact: {
-    title: "Contact",
+    title: "Say Hello",
     description: "Get in touch with Rob Williams for your next project.",
   },
 };
-
-const MAP_URL =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2687.5!2d-122.3493!3d47.6205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490154f4f66dd1d%3A0x385b22aac5770c0!2sSpace%20Needle!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus&q=Space+Needle+Seattle+WA";
 
 function MarkdownPage({ page }: { page: "about" | "contact" }) {
   const { data, failed, retry } = useContent<{ html: string }>(page);
@@ -36,7 +33,7 @@ function MarkdownPage({ page }: { page: "about" | "contact" }) {
   if (failed) {
     body = <ErrorMessage title="Failed to load content" onRetry={retry} />;
   } else if (data && page === "contact") {
-    body = <ContactPageBody html={data.html} />;
+    body = <ContactPage html={data.html} />;
   } else if (data) {
     body = <div className="prose" dangerouslySetInnerHTML={{ __html: data.html }} />;
   }
@@ -44,21 +41,6 @@ function MarkdownPage({ page }: { page: "about" | "contact" }) {
   return (
     <PageLayout {...markdownPages[page]} icon={page}>
       {body}
-
-      {page === "contact" && (
-        <ContentSection title="Location">
-          <div className="map-frame">
-            <iframe
-              src={MAP_URL}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Seattle Space Needle Location"
-            />
-          </div>
-          <p>Seattle, Washington, near the Space Needle</p>
-        </ContentSection>
-      )}
     </PageLayout>
   );
 }
