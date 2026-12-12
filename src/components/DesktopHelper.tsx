@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { nextZIndex } from "@/lib/window-layout";
 import StickyNote from "./StickyNote";
 
 // A small robot that looks over the taskbar and holds the sticky note
 export default function DesktopHelper() {
   const [isOpen, setIsOpen] = useState(false);
+  const [zIndex, setZIndex] = useState(0);
   const helperRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -34,14 +36,17 @@ export default function DesktopHelper() {
   }, [isOpen, close]);
 
   return (
-    <div ref={helperRef} className="desktop-helper">
+    <div ref={helperRef} className="desktop-helper" style={isOpen ? { zIndex } : undefined}>
       <button
         ref={buttonRef}
         type="button"
         className="helper-button"
         aria-label="What I'm up to"
         aria-expanded={isOpen}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          setZIndex(nextZIndex());
+          setIsOpen(!isOpen);
+        }}
       >
         <Image
           className="pixel-icon"
