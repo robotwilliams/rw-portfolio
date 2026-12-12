@@ -32,6 +32,8 @@
   --face-light: #f7f3ea;
   --face-shadow: #978fa3;
 
+  --lcd-face: #3a3644;
+
   --purple: #5b2bb5;
   --purple-light: #9067dc;
   --purple-dark: #3d1a85;
@@ -56,6 +58,7 @@
   --mint: #bfffbf;
   --inactive: #655c7a;
   --inactive-light: #8f86a5;
+  --inactive-mid: #7a7190;
   --inactive-dark: #463d5c;
   --field: #7b7289;
   --title-face: #fdfaff;
@@ -64,7 +67,7 @@
   --font-display: "Wheaton Capitals", "Arial Black", sans-serif;
   --font-clock: "Digital-7", monospace;
 
-  --taskbar-height: calc(56px + env(safe-area-inset-bottom, 0px));
+  --taskbar-height: calc(68px + env(safe-area-inset-bottom, 0px));
   --shade: rgb(36 26 64 / 0.35);
 
   /* Outlines made of four shadows leave the corners notched */
@@ -211,9 +214,33 @@
     position: fixed;
     inset: 0;
     z-index: 10001;
-    border-radius: 18px;
     box-shadow: 0 0 0 40px #0b0718;
     pointer-events: none;
+  }
+
+  .crt > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    background: url("/images/frames/crt-corner-18.svg") 0 0 / 100% 100%;
+  }
+
+  .crt > :nth-child(even) {
+    right: 0;
+    left: auto;
+    scale: -1 1;
+  }
+
+  .crt > :nth-child(n + 3) {
+    top: auto;
+    bottom: 0;
+    scale: 1 -1;
+  }
+
+  .crt > :last-child {
+    scale: -1 -1;
   }
 
   /* ========================================================================
@@ -413,7 +440,7 @@
 
   /* ========================================================================
      Raised buttons
-     --fill, --hi and --lo are the three tones of the bevel
+     --fill only shows until the frame image loads
      ======================================================================== */
 
   .start-button,
@@ -422,15 +449,14 @@
   .window-button,
   .vintage-button {
     --fill: var(--face);
-    --hi: var(--face-light);
-    --lo: var(--face-shadow);
+    --frame-image: url("/images/frames/button-face.svg");
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: 0;
+    border: 0 solid;
+    border-image: var(--frame-image) 8 fill / 8px / 2px;
     background: var(--fill);
-    box-shadow: var(--frame-thin), inset 2px 2px 0 var(--hi), inset -2px -2px 0 var(--lo);
     color: var(--ink);
     font-family: var(--font-ui), sans-serif;
     font-weight: 400;
@@ -441,8 +467,9 @@
 
   .start-button:hover,
   .taskbar-button:hover,
-  .system-tray-icon:hover {
-    --fill: #ebe6dd;
+  .system-tray-icon:hover,
+  .vintage-button-face:hover {
+    --frame-image: url("/images/frames/button-face-hover.svg");
   }
 
   .start-button:active,
@@ -451,9 +478,8 @@
   .taskbar-button[aria-pressed="true"],
   .system-tray-icon:active,
   .system-tray-icon[aria-expanded="true"],
-  .window-button:active,
-  .vintage-button:active {
-    box-shadow: var(--frame-thin), inset 2px 2px 0 var(--lo), inset -2px -2px 0 var(--hi);
+  .vintage-button-face:active {
+    --frame-image: url("/images/frames/button-pressed.svg");
   }
 
   .vintage-button {
@@ -463,38 +489,33 @@
 
   .vintage-button-teal {
     --fill: var(--teal);
-    --hi: var(--teal-light);
-    --lo: var(--teal-dark);
+    --frame-image: url("/images/frames/button-teal.svg");
     color: var(--white);
-  }
-
-  .vintage-button-teal:hover {
-    --fill: var(--teal-dark);
-    --lo: #063d42;
   }
 
   .vintage-button-purple {
     --fill: var(--purple);
-    --hi: var(--purple-light);
-    --lo: var(--purple-dark);
+    --frame-image: url("/images/frames/button-purple.svg");
     color: var(--white);
   }
 
+  .window-button:hover,
+  .vintage-button-teal:hover,
   .vintage-button-purple:hover {
-    --fill: #4b2199;
-    --lo: #2b1063;
+    filter: brightness(1.08);
   }
 
+  .window-button:active,
   .vintage-button:active {
     transform: translateY(2px);
   }
 
   .vintage-button:disabled {
     --fill: var(--face);
-    --hi: var(--face-light);
-    --lo: var(--face-shadow);
+    --frame-image: url("/images/frames/button-face.svg");
     color: var(--ink-soft);
     cursor: not-allowed;
+    filter: none;
     transform: none;
   }
 
@@ -508,8 +529,10 @@
     gap: 4px;
     width: min(100%, 34rem);
     padding: 6px;
+    border: 0 solid;
+    border-image: url("/images/frames/window.svg") 12 fill / 12px / 3px;
     background: var(--face);
-    box-shadow: var(--frame), 9px 9px 0 var(--shade), var(--bevel);
+    box-shadow: 9px 9px 0 var(--shade);
     outline: 0;
   }
 
@@ -524,7 +547,11 @@
   .window-titlebar {
     --bar: var(--inactive);
     --bar-light: var(--inactive-light);
+    --bar-mid: var(--inactive-mid);
     --bar-dark: var(--inactive-dark);
+    --bar-top: url("/images/frames/titlebar-inactive-top.svg");
+    --bar-bottom: url("/images/frames/titlebar-inactive-bottom.svg");
+    --bar-grip: url("/images/frames/titlebar-inactive-grip.svg");
     --focus: var(--white);
     display: flex;
     flex: none;
@@ -532,8 +559,14 @@
     gap: 12px;
     min-height: 44px;
     padding: 4px 10px;
-    background: var(--bar);
-    box-shadow: inset 0 2px 0 var(--bar-light), inset 0 -4px 0 var(--bar-dark);
+    /* Highlight, lit left edge and shaded right edge over the dithered bands */
+    background:
+      linear-gradient(var(--bar-light) 0 0) 0 0 / 100% 2px no-repeat,
+      linear-gradient(var(--bar-mid) 0 0) 0 2px / 2px calc(100% - 8px) no-repeat,
+      linear-gradient(var(--bar-dark) 0 0) 100% 2px / 2px calc(100% - 2px) no-repeat,
+      var(--bar-top) 0 0 / 4px 8px repeat-x,
+      var(--bar-bottom) 0 100% / 4px 6px repeat-x,
+      var(--bar);
     color: var(--white);
     user-select: none;
   }
@@ -541,7 +574,11 @@
   .retro-window.active > .window-titlebar {
     --bar: var(--teal);
     --bar-light: var(--teal-light);
+    --bar-mid: var(--t3);
     --bar-dark: var(--teal-dark);
+    --bar-top: url("/images/frames/titlebar-active-top.svg");
+    --bar-bottom: url("/images/frames/titlebar-active-bottom.svg");
+    --bar-grip: url("/images/frames/titlebar-active-grip.svg");
   }
 
   .window-title {
@@ -566,7 +603,7 @@
     content: "";
     flex: 1;
     height: 12px;
-    background: repeating-conic-gradient(var(--bar-dark) 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+    background: var(--bar-grip) 0 0 / 8px 12px repeat-x;
   }
 
   .window-controls {
@@ -590,25 +627,15 @@
 
   .window-button.minimize {
     --fill: var(--sun);
-    --hi: var(--sun-light);
-    --lo: var(--sun-dark);
+    --frame-image: url("/images/frames/button-minimize.svg");
     --glyph: var(--glyph-minimize);
-  }
-
-  .window-button.minimize:hover {
-    --fill: #ffe07a;
   }
 
   .window-button.close {
     --fill: var(--red);
-    --hi: var(--red-light);
-    --lo: var(--red-dark);
+    --frame-image: url("/images/frames/button-close.svg");
     --glyph: var(--glyph-close);
     color: var(--white);
-  }
-
-  .window-button.close:hover {
-    --fill: var(--red-text);
   }
 
   .window-content {
@@ -735,7 +762,7 @@
   .taskbar-button,
   .system-tray-icon,
   .clock {
-    height: 38px;
+    height: 48px;
   }
 
   .start-button {
@@ -758,8 +785,8 @@
   .taskbar-button {
     flex: 0 1 180px;
     justify-content: flex-start;
-    min-width: 46px;
-    padding: 0 7px;
+    min-width: 48px;
+    padding: 0 8px;
     font-size: 20px;
   }
 
@@ -773,10 +800,6 @@
     white-space: nowrap;
   }
 
-  .taskbar-button[aria-pressed="true"] {
-    --fill: var(--paper);
-  }
-
   .system-tray {
     display: flex;
     flex: none;
@@ -786,21 +809,31 @@
   }
 
   .system-tray-icon {
-    width: 38px;
+    width: 48px;
   }
 
   .clock {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 12px;
-    background: var(--ink);
-    box-shadow: inset 2px 2px 0 #120a28, 2px 0 0 var(--face-light), 0 2px 0 var(--face-light);
+    gap: 11px;
+    padding: 0 12px 0 14px;
+    border: 0 solid;
+    border-image: url("/images/frames/lcd.svg") 8 fill / 8px / 2px;
+    background: var(--lcd-face);
     color: var(--mint);
     font-family: var(--font-clock);
-    font-size: 28px;
+    font-size: 30px;
     line-height: 1;
     white-space: nowrap;
+  }
+
+  /* Wide enough for 10:00:00 PM, so the taskbar never shifts */
+  .clock > span {
+    position: relative;
+    top: -3px;
+    min-width: calc(11ch + 11px);
+    letter-spacing: 1px;
+    text-align: right;
   }
 
   .os-menu {
@@ -1427,7 +1460,7 @@
       width: auto;
       height: auto;
       padding: 4px;
-      box-shadow: var(--frame), var(--bevel);
+      box-shadow: none;
     }
 
     .window-resize-handle {
@@ -1517,8 +1550,10 @@
   }
 
   @media (max-width: 639px) {
-    .crt {
-      border-radius: 10px;
+    .crt > span {
+      width: 10px;
+      height: 10px;
+      background-image: url("/images/frames/crt-corner-10.svg");
     }
 
     .desktop-icons {
@@ -1545,10 +1580,6 @@
       -webkit-text-stroke-width: 5px;
     }
 
-    .taskbar {
-      gap: 8px;
-    }
-
     .system-tray-icon,
     .hourglass {
       display: none;
@@ -1561,15 +1592,6 @@
     .taskbar-button {
       flex: none;
       justify-content: center;
-    }
-
-    .system-tray {
-      gap: 8px;
-    }
-
-    .clock {
-      padding: 0 8px;
-      font-size: 22px;
     }
 
     .window-button {
@@ -1658,7 +1680,39 @@
     }
   }
 
+  @media (max-width: 359px) {
+    .taskbar {
+      gap: 8px;
+      padding-inline: 8px;
+    }
+
+    .taskbar-button {
+      min-width: 44px;
+      padding: 0 6px;
+    }
+
+    .clock {
+      padding: 0 8px;
+      font-size: 24px;
+    }
+  }
+
   @media (forced-colors: active) {
+    .start-button,
+    .taskbar-button,
+    .system-tray-icon,
+    .window-button,
+    .vintage-button,
+    .retro-window,
+    .clock {
+      border: 2px solid CanvasText;
+      border-image: none;
+    }
+
+    .pixel-icon {
+      forced-color-adjust: none;
+    }
+
     .page-header h1,
     .message > h1 {
       -webkit-text-stroke: 0;
@@ -1696,6 +1750,7 @@
   @media (prefers-reduced-motion: reduce) {
     .project-tile:hover,
     .gallery-item:hover,
+    .window-button:active,
     .vintage-button:active,
     .desktop-icon:active .pixel-icon {
       transform: none;

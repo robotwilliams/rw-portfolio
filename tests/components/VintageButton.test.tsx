@@ -17,6 +17,12 @@ describe('VintageButton', () => {
       expect(button).toHaveClass('vintage-button-teal');
     });
 
+    it('renders face variant', () => {
+      render(<VintageButton variant="face">Face Button</VintageButton>);
+      const button = screen.getByRole('button', { name: 'Face Button' });
+      expect(button).toHaveClass('vintage-button-face');
+    });
+
     it('renders purple variant', () => {
       render(<VintageButton variant="purple">Purple Button</VintageButton>);
       const button = screen.getByRole('button', { name: 'Purple Button' });

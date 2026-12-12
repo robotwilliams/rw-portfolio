@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CrtGlass from "@/components/CrtGlass";
 import DesktopSky from "@/components/DesktopSky";
 import WindowTitlebar from "@/components/WindowTitlebar";
 
@@ -16,7 +17,7 @@ export default function NotFound() {
           </div>
         </div>
       </div>
-      <div className="crt" aria-hidden="true" />
+      <CrtGlass />
     </main>
   );
 }
