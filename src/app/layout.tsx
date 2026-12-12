@@ -31,7 +31,6 @@ export const metadata: Metadata = {
   },
   description:
     "The robotOS portfolio of Rob Williams, a frontend maker in Seattle. Click around!",
-  verification: { google: "WMWUTPHIzeJKUO4wRlUheH0pA2TMWIKag3k6d_YTyJ4" },
 };
 
 export const viewport: Viewport = {
