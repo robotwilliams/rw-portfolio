@@ -67,6 +67,17 @@ describe("desktop", () => {
     expect(note()).not.toBeInTheDocument();
   });
 
+  it("puts the note away on a click anywhere else", () => {
+    mockPath = "/";
+    render(<RetroDesktop projects={projects} />);
+    fireEvent.click(screen.getByRole("button", { name: "What I'm up to" }));
+    fireEvent.pointerDown(screen.getByText(NOTE.lines[0]));
+    expect(screen.getByText(NOTE.lines[0])).toBeInTheDocument();
+
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Work" }));
+    expect(screen.queryByText(NOTE.lines[0])).not.toBeInTheDocument();
+  });
+
   it("opens the featured project from the sticky note", () => {
     mockPath = "/";
     render(<RetroDesktop projects={projects} />);

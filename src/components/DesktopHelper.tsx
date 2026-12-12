@@ -7,6 +7,7 @@ import StickyNote from "./StickyNote";
 // A small robot that looks over the taskbar and holds the sticky note
 export default function DesktopHelper() {
   const [isOpen, setIsOpen] = useState(false);
+  const helperRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const close = useCallback(() => {
@@ -20,13 +21,20 @@ export default function DesktopHelper() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
+    const handlePointerDown = (e: PointerEvent) => {
+      if (!helperRef.current?.contains(e.target as Node)) setIsOpen(false);
+    };
 
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
   }, [isOpen, close]);
 
   return (
-    <div className="desktop-helper">
+    <div ref={helperRef} className="desktop-helper">
       <button
         ref={buttonRef}
         type="button"
