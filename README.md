@@ -72,7 +72,7 @@ Nearly everything on screen comes from that list. The windows are drawn from it 
 
 Windows can open other windows. A folder in Work opens a project and a photo in the project opens the image viewer. They do it through `DesktopContext` which hands `openWindow` and `closeWindow` to anything on the desktop.
 
-A small robot looks over the taskbar in the bottom corner. That is `DesktopHelper.tsx`. Click it and it holds up a note about what I'm doing lately. Click again or press Escape and the note goes away.
+A small robot looks over the taskbar in the bottom corner. That is `DesktopHelper.tsx`. Click it and it holds up a note about what I'm doing lately. Click anywhere else or press Escape and the note goes away.
 
 The 404 page uses the same list. It is a desktop with one window marked `isDialog` so it fits its message and can't be dragged.
 
