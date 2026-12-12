@@ -160,13 +160,6 @@ describe("Desktop Workflow", () => {
 
       expect(screen.getByRole("region", { name: "Work" })).toHaveClass("active");
     });
-
-    it("closes the sticky note", () => {
-      render(<RetroDesktop projects={[]} />);
-      fireEvent.click(screen.getByRole("button", { name: "Close NOW.txt window" }));
-
-      expect(screen.queryByRole("complementary", { name: "NOW.txt" })).not.toBeInTheDocument();
-    });
   });
 
   describe("User Interactions", () => {

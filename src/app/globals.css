@@ -666,12 +666,47 @@
      Shown only where it fits beside the sun and above the name
      ======================================================================== */
 
-  .retro-window.sticky-note {
+  .desktop-helper {
+    --zoom: 1;
     position: absolute;
-    top: 40px;
-    right: max(24px, env(safe-area-inset-right));
-    display: none;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: calc(var(--taskbar-height) / var(--zoom));
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    zoom: var(--zoom);
+  }
+
+  .helper-button {
+    margin-bottom: -6px;
+    padding: 10px 4px 0;
+  }
+
+  .helper-button:hover,
+  .helper-button[aria-expanded="true"] {
+    margin-bottom: 0;
+  }
+
+  .retro-window.sticky-note {
+    position: relative;
     width: 296px;
+    max-width: calc(100vw - 40px);
+  }
+
+  /* A stepped tail that points at the helper */
+  .sticky-note::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 3px);
+    right: 23px;
+    width: 18px;
+    height: 9px;
+    background: linear-gradient(var(--face) 0 0) 3px 0 / 12px 3px,
+      linear-gradient(var(--face) 0 0) 6px 3px / 6px 3px,
+      linear-gradient(var(--ink) 0 0) 0 0 / 18px 3px,
+      linear-gradient(var(--ink) 0 0) 3px 3px / 12px 3px,
+      linear-gradient(var(--ink) 0 0) 6px 6px / 6px 3px;
+    background-repeat: no-repeat;
   }
 
   .sticky-note > .window-titlebar {
@@ -1891,27 +1926,10 @@
     }
   }
 
-  @media (min-width: 960px) and (min-height: 660px) {
-    .retro-window.sticky-note {
-      display: flex;
-    }
-
-    /* The sun and moon move over to make room */
-    .desktop:has(.sticky-note) .sky {
-      --orb-right: 368px;
-    }
-  }
-
-  @media (min-width: 960px) and (min-height: 660px) and (max-height: 900px) {
-    .desktop:has(.sticky-note) .wordmark {
-      top: 240px;
-    }
-  }
-
   /* Big monitors draw the scene and icons larger, in whole pixels */
   @media (min-width: 2400px) and (min-height: 1200px) {
     .sky,
-    .sticky-note,
+    .desktop-helper,
     .desktop-icons {
       --zoom: 1.5;
       zoom: var(--zoom);
@@ -1928,7 +1946,7 @@
 
   @media (min-width: 3600px) and (min-height: 1800px) {
     .sky,
-    .sticky-note,
+    .desktop-helper,
     .desktop-icons {
       --zoom: 2;
     }

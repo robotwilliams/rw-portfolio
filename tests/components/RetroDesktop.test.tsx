@@ -43,9 +43,34 @@ describe("desktop", () => {
     expect(isOpen()).toBe(false);
   });
 
+  it("keeps the note away until the helper is asked", () => {
+    mockPath = "/";
+    render(<RetroDesktop projects={projects} />);
+    const helper = screen.getByRole("button", { name: "What I'm up to" });
+    const note = () => screen.queryByRole("complementary", { name: NOTE.title });
+    expect(note()).not.toBeInTheDocument();
+    expect(helper).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(helper);
+    expect(note()).toBeInTheDocument();
+    expect(helper).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(helper);
+    expect(note()).not.toBeInTheDocument();
+
+    fireEvent.click(helper);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(note()).not.toBeInTheDocument();
+    expect(helper).toHaveFocus();
+
+    fireEvent.click(helper);
+    fireEvent.click(screen.getByRole("button", { name: `Close ${NOTE.title} window` }));
+    expect(note()).not.toBeInTheDocument();
+  });
+
   it("opens the featured project from the sticky note", () => {
     mockPath = "/";
     render(<RetroDesktop projects={projects} />);
+    fireEvent.click(screen.getByRole("button", { name: "What I'm up to" }));
     fireEvent.click(screen.getByRole("link", { name: /See featured/ }));
     expect(screen.getByRole("region", { name: projects[0].title })).toBeInTheDocument();
   });
