@@ -6,7 +6,7 @@ category: "Design"
 client: "Edgewater Landscapes LLC"
 duration: "3 months"
 date: "2022-01-15"
-featured: true
+featured: false
 live_url: ""
 github_url: ""
 technologies: ["React", "Next.js", "Tailwind CSS", "Contentful CMS"]
