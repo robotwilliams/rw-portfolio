@@ -14,6 +14,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [pages] = useState([
     { name: "About", slug: "about" },
     { name: "Contact", slug: "contact" },
+    { name: "Privacy", slug: "privacy" },
   ]);
   // Note: "Home" is the desktop interface itself, not editable content
   // Note: "Work" is the projects list, which is managed separately below

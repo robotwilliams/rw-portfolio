@@ -1,7 +1,13 @@
 import { NOTE } from "@/lib/site";
+import type { ProjectView } from "@/types";
 import WindowTitlebar from "./WindowTitlebar";
 
-export default function StickyNote({ onClose }: { onClose: () => void }) {
+export interface StickyNoteProps {
+  featured?: ProjectView;
+  onClose: () => void;
+}
+
+export default function StickyNote({ featured, onClose }: StickyNoteProps) {
   return (
     <aside className="retro-window sticky-note" aria-label={NOTE.title}>
       <WindowTitlebar title={NOTE.title} icon="note" onClose={onClose} />
@@ -9,7 +15,7 @@ export default function StickyNote({ onClose }: { onClose: () => void }) {
         {NOTE.lines.map((line) => (
           <p key={line}>{line}</p>
         ))}
-        <a href={`/work/${NOTE.featured.slug}`}>See featured: {NOTE.featured.name}</a>
+        {featured && <a href={`/work/${featured.slug}`}>See featured: {featured.title}</a>}
       </div>
     </aside>
   );

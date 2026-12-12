@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ProjectImage } from "@/types";
 
 interface AdminProjectEditorProps {
   slug: string;
@@ -16,6 +17,7 @@ export default function AdminProjectEditor({
   onCancel,
 }: AdminProjectEditorProps) {
   const [frontmatter, setFrontmatter] = useState<Record<string, unknown>>({});
+  const [technologies, setTechnologies] = useState("");
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -24,75 +26,26 @@ export default function AdminProjectEditor({
   useEffect(() => {
     async function loadProject() {
       try {
-        const response = await fetch("/api/content/projects");
-        const data = await response.json();
-        if (data.success) {
-          const project = data.data.find((p: { slug: string }) => p.slug === slug);
-          if (!project) {
-            setError("Project not found");
-            return;
-          }
+        // Get raw markdown file
+        const markdownResponse = await fetch(`/api/admin/get-raw-project/${slug}`, {
+          credentials: "include",
+        });
+        if (!markdownResponse.ok) throw new Error("Failed to load project");
+        const { content: markdown } = await markdownResponse.json();
 
-            // Get raw markdown
-            const markdownResponse = await fetch(
-              `/api/admin/get-raw-project/${slug}`,
-              { credentials: "include" }
-            );
+        // Parse frontmatter and content using API
+        const parseResponse = await fetch("/api/admin/parse-markdown", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ content: markdown }),
+        });
+        if (!parseResponse.ok) throw new Error("Failed to parse markdown");
 
-            if (markdownResponse.ok) {
-              const markdownData = await markdownResponse.json();
-
-              // Parse using API
-              const parseResponse = await fetch("/api/admin/parse-markdown", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({ content: markdownData.content }),
-              });
-
-              if (parseResponse.ok) {
-                const parsed = await parseResponse.json();
-                setFrontmatter(parsed.frontmatter || {});
-                setContent(parsed.content || "");
-              } else {
-                // Fallback: reconstruct from project data
-                setFrontmatter({
-                  title: project.title,
-                  description: project.description,
-                  slug: project.slug,
-                  category: project.category,
-                  client: project.client,
-                  duration: project.duration,
-                  date: project.date,
-                  featured: project.featured,
-                  live_url: project.live_url,
-                  github_url: project.github_url,
-                  technologies: project.technologies,
-                  gallery: project.gallery,
-                });
-                setContent(project.content || "");
-              }
-            } else {
-              // Fallback: reconstruct from project data
-              setFrontmatter({
-                title: project.title,
-                description: project.description,
-                slug: project.slug,
-                category: project.category,
-                client: project.client,
-                duration: project.duration,
-                date: project.date,
-                featured: project.featured,
-                live_url: project.live_url,
-                github_url: project.github_url,
-                technologies: project.technologies,
-                gallery: project.gallery,
-              });
-              setContent(project.content || "");
-            }
-        } else {
-          setError("Failed to load projects");
-        }
+        const parsed = await parseResponse.json();
+        setFrontmatter(parsed.frontmatter || {});
+        setTechnologies((parsed.frontmatter?.technologies || []).join(", "));
+        setContent(parsed.content || "");
       } catch {
         setError("Failed to load project content");
       } finally {
@@ -114,7 +67,13 @@ export default function AdminProjectEditor({
         body: JSON.stringify({
           type: "project",
           slug,
-          frontmatter,
+          frontmatter: {
+            ...frontmatter,
+            technologies: technologies
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean),
+          },
           content,
         }),
       });
@@ -132,6 +91,8 @@ export default function AdminProjectEditor({
       setSaving(false);
     }
   };
+
+  const gallery = (frontmatter.gallery ?? []) as ProjectImage[];
 
   if (loading) {
     return (
@@ -188,7 +149,7 @@ export default function AdminProjectEditor({
         {/* Frontmatter Editor */}
         <div className="mb-6 p-4 bg-gray-50 rounded-md">
           <h3 className="text-lg font-semibold mb-3">Project Metadata</h3>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium mb-1">Title</label>
               <input
@@ -196,17 +157,6 @@ export default function AdminProjectEditor({
                 value={String(frontmatter.title || "")}
                 onChange={(e) =>
                   setFrontmatter({ ...frontmatter, title: e.target.value })
-                }
-                className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-md"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1">Slug</label>
-              <input
-                type="text"
-                value={String(frontmatter.slug || "")}
-                onChange={(e) =>
-                  setFrontmatter({ ...frontmatter, slug: e.target.value })
                 }
                 className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-md"
               />
@@ -245,6 +195,17 @@ export default function AdminProjectEditor({
                 value={String(frontmatter.client || "")}
                 onChange={(e) =>
                   setFrontmatter({ ...frontmatter, client: e.target.value })
+                }
+                className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-md"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Duration</label>
+              <input
+                type="text"
+                value={String(frontmatter.duration || "")}
+                onChange={(e) =>
+                  setFrontmatter({ ...frontmatter, duration: e.target.value })
                 }
                 className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-md"
               />
@@ -289,29 +250,38 @@ export default function AdminProjectEditor({
                 className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-md"
               />
             </div>
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="block text-sm font-medium mb-1">
                 Technologies (comma-separated)
               </label>
               <input
                 type="text"
-                value={
-                  Array.isArray(frontmatter.technologies)
-                    ? frontmatter.technologies.join(", ")
-                    : String(frontmatter.technologies || "")
-                }
-                onChange={(e) =>
-                  setFrontmatter({
-                    ...frontmatter,
-                    technologies: e.target.value
-                      .split(",")
-                      .map((t) => t.trim())
-                      .filter(Boolean),
-                  })
-                }
+                value={technologies}
+                onChange={(e) => setTechnologies(e.target.value)}
                 className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-md"
               />
             </div>
+            {gallery.map((image, index) => (
+              <div key={image.src} className="sm:col-span-2">
+                <label className="block text-sm font-medium mb-1" htmlFor={`caption-${index}`}>
+                  Photo {index + 1} caption
+                </label>
+                <input
+                  id={`caption-${index}`}
+                  type="text"
+                  value={image.alt}
+                  onChange={(e) =>
+                    setFrontmatter({
+                      ...frontmatter,
+                      gallery: gallery.map((item) =>
+                        item === image ? { ...item, alt: e.target.value } : item
+                      ),
+                    })
+                  }
+                  className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-md"
+                />
+              </div>
+            ))}
             <div>
               <label className="flex items-center gap-2">
                 <input

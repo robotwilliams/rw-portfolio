@@ -16,9 +16,9 @@ export const mockProject = (project: Partial<ProjectView> = {}): ProjectView => 
 });
 
 export const mockContent = (content: Partial<DesktopContent> = {}): DesktopContent => ({
-  about: "<p>About words</p>",
-  contact: "<p>Contact words</p>",
-  privacy: "<p>Privacy words</p>",
+  about: { title: "About", description: "", html: "<p>About words</p>" },
+  contact: { title: "Contact", description: "", html: "<p>Contact words</p>" },
+  privacy: { title: "Privacy", description: "", html: "<p>Privacy words</p>" },
   projects: [],
   ...content,
 });

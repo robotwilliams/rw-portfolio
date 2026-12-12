@@ -85,7 +85,7 @@ export async function requireAuth(): Promise<
   return {
     authenticated: false,
     response: NextResponse.json(
-      { success: false, error: "Unauthorized" },
+      { success: false, error: "Your login has expired. Copy your changes, then reload the page to log in again." },
       { status: 401 }
     ),
   };

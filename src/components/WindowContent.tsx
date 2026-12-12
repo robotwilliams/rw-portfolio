@@ -58,11 +58,11 @@ export const getApps = ({ about, contact, projects }: DesktopContent): DesktopAp
     icon: "about",
     content: (
       <PageLayout
-        title="About"
-        description="Frontend developer and designer in Seattle."
+        title={about.title}
+        description={about.description}
         icon="about"
       >
-        <div className="prose" dangerouslySetInnerHTML={{ __html: about }} />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: about.html }} />
       </PageLayout>
     ),
   },
@@ -73,11 +73,11 @@ export const getApps = ({ about, contact, projects }: DesktopContent): DesktopAp
     icon: "contact",
     content: (
       <PageLayout
-        title="Say Hello"
-        description="Tell me about your project, or just say hi."
+        title={contact.title}
+        description={contact.description}
         icon="contact"
       >
-        <ContactPage html={contact} />
+        <ContactPage html={contact.html} />
       </PageLayout>
     ),
   },
@@ -89,12 +89,8 @@ export const getPrivacyApp = ({ privacy }: DesktopContent): DesktopApp => ({
   title: "Privacy",
   icon: "start",
   content: (
-    <PageLayout
-      title="Privacy"
-      description="What this site collects and what it doesn't."
-      icon="start"
-    >
-      <div className="prose" dangerouslySetInnerHTML={{ __html: privacy }} />
+    <PageLayout title={privacy.title} description={privacy.description} icon="start">
+      <div className="prose" dangerouslySetInnerHTML={{ __html: privacy.html }} />
     </PageLayout>
   ),
 });

@@ -35,5 +35,4 @@ export const RESUME_URL: string | null = null;
 export const NOTE = {
   title: "NOW.txt",
   lines: ["Seattle, WA.", "Up for new projects."],
-  featured: { slug: "brand-design", name: "Edgewater" },
 };
