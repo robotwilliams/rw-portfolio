@@ -56,7 +56,7 @@ export default function ImageViewer({ images, index, onShow, onClose }: ImageVie
               <VintageButton variant="face" aria-label="Previous image" onClick={showPrevious}>
                 <PixelGlyph name="prev" />
               </VintageButton>
-              <p className="lcd" aria-live="polite">
+              <p className="lcd">
                 {index + 1} / {images.length}
               </p>
               <VintageButton variant="face" aria-label="Next image" onClick={showNext}>
@@ -80,7 +80,7 @@ export default function ImageViewer({ images, index, onShow, onClose }: ImageVie
           </>
         )}
 
-        <p className="image-viewer-caption">{image.alt}</p>
+        <p className="image-viewer-caption" aria-live="polite">{image.alt}</p>
 
         <a
           href={image.src}

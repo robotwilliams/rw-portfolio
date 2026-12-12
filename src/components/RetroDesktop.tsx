@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { NOTE, RESUME_URL } from "@/lib/site";
+import { RESUME_URL } from "@/lib/site";
 import { nextZIndex } from "@/lib/window-layout";
+import type { ProjectLink } from "@/types";
 import CrtGlass from "./CrtGlass";
 import { DesktopContext, type DesktopApp } from "./DesktopContext";
 import DesktopSky from "./DesktopSky";
@@ -35,13 +36,6 @@ const apps: DesktopApp[] = [
   { id: "/contact", title: "Contact", icon: "contact", content: <WindowContent page="contact" /> },
 ];
 
-const featuredProject: DesktopApp = {
-  id: `/work/${NOTE.featured.slug}`,
-  title: NOTE.featured.title,
-  icon: "folder",
-  content: <ProjectWindowBySlug slug={NOTE.featured.slug} />,
-};
-
 const notFoundDialog: DesktopApp = {
   id: "not-found",
   title: "Error 404",
@@ -50,9 +44,6 @@ const notFoundDialog: DesktopApp = {
   isDialog: true,
 };
 
-// Addresses that open a window when a link points at them
-const linkedApps = [...apps, featuredProject];
-
 const trayApps = [
   { title: "Calculator", icon: "calculator" },
   { title: "Paint", icon: "paint" },
@@ -60,11 +51,31 @@ const trayApps = [
 
 const subscribe = () => () => {};
 
-export default function RetroDesktop({ isNotFound = false }: { isNotFound?: boolean }) {
+interface RetroDesktopProps {
+  projects: ProjectLink[];
+  isNotFound?: boolean;
+}
+
+export default function RetroDesktop({ projects, isNotFound = false }: RetroDesktopProps) {
   const pathname = usePathname();
+
+  // Every app with an address of its own
+  const linkedApps: DesktopApp[] = [
+    ...apps,
+    ...projects.map(({ slug, title }) => ({
+      id: `/work/${slug}`,
+      title,
+      icon: "folder" as const,
+      content: <ProjectWindowBySlug slug={slug} />,
+    })),
+  ];
+
   const [windows, setWindows] = useState<DesktopWindow[]>(() =>
-    // Starts with the window for the current route
-    (isNotFound ? [notFoundDialog] : apps.filter((app) => pathname.startsWith(app.id)))
+    // Starts with the window for the current route. A project opens on top of Work.
+    (isNotFound
+      ? [notFoundDialog]
+      : linkedApps.filter(({ id }) => `${pathname}/`.startsWith(`${id}/`))
+    )
       .map((app) => ({ ...app, isMinimized: false, zIndex: nextZIndex() }))
   );
   const [selectedIcon, setSelectedIcon] = useState<string | null>(null);

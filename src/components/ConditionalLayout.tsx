@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import type { ProjectLink } from "@/types";
 import PageLoadWrapper from "./PageLoadWrapper";
 import RetroDesktop from "./RetroDesktop";
 
@@ -12,10 +13,10 @@ import RetroDesktop from "./RetroDesktop";
  */
 export default function ConditionalLayout({
   children,
-  projectSlugs,
+  projects,
 }: {
   children: React.ReactNode;
-  projectSlugs: string[];
+  projects: ProjectLink[];
 }) {
   const pathname = usePathname();
 
@@ -24,7 +25,7 @@ export default function ConditionalLayout({
     "/about",
     "/work",
     "/contact",
-    ...projectSlugs.map((slug) => `/work/${slug}`),
+    ...projects.map(({ slug }) => `/work/${slug}`),
   ].includes(pathname);
 
   if (!isDesktopRoute) {
@@ -33,7 +34,7 @@ export default function ConditionalLayout({
 
   return (
     <PageLoadWrapper>
-      <RetroDesktop />
+      <RetroDesktop projects={projects} />
     </PageLoadWrapper>
   );
 }

@@ -9,25 +9,29 @@ import PixelGlyph from "./PixelGlyph";
 import PixelIcon from "./PixelIcon";
 import VintageButton from "./VintageButton";
 
-const COPIED_MS = 2000;
+const STATUS_MS = 2000;
+const COPIED = "Email address copied.";
+const SELECTED = "Email address selected.";
 
 function CopyEmail() {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState("");
+  const copied = status === COPIED;
   const addressRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), COPIED_MS);
+    if (!status) return;
+    const timer = setTimeout(() => setStatus(""), STATUS_MS);
     return () => clearTimeout(timer);
-  }, [copied]);
+  }, [status]);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopied(true);
+      setStatus(COPIED);
     } catch {
       // Some browsers block copying, so select the address instead
       if (addressRef.current) getSelection()?.selectAllChildren(addressRef.current);
+      setStatus(SELECTED);
     }
   };
 
@@ -43,8 +47,11 @@ function CopyEmail() {
         onClick={copy}
       >
         <PixelGlyph name={copied ? "check" : "copy"} />
-        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        {copied ? "Copied" : "Copy"}
       </VintageButton>
+      <span className="sr-only" role="status">
+        {status}
+      </span>
     </div>
   );
 }

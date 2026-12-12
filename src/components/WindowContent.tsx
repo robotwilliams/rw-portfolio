@@ -1,7 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { useContent } from "@/lib/useContent";
 import type { PortfolioProject } from "@/types";
 import ContactPage from "./ContactPage";
@@ -56,13 +55,6 @@ function projectApp(project: PortfolioProject): DesktopApp {
 
 function ProjectList({ projects }: { projects: PortfolioProject[] }) {
   const { openWindow } = useContext(DesktopContext);
-  const pathname = usePathname();
-
-  // A project's own address opens its window
-  useEffect(() => {
-    const project = projects.find(({ slug }) => pathname === `/work/${slug}`);
-    if (project) openWindow(projectApp(project));
-  }, [projects, pathname, openWindow]);
 
   const categories = [...new Set(projects.map((project) => project.category))];
 

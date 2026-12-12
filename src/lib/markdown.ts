@@ -14,7 +14,7 @@ import type { Root, Heading } from "mdast";
  */
 const contentDirectory = path.join(process.cwd(), "content");
 
-import { PageData, PortfolioProject, ProjectImage } from "@/types";
+import { PageData, PortfolioProject, ProjectImage, ProjectLink } from "@/types";
 
 /**
  * Transform Gallery Data
@@ -115,6 +115,11 @@ export function getAllPortfolioProjects(): PortfolioProject[] {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return allProjectsData;
+}
+
+/** Just the address and name of each project, for the desktop. */
+export function getProjectLinks(): ProjectLink[] {
+  return getAllPortfolioProjects().map(({ slug, title }) => ({ slug, title }));
 }
 
 /**
