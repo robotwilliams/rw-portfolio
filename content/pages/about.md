@@ -44,4 +44,3 @@ Every site I build should load fast, fit on a phone and work for people who use 
 ## Need a Website?
 
 Or help with the one you have? [Send me a note](/contact) and tell me about it.
-Thanks for stopping by.
