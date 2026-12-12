@@ -2,6 +2,9 @@
 
 export const SITE_URL = "https://robotwilliams.com";
 
+// Public id that visits are counted under
+export const GOOGLE_ANALYTICS_ID = "G-98SZQVHC9W";
+
 export const CONTACT_EMAIL = "robwilliamsdeveloper@gmail.com";
 
 export const SOCIAL_LINKS = [

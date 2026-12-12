@@ -181,6 +181,10 @@ Put these in a file called `.env.local` on your computer. On Vercel they go in t
 
 You can skip all of them if you never open `/admin`. Vercel only picks up a changed setting on the next deploy.
 
+## Counting visits
+
+Vercel Analytics and Google Analytics both count visits on the live site. The Google id is in `src/lib/site.ts`. If you copy this project then swap it for your own.
+
 ## Putting it live
 
 Vercel watches this repo. Push to `main` and it goes live. Push any other branch and you get a preview link.

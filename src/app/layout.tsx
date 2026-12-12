@@ -31,6 +31,7 @@ export const metadata: Metadata = {
   },
   description:
     "The robotOS portfolio of Rob Williams, a frontend maker in Seattle. Click around!",
+  alternates: { canonical: "./" }, // The www address shows the same pages
 };
 
 export const viewport: Viewport = {
