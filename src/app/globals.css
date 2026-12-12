@@ -254,8 +254,7 @@
     --sky-4: #c4dcf3;
     --sky-5: #e3cdea;
     --sky-6: #f7bcd8;
-    --hill-back: #6aa9a8;
-    --hill-front: #2f7f7d;
+    --orb-right: 18%;
     --bands: linear-gradient(
       var(--sky-1) 0 18%,
       var(--sky-2) 0 34%,
@@ -282,8 +281,6 @@
     --sky-4: #ff9a7d;
     --sky-5: #fb8a9b;
     --sky-6: #f08bb8;
-    --hill-back: #a8678f;
-    --hill-front: #6d4483;
   }
 
   .sky[data-time="evening"] {
@@ -293,19 +290,15 @@
     --sky-4: #b36cc5;
     --sky-5: #d986c4;
     --sky-6: #f7a6c0;
-    --hill-back: #7a4aa6;
-    --hill-front: #2c1c55;
   }
 
   .sky[data-time="night"] {
     --sky-1: #140a3a;
     --sky-2: #261463;
     --sky-3: #43268a;
-    --sky-4: #6d47a0;
-    --sky-5: #a873ad;
-    --sky-6: #e39bbd;
-    --hill-back: #5a3a96;
-    --hill-front: #1d1144;
+    --sky-4: #4c2f8e;
+    --sky-5: #7650a6;
+    --sky-6: #946ab4;
   }
 
   /* Dither: the next band shows through a checkerboard above each edge */
@@ -344,10 +337,10 @@
   .sky-orb {
     position: absolute;
     top: max(12px, 20vh - 90px);
-    right: 18%;
+    right: var(--orb-right);
   }
 
-  /* The sun sets behind the hills */
+  /* The sun sets behind the ground */
   .sky[data-time="evening"] .sky-orb {
     top: auto;
     bottom: 130px;
@@ -360,47 +353,268 @@
     width: var(--w);
   }
 
-  /* Each hill layer is a flat color cut out by a mask, with shading on top */
-  .sky-hills {
+  .sky-shooting-star {
+    position: absolute;
+    top: 23%;
+    left: 27%;
+    width: 80px;
+    height: 44px;
+    background: url("/images/shooting-star.png") 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    opacity: 0;
+  }
+
+  /* Each ground layer is a flat color cut out by a mask, with shading, light
+     and window lights on top. html[data-scene] picks the art, so only the
+     scene in view is downloaded. No scene means the meadow. */
+  .ground {
     position: absolute;
     inset-inline: 0;
   }
 
-  .sky-hills-back {
-    --hill: var(--hill-back);
-    --tile: url("/images/pixel-hills-back.png");
-    --tile-shade: url("/images/pixel-hills-back-shade.png");
-    --tile-size: 400px 140px;
-    bottom: 40px;
-    height: 140px;
-    /* fills the gap down to the taskbar */
-    box-shadow: 0 40px 0 var(--hill);
+  .ground::before,
+  .ground > span {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: 0 0 / var(--size) repeat-x;
+    image-rendering: pixelated;
   }
 
-  .sky-hills-front {
-    --hill: var(--hill-front);
-    --tile: url("/images/pixel-hills-front.png");
-    --tile-shade: url("/images/pixel-hills-front-shade.png");
-    --tile-size: 480px 112px;
+  .ground::before {
+    background: var(--color);
+    mask: var(--art) 0 0 / var(--size) repeat-x;
+  }
+
+  .ground > .ground-shade {
+    background-image: var(--shade);
+  }
+
+  .ground > .ground-tint {
+    background-image: var(--tint, none);
+    opacity: var(--tint-a);
+  }
+
+  .ground > .ground-lights {
+    background-image: var(--lights, none);
+  }
+
+  .ground-water,
+  .sky-glint {
+    display: none;
+  }
+
+  .ground-back {
+    --color: var(--back);
+    --tint-a: var(--back-tint);
+    bottom: 40px;
+    height: 140px;
+  }
+
+  .ground-front {
+    --color: var(--front);
+    --tint-a: var(--front-tint);
     bottom: 0;
     height: 112px;
   }
 
-  .sky-hills::before,
-  .sky-hills::after {
-    content: "";
+  /* Meadow */
+
+  .sky {
+    --back: #6aa9a8;
+    --front: #2f7f7d;
+  }
+
+  .sky[data-time="afternoon"] {
+    --back: #84945f;
+    --front: #577d57;
+  }
+
+  .sky[data-time="evening"] {
+    --back: #675aa4;
+    --front: #282454;
+  }
+
+  .sky[data-time="night"] {
+    --back: #4a3f8e;
+    --front: #181441;
+  }
+
+  html:not([data-scene="city"], [data-scene="sea"]) .ground-back {
+    --art: url("/images/scenes/meadow/meadow-back.png");
+    --shade: url("/images/scenes/meadow/meadow-back-shade.png");
+    --size: 2880px 140px;
+    /* Fills the gap down to the taskbar */
+    box-shadow: 0 40px 0 var(--color);
+  }
+
+  html:not([data-scene="city"], [data-scene="sea"]) .ground-front {
+    --art: url("/images/scenes/meadow/meadow-front.png");
+    --shade: url("/images/scenes/meadow/meadow-front-shade.png");
+    --size: 3360px 112px;
+  }
+
+  /* City */
+
+  [data-scene="city"] .sky {
+    --back: #8aa6c8;
+    --front: #4a5f8f;
+    --back-tint: 0.5;
+    --front-tint: 0.4;
+  }
+
+  [data-scene="city"] .sky[data-time="afternoon"] {
+    --back: #ab7f8a;
+    --front: #6a5684;
+    --back-tint: 0.4;
+    --front-tint: 0.38;
+  }
+
+  [data-scene="city"] .sky[data-time="evening"] {
+    --back: #8a5fb0;
+    --front: #2f2260;
+    --back-tint: 0.14;
+    --front-tint: 0.12;
+  }
+
+  [data-scene="city"] .sky[data-time="night"] {
+    --back: #4f3b8c;
+    --front: #1a1240;
+    --back-tint: 0.05;
+    --front-tint: 0.04;
+  }
+
+  [data-scene="city"] .ground-back {
+    --art: url("/images/scenes/city/city-back.png");
+    --shade: url("/images/scenes/city/city-back-shade.png");
+    --tint: url("/images/scenes/city/city-back-tint.png");
+    --size: 2720px 220px;
+    height: 220px;
+    box-shadow: 0 40px 0 var(--color);
+  }
+
+  [data-scene="city"] .ground-front {
+    --art: url("/images/scenes/city/city-front.png");
+    --shade: url("/images/scenes/city/city-front-shade.png");
+    --tint: url("/images/scenes/city/city-front-tint.png");
+    --size: 3040px 128px;
+    height: 128px;
+  }
+
+  [data-scene="city"] [data-time="evening"] .ground-back {
+    --lights: url("/images/scenes/city/city-back-lights-dusk.png");
+  }
+
+  [data-scene="city"] [data-time="evening"] .ground-front {
+    --lights: url("/images/scenes/city/city-front-lights-dusk.png");
+  }
+
+  [data-scene="city"] [data-time="night"] .ground-back {
+    --lights: url("/images/scenes/city/city-back-lights.png");
+  }
+
+  [data-scene="city"] [data-time="night"] .ground-front {
+    --lights: url("/images/scenes/city/city-front-lights.png");
+  }
+
+  /* Sea */
+
+  [data-scene="sea"] .sky {
+    --back: #7db3b5;
+    --front: #2b5c66;
+    --front-tint: 0.55;
+    --water: #3f9fb8;
+    --rim: #fff;
+    --rim-a: 0;
+    --glint: #fff3bd;
+  }
+
+  [data-scene="sea"] .sky[data-time="afternoon"] {
+    --back: #b87b98;
+    --front: #4c3866;
+    --front-tint: 0.42;
+    --water: #9a4f8a;
+    --rim: #ffe3a3;
+    --rim-a: 0.45;
+    --glint: #fff3bd;
+  }
+
+  [data-scene="sea"] .sky[data-time="evening"] {
+    --back: #a673c2;
+    --front: #22174b;
+    --front-tint: 0.14;
+    --water: #55369c;
+    --rim: #f7a6c0;
+    --rim-a: 0.75;
+    --glint: #ffe27a;
+  }
+
+  [data-scene="sea"] .sky[data-time="night"] {
+    --back: #6b509e;
+    --front: #110a2c;
+    --front-tint: 0.07;
+    --water: #443285;
+    --rim: #cbbcf5;
+    --rim-a: 0.9;
+    --glint: #e4d8f7;
+  }
+
+  [data-scene="sea"] .ground-back {
+    --art: url("/images/scenes/sea/sea-back.png");
+    --shade: url("/images/scenes/sea/sea-back-shade.png");
+    --size: 3040px 80px;
+    bottom: 160px;
+    height: 80px;
+  }
+
+  [data-scene="sea"] .ground-water {
+    --color: var(--water);
+    --art: url("/images/scenes/sea/sea-water.png");
+    --shade: url("/images/scenes/sea/sea-water-shade-strip.png");
+    --size: 2400px 160px;
+    display: block;
+    bottom: 0;
+    height: 160px;
+  }
+
+  /* Three frames, one above the other */
+  .ground-water > .ground-shade {
+    background-size: 2400px 480px;
+  }
+
+  [data-scene="sea"] .ground-front {
+    --art: url("/images/scenes/sea/sea-front.png");
+    --shade: url("/images/scenes/sea/sea-front-shade.png");
+    --tint: url("/images/scenes/sea/sea-front-tint.png");
+    --size: 2800px 300px;
+    height: 300px;
+  }
+
+  [data-scene="sea"] .ground-front > .ground-rim {
+    background: var(--rim);
+    mask: url("/images/scenes/sea/sea-front-rim.png") 0 0 / var(--size) repeat-x;
+    opacity: var(--rim-a);
+  }
+
+  [data-scene="sea"] [data-time="evening"] .ground-front {
+    --lights: url("/images/scenes/sea/sea-front-lights-dusk.png");
+  }
+
+  [data-scene="sea"] [data-time="night"] .ground-front {
+    --lights: url("/images/scenes/sea/sea-front-lights.png");
+  }
+
+  /* Light on the water, centered under the 128px sun or moon */
+  [data-scene="sea"] .sky-glint {
     position: absolute;
-    inset: 0;
+    right: calc(var(--orb-right) + 24px);
+    bottom: 48px;
+    display: block;
+    width: 80px;
+    height: 112px;
+    background: var(--glint);
+    mask: url("/images/scenes/sea/sea-glint-strip.png") 0 0 / 80px 336px no-repeat;
     image-rendering: pixelated;
-  }
-
-  .sky-hills::before {
-    background: var(--hill);
-    mask: var(--tile) 0 0 / var(--tile-size) repeat-x;
-  }
-
-  .sky-hills::after {
-    background: var(--tile-shade) 0 0 / var(--tile-size) repeat-x;
   }
 
   /* The sides stay clear of the desktop icons. The name takes two lines until
@@ -1426,8 +1640,8 @@
   }
 
   @media (max-width: 959px) {
-    .sky-orb {
-      right: 8px;
+    .sky {
+      --orb-right: 8px;
     }
   }
 
@@ -1488,12 +1702,28 @@
       padding-block: 6px;
     }
 
-    .sky-hills-back {
+    .ground-back {
       bottom: 0;
     }
 
-    .sky-hills-front {
+    .ground-front {
       bottom: -48px;
+    }
+
+    [data-scene="sea"] .ground-back {
+      bottom: 80px;
+    }
+
+    [data-scene="sea"] .ground-water {
+      bottom: -80px;
+    }
+
+    [data-scene="sea"] .ground-front {
+      bottom: -144px;
+    }
+
+    [data-scene="sea"] .sky-glint {
+      bottom: -32px;
     }
 
     .desktop-icons {
@@ -1567,6 +1797,19 @@
     .sky-orb {
       top: 140px;
       left: 16px;
+    }
+
+    [data-scene="city"] .ground-back {
+      bottom: 20px;
+    }
+
+    [data-scene="sea"] .ground-front {
+      left: 40px;
+      bottom: -96px;
+    }
+
+    [data-scene="sea"] .sky-glint {
+      display: none;
     }
 
     /* Below the icons */
@@ -1733,6 +1976,18 @@
       animation: twinkle 4s steps(3) infinite alternate;
     }
 
+    .sky[data-time="night"] .sky-shooting-star {
+      animation: shoot 24s 5s infinite;
+    }
+
+    .ground-water > .ground-shade {
+      animation: water 600ms steps(3) infinite;
+    }
+
+    .sky-glint {
+      animation: glint 600ms steps(3) infinite;
+    }
+
     .window-loader::before {
       animation: load 0.9s steps(8) infinite alternate;
     }
@@ -1763,6 +2018,35 @@
   }
   to {
     transform: translateX(100vw);
+  }
+}
+
+/* 1.2 seconds of every 24, in whole art pixels */
+@keyframes shoot {
+  0% {
+    opacity: 1;
+    animation-timing-function: steps(60);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(-240px, 120px);
+  }
+  5.01%,
+  to {
+    opacity: 0;
+    transform: translate(-240px, 120px);
+  }
+}
+
+@keyframes water {
+  to {
+    background-position-y: -480px;
+  }
+}
+
+@keyframes glint {
+  to {
+    mask-position: 0 -336px;
   }
 }
 

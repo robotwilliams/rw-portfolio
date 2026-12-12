@@ -98,7 +98,7 @@ rw-portfolio/
 ## Core Components
 
 - **RetroDesktop.tsx**: Desktop icons, open windows, Start menu and taskbar
-- **DesktopSky.tsx**: The sky, clouds and hills, which follow the time of day
+- **DesktopSky.tsx**: The sky and clouds, which follow the time of day, over a meadow, city or sea (`src/lib/scenes.ts`)
 - **RetroWindow.tsx**: A window that can be dragged, resized, minimized and closed
 - **WindowContent.tsx**: What the About, Work and Contact windows show
 - **ProjectWindow.tsx**: What a project window shows

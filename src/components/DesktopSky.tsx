@@ -5,21 +5,49 @@ import { CSSProperties, ReactNode, useSyncExternalStore } from "react";
 
 type TimeOfDay = "morning" | "afternoon" | "evening" | "night";
 
-// Display sizes, exactly twice the native pixels
+// Art sizes in native pixels, shown at exactly twice that
 const cloudSizes = {
-  a: { width: 224, height: 96 },
-  b: { width: 160, height: 72 },
-  c: { width: 112, height: 52 },
-};
+  a: [112, 48],
+  b: [80, 36],
+  c: [56, 26],
+  d: [34, 16],
+  e: [152, 39],
+  g: [54, 29],
+  h: [100, 23],
+  "near-f": [118, 70],
+  "near-g": [80, 42],
+  "far-b": [44, 20],
+  "far-e": [82, 21],
+  "far-f": [46, 29],
+} as const;
 
-// Kept above and below the wordmark. x is where a cloud rests when motion is reduced. A negative delay starts it mid-drift.
-const clouds = [
-  { shape: "a", x: "58%", y: "6%", speed: "170s", delay: "-110s" },
-  { shape: "c", x: "34%", y: "12%", speed: "240s", delay: "-92s" },
-  { shape: "b", x: "84%", y: "20%", speed: "200s", delay: "-176s" },
-  { shape: "a", x: "14%", y: "62%", speed: "190s", delay: "-46s" },
-  { shape: "b", x: "40%", y: "68%", speed: "220s", delay: "-104s" },
-] as const;
+interface Cloud {
+  shape: keyof typeof cloudSizes;
+  /** Where the cloud rests when motion is reduced. */
+  x: string;
+  y: string;
+  speed: string;
+  /** Negative, so the cloud starts mid-drift. */
+  delay: string;
+  hideOnPhones?: boolean;
+}
+
+// Painted far to near. Near clouds are bigger and faster.
+const clouds: Cloud[] = [
+  { shape: "far-e", x: "18%", y: "59%", speed: "380s", delay: "-60s" },
+  { shape: "d", x: "27%", y: "66%", speed: "400s", delay: "-40s" },
+  { shape: "far-f", x: "45%", y: "60%", speed: "360s", delay: "-200s" },
+  { shape: "far-b", x: "60%", y: "64%", speed: "340s", delay: "-120s" },
+  { shape: "d", x: "90%", y: "62%", speed: "400s", delay: "-260s" },
+  { shape: "a", x: "12%", y: "15%", speed: "200s", delay: "-110s", hideOnPhones: true },
+  { shape: "b", x: "84%", y: "23%", speed: "210s", delay: "-176s" },
+  { shape: "c", x: "3%", y: "50%", speed: "240s", delay: "-92s" },
+  { shape: "h", x: "20%", y: "47%", speed: "260s", delay: "-150s" },
+  { shape: "g", x: "64%", y: "51%", speed: "230s", delay: "-130s" },
+  { shape: "e", x: "75%", y: "45%", speed: "250s", delay: "-60s", hideOnPhones: true },
+  { shape: "near-f", x: "29%", y: "1%", speed: "160s", delay: "-90s", hideOnPhones: true },
+  { shape: "near-g", x: "61%", y: "1%", speed: "170s", delay: "-30s" },
+];
 
 function getTimeOfDay(): TimeOfDay {
   const hour = new Date().getHours();
@@ -37,6 +65,18 @@ function everyMinute(onChange: () => void) {
 
 // The server does not know the visitor's time
 const getServerTimeOfDay = () => null;
+
+// The art for each layer is in globals.css
+function Ground({ className }: { className: string }) {
+  return (
+    <div className={`ground ${className}`}>
+      <span className="ground-shade" />
+      <span className="ground-tint" />
+      <span className="ground-rim" />
+      <span className="ground-lights" />
+    </div>
+  );
+}
 
 export default function DesktopSky({ children }: { children?: ReactNode }) {
   const time = useSyncExternalStore<TimeOfDay | null>(everyMinute, getTimeOfDay, getServerTimeOfDay);
@@ -56,27 +96,32 @@ export default function DesktopSky({ children }: { children?: ReactNode }) {
         />
       )}
 
-      {clouds.map(({ shape, x, y, speed, delay }) => {
-        const { width, height } = cloudSizes[shape];
+      {time &&
+        clouds.map(({ shape, x, y, speed, delay, hideOnPhones }) => {
+          const [width, height] = cloudSizes[shape].map((size) => size * 2);
 
-        return (
-          <Image
-            key={y}
-            className="sky-cloud pixel-icon"
-            src={`/images/pixel-cloud-${shape}.png`}
-            alt=""
-            width={width}
-            height={height}
-            style={
-              { "--x": x, "--y": y, "--w": `${width}px`, "--speed": speed, "--delay": delay } as CSSProperties
-            }
-            unoptimized
-          />
-        );
-      })}
+          return (
+            <Image
+              key={`${shape} ${x}`}
+              className={`sky-cloud pixel-icon ${hideOnPhones ? "max-sm:hidden" : ""}`}
+              src={`/images/pixel-cloud-${shape}${time === "night" ? "-night" : ""}.png`}
+              alt=""
+              width={width}
+              height={height}
+              style={
+                { "--x": x, "--y": y, "--w": `${width}px`, "--speed": speed, "--delay": delay } as CSSProperties
+              }
+              unoptimized
+            />
+          );
+        })}
 
-      <div className="sky-hills sky-hills-back" />
-      <div className="sky-hills sky-hills-front" />
+      <div className="sky-shooting-star" />
+
+      <Ground className="ground-back" />
+      <Ground className="ground-water" />
+      <div className="sky-glint" />
+      <Ground className="ground-front" />
 
       {children && <div className="wordmark">{children}</div>}
     </div>
