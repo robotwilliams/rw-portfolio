@@ -1,5 +1,7 @@
+import { existsSync } from "fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import RetroDesktop from "@/components/RetroDesktop";
+import { NOTE } from "@/lib/site";
 
 let mockPath = "/";
 jest.mock("next/navigation", () => ({ usePathname: () => mockPath }));
@@ -8,16 +10,18 @@ beforeEach(() => {
   global.fetch = jest.fn(() => new Promise<Response>(() => {}));
 });
 
+const projects = [{ slug: NOTE.featured.slug, title: "Edgewater Landscapes LLC" }];
+
 describe("desktop", () => {
   it("opens the window for the address", () => {
     mockPath = "/about";
-    render(<RetroDesktop />);
+    render(<RetroDesktop projects={projects} />);
     expect(screen.getByRole("region", { name: "About" })).toBeInTheDocument();
   });
 
   it("opens one window per app and closes it again", () => {
     mockPath = "/";
-    render(<RetroDesktop />);
+    render(<RetroDesktop projects={projects} />);
     const icon = screen.getByRole("button", { name: "Contact" });
     fireEvent.click(icon);
     fireEvent.click(icon);
@@ -27,10 +31,34 @@ describe("desktop", () => {
     expect(screen.queryByRole("region", { name: "Contact" })).not.toBeInTheDocument();
   });
 
+  it("opens a project on top of Work once", () => {
+    mockPath = `/work/${NOTE.featured.slug}`;
+    render(<RetroDesktop projects={projects} />);
+    const isOpen = () => screen.queryByRole("region", { name: projects[0].title }) !== null;
+    expect(isOpen()).toBe(true);
+
+    fireEvent.click(screen.getByRole("button", { name: `Close ${projects[0].title} window` }));
+    fireEvent.click(screen.getByRole("button", { name: "Close Work window" }));
+    fireEvent.click(screen.getByRole("button", { name: "View Work" }));
+    expect(isOpen()).toBe(false);
+  });
+
+  it("opens the featured project from the sticky note", () => {
+    mockPath = "/";
+    render(<RetroDesktop projects={projects} />);
+    fireEvent.click(screen.getByRole("link", { name: /See featured/ }));
+    expect(screen.getByRole("region", { name: projects[0].title })).toBeInTheDocument();
+  });
+
+  it("features a project that exists", () => {
+    expect(existsSync(`content/portfolio/${NOTE.featured.slug}.md`)).toBe(true);
+  });
+
   it("shows a dialog with the missing address and a way home", () => {
     mockPath = "/work/lost-page";
-    render(<RetroDesktop isNotFound />);
-    expect(screen.getAllByRole("region")).toHaveLength(1);
+    render(<RetroDesktop projects={projects} isNotFound />);
+    expect(screen.getByRole("dialog", { name: "Error 404" })).toBeInTheDocument();
+    expect(screen.queryByRole("region")).not.toBeInTheDocument();
     expect(screen.getByText("C:\\ROBOT\\work\\lost-page")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "OK" })).toHaveAttribute("href", "/");
     expect(screen.queryByRole("button", { name: /Minimize/ })).not.toBeInTheDocument();

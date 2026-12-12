@@ -51,6 +51,9 @@ export interface PortfolioProject {
   content: string; // Full markdown content
 }
 
+/** What a link to a project needs */
+export type ProjectLink = Pick<PortfolioProject, "slug" | "title">;
+
 /**
  * Page Data Interface
  *

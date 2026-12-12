@@ -60,7 +60,7 @@ describe("Desktop Workflow", () => {
 
   describe("Desktop Initialization", () => {
     it("renders desktop with all main components", () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
 
       // Check for main desktop elements
       expect(screen.queryAllByText("About").length).toBeGreaterThan(0);
@@ -69,7 +69,7 @@ describe("Desktop Workflow", () => {
     });
 
     it("renders start button and clock", () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
 
       const startButton = screen.getByRole("button", { name: /start/i });
       expect(startButton).toBeInTheDocument();
@@ -82,7 +82,7 @@ describe("Desktop Workflow", () => {
 
   describe("Start Menu Functionality", () => {
     it("opens start menu when start button is clicked", async () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
 
       const startButton = screen.getByRole("button", { name: /start/i });
       fireEvent.click(startButton);
@@ -93,7 +93,7 @@ describe("Desktop Workflow", () => {
     });
 
     it("closes start menu when clicking outside", async () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
 
       const startButton = screen.getByRole("button", { name: /start/i });
       fireEvent.click(startButton);
@@ -109,7 +109,7 @@ describe("Desktop Workflow", () => {
 
   describe("Window Management", () => {
     it("opens windows when desktop icons are clicked", async () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
 
       const aboutIcon = screen.getAllByText("About")[0];
       fireEvent.click(aboutIcon);
@@ -121,7 +121,7 @@ describe("Desktop Workflow", () => {
     });
 
     it("minimizes windows correctly", async () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
 
       const aboutIcon = screen.getByText("About");
       fireEvent.click(aboutIcon);
@@ -145,7 +145,7 @@ describe("Desktop Workflow", () => {
 
   describe("Navigation and Content", () => {
     it.each(["About", "Work", "Contact"])("opens the %s window", (title) => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
       fireEvent.click(screen.getByText(title));
 
       expect(screen.getByRole("region", { name: title })).toHaveClass("active");
@@ -155,14 +155,14 @@ describe("Desktop Workflow", () => {
 
   describe("Links on the desktop", () => {
     it("opens Work from the button under the name", () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
       fireEvent.click(screen.getByRole("button", { name: "View Work" }));
 
       expect(screen.getByRole("region", { name: "Work" })).toHaveClass("active");
     });
 
     it("closes the sticky note", () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
       fireEvent.click(screen.getByRole("button", { name: "Close NOW.txt window" }));
 
       expect(screen.queryByRole("complementary", { name: "NOW.txt" })).not.toBeInTheDocument();
@@ -171,7 +171,7 @@ describe("Desktop Workflow", () => {
 
   describe("User Interactions", () => {
     it("keeps several windows open, with the newest on top", () => {
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
       ["About", "Work", "Contact"].forEach((title) => fireEvent.click(screen.getByText(title)));
 
       expect(screen.getAllByRole("region")).toHaveLength(3);
@@ -188,7 +188,7 @@ describe("Desktop Workflow", () => {
         value: 768,
       });
 
-      render(<RetroDesktop />);
+      render(<RetroDesktop projects={[]} />);
 
       // Check that desktop still renders correctly
       expect(screen.getByText("About")).toBeInTheDocument();

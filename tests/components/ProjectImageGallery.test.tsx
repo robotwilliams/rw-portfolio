@@ -17,7 +17,7 @@ jest.mock("@/components/WindowContent", () => {
 });
 
 const openImage = (name: string) => {
-  render(<RetroDesktop />);
+  render(<RetroDesktop projects={[]} />);
   fireEvent.click(screen.getByText("About"));
   const thumbnail = screen.getByRole("button", { name });
   fireEvent.click(thumbnail);

@@ -11,6 +11,7 @@ function renderBoot() {
     <StrictMode>
       <PageLoadWrapper>
         <p>desktop</p>
+        <section className="desktop-window active" tabIndex={-1} aria-label="About" />
       </PageLoadWrapper>
     </StrictMode>,
   );
@@ -29,6 +30,7 @@ const desktop = () => screen.getByText("desktop").parentElement;
 function expectDesktopReady() {
   expect(screen.queryByRole("status")).not.toBeInTheDocument();
   expect(desktop()).not.toHaveAttribute("inert");
+  expect(screen.getByRole("region", { name: "About" })).toHaveFocus();
 }
 
 describe("boot screen", () => {

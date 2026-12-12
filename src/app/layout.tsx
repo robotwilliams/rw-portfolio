@@ -1,5 +1,5 @@
 import ConditionalLayout from "@/components/ConditionalLayout";
-import { getAllPortfolioProjects } from "@/lib/markdown";
+import { getProjectLinks } from "@/lib/markdown";
 import { sceneScript } from "@/lib/scenes";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
@@ -54,8 +54,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: sceneScript }} />
       </head>
       <body className="antialiased">
-        {/* Desktop interface for main site, plain layout for admin and 404 */}
-        <ConditionalLayout projectSlugs={getAllPortfolioProjects().map((project) => project.slug)}>
+        {/* Desktop interface for main site, admin and 404 render their own page */}
+        <ConditionalLayout projects={getProjectLinks()}>
           {children}
         </ConditionalLayout>
         <Analytics />

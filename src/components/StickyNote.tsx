@@ -9,7 +9,7 @@ export default function StickyNote({ onClose }: { onClose: () => void }) {
         {NOTE.lines.map((line) => (
           <p key={line}>{line}</p>
         ))}
-        <a href={`/work/${NOTE.featured.slug}`}>See featured: {NOTE.featured.shortTitle}</a>
+        <a href={`/work/${NOTE.featured.slug}`}>See featured: {NOTE.featured.name}</a>
       </div>
     </aside>
   );

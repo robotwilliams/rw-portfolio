@@ -131,6 +131,7 @@ export default function RetroWindow({
     <section
       ref={windowRef}
       tabIndex={-1}
+      role={isDialog ? "dialog" : undefined}
       className={`retro-window desktop-window ${isActive ? "active" : ""} ${isDialog ? "dialog-window" : ""} ${isMinimized ? "hidden" : ""}`}
       style={
         {
