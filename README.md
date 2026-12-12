@@ -72,6 +72,8 @@ Nearly everything on screen comes from that list. The windows are drawn from it 
 
 Windows can open other windows. A folder in Work opens a project and a photo in the project opens the image viewer. They do it through `DesktopContext` which hands `openWindow` and `closeWindow` to anything on the desktop.
 
+A small robot looks over the taskbar in the bottom corner. That is `DesktopHelper.tsx`. Click it and it holds up a note about what I'm doing lately. Click again or press Escape and the note goes away.
+
 The 404 page uses the same list. It is a desktop with one window marked `isDialog` so it fits its message and can't be dragged.
 
 ## The sky
@@ -152,7 +154,7 @@ The write up goes here.
 
 Drop a new file in `content/portfolio` and it shows up in Work. Name the file after the slug. Newest projects come first. `featured: true` puts a yellow tab on the folder.
 
-The email address, social links and the sticky note are in `src/lib/site.ts`. There is a Resume button too. It stays hidden until you put `resume.pdf` in `public` and set `RESUME_URL` in that same file.
+The email address, social links and the robot's note are in `src/lib/site.ts`. There is a Resume button too. It stays hidden until you put `resume.pdf` in `public` and set `RESUME_URL` in that same file.
 
 ### Editing from the browser
 
@@ -213,12 +215,13 @@ src/
     ImageViewer.tsx    The photo window
     ContactPage.tsx    Email, links, form and the Seattle clock
     DesktopSky.tsx     Sky, clouds and ground
+    DesktopHelper.tsx  The robot with the note
     BootScreen.tsx     The startup screen
   lib/
     window-layout.ts   Window sizes, positions and stacking
     scenes.ts          Picks the scenery
     markdown.ts        Reads the content folder
-    site.ts            Email, links and the sticky note
+    site.ts            Email, links and the robot's note
 tests/                 Set out the same way as src
 ```
 

@@ -8,12 +8,12 @@ import { nextZIndex } from "@/lib/window-layout";
 import type { ProjectLink } from "@/types";
 import CrtGlass from "./CrtGlass";
 import { DesktopContext, type DesktopApp } from "./DesktopContext";
+import DesktopHelper from "./DesktopHelper";
 import DesktopSky from "./DesktopSky";
 import NotFoundMessage, { NOT_FOUND_ID } from "./NotFoundMessage";
 import PixelIcon from "./PixelIcon";
 import { ProjectWindowBySlug } from "./ProjectWindow";
 import RetroWindow from "./RetroWindow";
-import StickyNote from "./StickyNote";
 import SystemClock from "./SystemClock";
 import VintageButton, { vintageButtonClass } from "./VintageButton";
 import WindowContent from "./WindowContent";
@@ -80,7 +80,6 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
   );
   const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
   const taskbarRef = useRef<HTMLDivElement>(null);
-  const [isNoteOpen, setIsNoteOpen] = useState(true);
   const [openMenu, setOpenMenu] = useState<"start" | "tray" | null>(null);
 
   // Windows measure the screen, so the server leaves them out
@@ -186,7 +185,7 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
           </div>
         </DesktopSky>
 
-        {isNoteOpen && <StickyNote onClose={() => setIsNoteOpen(false)} />}
+        <DesktopHelper />
 
         <nav className="desktop-icons" aria-label="Desktop">
           {apps.map((app) => (
