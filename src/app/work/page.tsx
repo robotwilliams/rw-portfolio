@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Websites I've worked on for Edgewater Landscapes, SMPS New York, Springboard Collaborative and others. Open a folder to look inside each project.",
+    "Websites I've worked on for Evergreen Moving Systems, SMPS New York, Springboard Collaborative and others. Open a folder to look inside each project.",
 };
 
 // The layout draws the desktop and its windows

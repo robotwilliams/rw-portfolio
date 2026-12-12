@@ -13,8 +13,12 @@ export default function ProjectWindow({ project }: { project: ProjectView }) {
           <dl>
             <dt>Client</dt>
             <dd>{project.client}</dd>
-            <dt>Duration</dt>
-            <dd>{project.duration}</dd>
+            {project.duration && (
+              <>
+                <dt>Duration</dt>
+                <dd>{project.duration}</dd>
+              </>
+            )}
             <dt>Date</dt>
             <dd>{new Date(project.date).toLocaleDateString(undefined, { timeZone: "UTC" })}</dd>
             <dt>Technologies Used</dt>
