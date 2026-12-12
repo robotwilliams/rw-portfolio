@@ -1,33 +1,37 @@
 ---
-title: "Evergreen Moving Systems"
-description: "A website for a family-owned moving company."
-slug: "evergreen-moving-systems"
-category: "Web Development"
-client: "Evergreen Moving Systems"
-date: "2026-05-12"
+title: Evergreen Moving Systems
+description: A website for a family-owned moving company.
+slug: evergreen-moving-systems
+category: Web Development
+client: Evergreen Moving Systems
+date: '2026-05-13'
 featured: true
-live_url: "https://www.evergreenmovingsystems.com/"
-github_url: ""
-technologies: ["Astro", "CSS3", "JavaScript", "Netlify"]
+live_url: 'https://www.evergreenmovingsystems.com/'
+github_url: ''
+technologies:
+  - Astro
+  - CSS3
+  - JavaScript
+  - Netlify
 gallery:
-  - src: "/images/Projects/project-evergreen-1.png"
-    alt: "Evergreen home page"
+  - src: /images/Projects/project-evergreen-1.png
+    alt: Evergreen home page
     width: 1280
     height: 960
-  - src: "/images/Projects/project-evergreen-2.png"
-    alt: "Moving services on the home page"
+  - src: /images/Projects/project-evergreen-2.png
+    alt: Moving services on the home page
     width: 1280
     height: 960
-  - src: "/images/Projects/project-evergreen-3.png"
-    alt: "The moving quote form"
+  - src: /images/Projects/project-evergreen-3.png
+    alt: The moving quote form
     width: 1280
     height: 960
-  - src: "/images/Projects/project-evergreen-4.png"
-    alt: "Evergreen on a phone"
+  - src: /images/Projects/project-evergreen-4.png
+    alt: Evergreen on a phone
     width: 780
     height: 1688
-  - src: "/images/Projects/project-evergreen-5.png"
-    alt: "The phone menu"
+  - src: /images/Projects/project-evergreen-5.png
+    alt: The phone menu
     width: 780
     height: 1688
 ---
