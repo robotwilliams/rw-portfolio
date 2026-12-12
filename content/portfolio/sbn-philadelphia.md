@@ -1,6 +1,6 @@
 ---
 title: "SBN Philadelphia"
-description: "Sustainable Business Network of Greater Philadelphia website"
+description: "A website for Philadelphia's sustainable business network."
 slug: "sbn-philadelphia"
 category: "Web Development"
 client: "SBN Philadelphia"
@@ -13,43 +13,12 @@ technologies: ["WordPress", "PHP", "CSS3", "JavaScript", "MySQL"]
 gallery: []
 ---
 
-# SBN Philadelphia
+SBN stands for the Sustainable Business Network of Greater Philadelphia. Local businesses join to find each other and learn how to run in a greener way. Their website had to work for members and for people who had never heard of them.
 
-A website redesign for the Sustainable Business Network of Greater Philadelphia, an organization dedicated to promoting sustainable business practices in the Philadelphia region.
+# What's on It
 
-## Project Overview
+The biggest piece is the member directory, where you can search for sustainable businesses around the city. There's also a library of guides, an events calendar, a blog and a private area for members.
 
-SBN Philadelphia needed a modern website that would effectively communicate their mission, showcase their member businesses, and provide resources for sustainable business practices. The site needed to be both informative and engaging for their diverse audience.
+# Under the Hood
 
-## Key Features
-
-- **Member Showcase**: Directory of sustainable businesses in the Philadelphia area
-- **Resource Center**: Comprehensive library of sustainable business resources and guides
-- **Event Calendar**: Upcoming events and networking opportunities
-- **News & Blog**: Latest updates on sustainable business trends and local initiatives
-- **Membership Portal**: Secure area for members to access exclusive content
-- **Contact Forms**: Multiple ways for businesses to get involved
-
-## Design Approach
-
-The design emphasized sustainability and community, using a green color palette and imagery that reflects the organization's environmental focus. The layout was designed to be welcoming and accessible to businesses at all stages of their sustainability journey.
-
-## Technical Implementation
-
-Built on WordPress for easy content management, with custom development for the member directory and resource center. The site includes advanced search and filtering capabilities to help visitors find relevant information and businesses.
-
-## Results
-
-The redesigned website has strengthened SBN Philadelphia's online presence:
-
-- **Improved engagement** with resource materials
-- **Better visibility** in local search results
-- **Positive feedback** from existing members
-
-## Technologies Used
-
-- **CMS**: WordPress
-- **Backend**: PHP, MySQL
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Search**: Custom search functionality for member directory
-- **Hosting**: Managed WordPress hosting
+It's a WordPress site, so the staff can run it themselves. I wrote custom PHP for the directory and the resource library, including the search and filters.
