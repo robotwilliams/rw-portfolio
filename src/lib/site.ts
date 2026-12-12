@@ -1,5 +1,7 @@
 // Facts about the site that more than one component needs
 
+export const SITE_URL = "https://robotwilliams.com";
+
 export const CONTACT_EMAIL = "robwilliamsdeveloper@gmail.com";
 
 export const SOCIAL_LINKS = [
