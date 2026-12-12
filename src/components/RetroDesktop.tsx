@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { RESUME_URL } from "@/lib/site";
 import { nextZIndex } from "@/lib/window-layout";
 import type { ProjectLink } from "@/types";
 import CrtGlass from "./CrtGlass";
 import { DesktopContext, type DesktopApp } from "./DesktopContext";
 import DesktopSky from "./DesktopSky";
-import NotFoundMessage from "./NotFoundMessage";
+import NotFoundMessage, { NOT_FOUND_ID } from "./NotFoundMessage";
 import PixelIcon from "./PixelIcon";
 import { ProjectWindowBySlug } from "./ProjectWindow";
 import RetroWindow from "./RetroWindow";
@@ -37,7 +37,7 @@ const apps: DesktopApp[] = [
 ];
 
 const notFoundDialog: DesktopApp = {
-  id: "not-found",
+  id: NOT_FOUND_ID,
   title: "Error 404",
   icon: "start",
   content: <NotFoundMessage />,
@@ -79,6 +79,7 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
       .map((app) => ({ ...app, isMinimized: false, zIndex: nextZIndex() }))
   );
   const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
+  const taskbarRef = useRef<HTMLDivElement>(null);
   const [isNoteOpen, setIsNoteOpen] = useState(true);
   const [openMenu, setOpenMenu] = useState<"start" | "tray" | null>(null);
 
@@ -123,6 +124,13 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
     e.preventDefault();
     openWindow(app);
   };
+
+  // A narrow taskbar scrolls, so keep the active window's button in view
+  useEffect(() => {
+    taskbarRef.current
+      ?.querySelector('[aria-pressed="true"]')
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [activeId]);
 
   // Closes the open menu on Escape or a click elsewhere
   useEffect(() => {
@@ -258,7 +266,7 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
             </div>
           )}
 
-          <div className="taskbar-windows">
+          <div className="taskbar-windows" ref={taskbarRef}>
             {windows.map((w) => (
               <button
                 key={w.id}

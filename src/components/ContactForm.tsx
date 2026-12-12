@@ -105,6 +105,7 @@ export default function ContactForm() {
       <VintageButton type="submit" size="lg">
         Send
       </VintageButton>
+      <p className="form-hint mt-2">Opens your email app with the note filled in.</p>
     </form>
   );
 }

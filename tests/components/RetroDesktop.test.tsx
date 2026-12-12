@@ -54,13 +54,15 @@ describe("desktop", () => {
     expect(existsSync(`content/portfolio/${NOTE.featured.slug}.md`)).toBe(true);
   });
 
-  it("shows a dialog with the missing address and a way home", () => {
+  it("shows a dialog with the missing address that OK closes", () => {
     mockPath = "/work/lost-page";
     render(<RetroDesktop projects={projects} isNotFound />);
     expect(screen.getByRole("dialog", { name: "Error 404" })).toBeInTheDocument();
     expect(screen.queryByRole("region")).not.toBeInTheDocument();
     expect(screen.getByText("C:\\ROBOT\\work\\lost-page")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "OK" })).toHaveAttribute("href", "/");
     expect(screen.queryByRole("button", { name: /Minimize/ })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "OK" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });

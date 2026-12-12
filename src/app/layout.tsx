@@ -23,7 +23,10 @@ const terminalFont = VT323({
 
 // Site metadata for SEO and social sharing
 export const metadata: Metadata = {
-  title: "Robot Williams | Rob Williams, Frontend Maker",
+  title: {
+    default: "Robot Williams | Rob Williams, Frontend Maker",
+    template: "%s | Robot Williams",
+  },
   description:
     "The robotOS portfolio of Rob Williams, a frontend maker in Seattle. Click around!",
 };

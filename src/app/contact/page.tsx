@@ -10,7 +10,7 @@ export const revalidate = 0;
  * Contact Page Metadata
  */
 export const metadata: Metadata = {
-  title: "Contact Robot Williams",
+  title: "Contact",
   description: "Get in touch with Rob Williams for your next project.",
 };
 
