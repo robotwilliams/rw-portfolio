@@ -1,6 +1,8 @@
 "use client";
 
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { usePathname } from "next/navigation";
+import { GOOGLE_ANALYTICS_ID } from "@/lib/site";
 import type { ProjectLink } from "@/types";
 import PageLoadWrapper from "./PageLoadWrapper";
 import RetroDesktop from "./RetroDesktop";
@@ -35,6 +37,9 @@ export default function ConditionalLayout({
   return (
     <PageLoadWrapper>
       <RetroDesktop projects={projects} />
+      {process.env.NODE_ENV === "production" && (
+        <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} />
+      )}
     </PageLoadWrapper>
   );
 }
