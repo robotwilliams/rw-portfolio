@@ -1,5 +1,6 @@
 import ConditionalLayout from "@/components/ConditionalLayout";
 import { getAllPortfolioProjects } from "@/lib/markdown";
+import { sceneScript } from "@/lib/scenes";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Jersey_10, VT323 } from "next/font/google";
@@ -44,7 +45,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${uiFont.variable} ${bodyFont.variable} ${terminalFont.variable}`}>
+    <html
+      lang="en"
+      className={`${uiFont.variable} ${bodyFont.variable} ${terminalFont.variable}`}
+      suppressHydrationWarning // The script below adds data-scene
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: sceneScript }} />
+      </head>
       <body className="antialiased">
         {/* Desktop interface for main site, plain layout for admin and 404 */}
         <ConditionalLayout projectSlugs={getAllPortfolioProjects().map((project) => project.slug)}>
