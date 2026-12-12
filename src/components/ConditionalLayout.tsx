@@ -8,7 +8,7 @@ import RetroDesktop from "./RetroDesktop";
  * Conditional Layout Wrapper
  *
  * Shows the desktop for the portfolio routes. Everything
- * else, such as admin and the 404 page, renders its own content.
+ * else, such as admin and the 404 page, renders its own page.
  */
 export default function ConditionalLayout({
   children,

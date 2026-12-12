@@ -8,6 +8,7 @@ import { nextZIndex } from "@/lib/window-layout";
 import CrtGlass from "./CrtGlass";
 import { DesktopContext, type DesktopApp } from "./DesktopContext";
 import DesktopSky from "./DesktopSky";
+import NotFoundMessage from "./NotFoundMessage";
 import PixelIcon from "./PixelIcon";
 import { ProjectWindowBySlug } from "./ProjectWindow";
 import RetroWindow from "./RetroWindow";
@@ -41,6 +42,14 @@ const featuredProject: DesktopApp = {
   content: <ProjectWindowBySlug slug={NOTE.featured.slug} />,
 };
 
+const notFoundDialog: DesktopApp = {
+  id: "not-found",
+  title: "Error 404",
+  icon: "start",
+  content: <NotFoundMessage />,
+  isDialog: true,
+};
+
 // Addresses that open a window when a link points at them
 const linkedApps = [...apps, featuredProject];
 
@@ -51,12 +60,11 @@ const trayApps = [
 
 const subscribe = () => () => {};
 
-export default function RetroDesktop() {
+export default function RetroDesktop({ isNotFound = false }: { isNotFound?: boolean }) {
   const pathname = usePathname();
   const [windows, setWindows] = useState<DesktopWindow[]>(() =>
     // Starts with the window for the current route
-    apps
-      .filter((app) => pathname.startsWith(app.id))
+    (isNotFound ? [notFoundDialog] : apps.filter((app) => pathname.startsWith(app.id)))
       .map((app) => ({ ...app, isMinimized: false, zIndex: nextZIndex() }))
   );
   const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
@@ -187,6 +195,7 @@ export default function RetroDesktop() {
             zIndex={w.zIndex}
             isActive={w.id === activeId}
             isMinimized={w.isMinimized}
+            isDialog={w.isDialog}
             onActivate={() => openWindow(w)}
             onMinimize={() => minimizeWindow(w.id)}
             onClose={() => closeWindow(w)}

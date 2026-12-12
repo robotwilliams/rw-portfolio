@@ -774,6 +774,14 @@
     color: var(--white);
   }
 
+  /* The second frame marks the button that answers a dialog */
+  .default-button {
+    --frame-image: url("/images/frames/button-default-teal.svg");
+    min-width: 132px;
+    min-height: 52px;
+    border-image: var(--frame-image) 12 fill / 12px / 6px;
+  }
+
   .window-button:hover,
   .vintage-button-teal:hover,
   .vintage-button-purple:hover {
@@ -817,6 +825,14 @@
     left: var(--x);
     width: var(--w);
     height: var(--h);
+  }
+
+  .desktop-window.dialog-window {
+    inset: 0 0 var(--taskbar-height);
+    width: min(100% - 18px, 460px);
+    height: fit-content;
+    max-height: calc(100% - var(--taskbar-height) - 18px);
+    margin: auto;
   }
 
   .window-titlebar {
@@ -1619,8 +1635,30 @@
     flex-direction: column;
     align-items: center;
     gap: 16px;
-    padding: 48px 20px;
+    padding: 24px 20px;
     text-align: center;
+  }
+
+  .message > h1 {
+    font-size: 34px;
+  }
+
+  .message > p {
+    max-width: 34ch;
+  }
+
+  .message > .message-path {
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    max-width: none;
+    font-family: var(--font-terminal), monospace;
+    font-size: 22px;
+  }
+
+  .message-path > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* ========================================================================
@@ -1952,6 +1990,31 @@
   }
 
   @media (max-height: 480px) {
+    .desktop-window.dialog-window {
+      width: min(100% - 18px, 530px);
+    }
+
+    .message {
+      gap: 8px;
+      padding: 7px 16px;
+    }
+
+    .message > .pixel-icon {
+      display: none;
+    }
+
+    .message > p {
+      max-width: none;
+    }
+
+    .message > .message-path {
+      height: 36px;
+    }
+
+    .default-button {
+      min-height: 44px;
+    }
+
     .start-menu-banner {
       padding-block: 6px;
     }

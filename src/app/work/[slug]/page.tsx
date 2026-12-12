@@ -19,6 +19,9 @@ interface ProjectPageProps {
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+// Any other address goes straight to the 404 page
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const projects = getAllPortfolioProjects();
   return projects.map((project) => ({
