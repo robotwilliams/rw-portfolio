@@ -9,6 +9,7 @@ export default function PixelGlyph({ name }: { name: "prev" | "next" | "arrow-ou
       alt=""
       width={14}
       height={14}
+      loading="eager"
       unoptimized
     />
   );
