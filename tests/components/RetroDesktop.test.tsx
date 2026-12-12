@@ -67,6 +67,17 @@ describe("desktop", () => {
     expect(note()).not.toBeInTheDocument();
   });
 
+  it("opens the note in front of the open windows", () => {
+    mockPath = "/work";
+    render(<RetroDesktop projects={projects} />);
+    const helper = screen.getByRole("button", { name: "What I'm up to" });
+    fireEvent.click(helper);
+    const layer = (el: Element | null) => Number((el as HTMLElement).style.zIndex);
+    expect(layer(helper.parentElement)).toBeGreaterThan(
+      layer(screen.getByRole("region", { name: "Work" })),
+    );
+  });
+
   it("puts the note away on a click anywhere else", () => {
     mockPath = "/";
     render(<RetroDesktop projects={projects} />);
