@@ -1,6 +1,7 @@
 import ConditionalLayout from "@/components/ConditionalLayout";
 import { getProjectLinks } from "@/lib/markdown";
 import { sceneScript } from "@/lib/scenes";
+import { SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Jersey_10, VT323 } from "next/font/google";
@@ -23,12 +24,14 @@ const terminalFont = VT323({
 
 // Site metadata for SEO and social sharing
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Robot Williams | Rob Williams, Frontend Maker",
     template: "%s | Robot Williams",
   },
   description:
     "The robotOS portfolio of Rob Williams, a frontend maker in Seattle. Click around!",
+  verification: { google: "WMWUTPHIzeJKUO4wRlUheH0pA2TMWIKag3k6d_YTyJ4" },
 };
 
 export const viewport: Viewport = {
