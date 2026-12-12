@@ -88,7 +88,7 @@ describe("Desktop Workflow", () => {
       fireEvent.click(startButton);
 
       await waitFor(() => {
-        expect(screen.getByText("robotOS")).toBeInTheDocument();
+        expect(screen.getByAltText("robotOS")).toBeInTheDocument();
       });
     });
 
@@ -102,7 +102,7 @@ describe("Desktop Workflow", () => {
       fireEvent.click(document.body);
 
       await waitFor(() => {
-        expect(screen.queryByText("robotOS")).not.toBeInTheDocument();
+        expect(screen.queryByAltText("robotOS")).not.toBeInTheDocument();
       });
     });
   });

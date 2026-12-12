@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { nextZIndex } from "@/lib/window-layout";
@@ -159,7 +160,16 @@ export default function RetroDesktop() {
 
           {openMenu === "start" && (
             <div className="os-menu start-menu" id="start-menu">
-              <div className="start-menu-banner">robotOS</div>
+              <div className="start-menu-banner">
+                <Image
+                  className="pixel-icon"
+                  src="/images/logo-B-mini.png"
+                  alt="robotOS"
+                  width={180}
+                  height={62}
+                  unoptimized
+                />
+              </div>
               <div className="os-menu-items">
                 {apps.map((app) => (
                   <button
