@@ -1,55 +1,46 @@
 ---
 title: Rob Williams
-description: Frontend developer and designer creating intuitive digital experiences.
+description: Frontend developer and designer in Seattle.
 ---
 
 ## Hello
 
-I'm Rob Williams, a frontend developer and designer dedicated to creating intuitive and engaging digital experiences. With years of experience in web development and design, I specialize in building websites and applications that are both visually appealing and highly functional.
+I'm Rob Williams, a frontend developer and designer in Seattle. Online I go by Robot Williams.
+
+I design websites and I build them. I miss the Windows 98 days, so I made this one look like an old desktop.
 
 ## What I Do
 
-My focus is on frontend development and creative problem-solving. I combine technical expertise with a strong understanding of user experience, ensuring that every project delivers both performance and visual impact.
+I work on the part of a website you see and click on. Sometimes that means a full redesign. Sometimes it's a web app, or a WordPress site the owners can update themselves.
 
-## My Philosophy
+I also help with sites that already exist. If the code has become a mess or the CMS needs looking after, I can do that too.
 
-### Perspective
+## How I Work
 
-My experience enables me to deliver solutions that are intuitive and natural for end users. I am comfortable working independently or as part of a team of any size.
+I start with the people who will use the site. What did they come for, and how fast can they get to it? The layout and the code come after that.
 
-### Future-Proofing
+I try to build things that are easy to change. A site is never really finished, and the next person to open the code might be you.
 
-With the ever-changing landscape of digital media, I believe it is essential to design for flexibility and longevity, ensuring that solutions remain effective as technology evolves.
+I'm happy working on my own or with a team.
 
-### Process-Oriented
+## Tools I Use
 
-I approach each project as a unique challenge, blending UX, UI, IA, and technical requirements to deliver the best possible outcome.
+- **Code**: React, Vue.js, TypeScript, JavaScript, HTML and CSS
+- **Design**: Figma, Sketch and Adobe Creative Suite
+- **CMS**: WordPress, Contentful and Strapi
+- **Behind the scenes**: Git, Node.js and Webpack
 
-### Results-Focused
+Every site I build should load fast, fit on a phone and work for people who use a keyboard or a screen reader.
 
-I am passionate about improving systems and processes. If you need help with refactoring or CMS maintenance, I am always ready to assist.
+## Who I've Worked With
 
-## Technical Skills
+- [Edgewater Landscapes LLC](/work/brand-design), a landscaping company
+- [SMPS New York](/work/smps-new-york), an association for marketers in architecture, engineering and construction
+- [SBN Philadelphia](/work/sbn-philadelphia), a network of sustainable businesses
+- [Evron](/work/evron), a lifestyle brand with an online store
+- [Springboard Collaborative](/work/springboard-collaborative), a nonprofit that helps kids learn to read
+- [U3 Studio](/work/u3-studio), a creative studio
 
-- **Frontend Development**: React, Vue.js, HTML5, CSS3, JavaScript/TypeScript
-- **Design Tools**: Figma, Adobe Creative Suite, Sketch
-- **CMS Platforms**: WordPress, Contentful, Strapi
-- **Performance**: Web optimization, accessibility, responsive design
-- **Tools**: Git, Webpack, Node.js, modern build tools
+## Need a Website?
 
-## Recent Work
-
-I have had the pleasure of working with a variety of clients, including:
-
-- **Edgewater Landscapes LLC** – Landscape design and development
-- **SMPS New York** – Professional services marketing
-- **SBN Philadelphia** – Sustainable business network
-- **Evron** – Sustainable lifestyle brand
-- **Springboard Collaborative** – Educational nonprofit
-- **U3 Studio** – Creative design studio
-
-## Let's Work Together
-
-Whether you need a complete website redesign, a custom web application, or assistance improving your digital presence, I am here to help. I believe in delivering work that meets your immediate needs and supports your long-term goals.
-
-[Get in touch](/contact) to discuss your next project!
+Or help with the one you have? [Send me a note](/contact) and tell me about it.

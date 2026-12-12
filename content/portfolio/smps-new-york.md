@@ -19,7 +19,7 @@
 # - technologies: Array of technologies used in the project
 # - gallery: Array of additional project images (optional)
 title: "SMPS New York"
-description: "Professional services marketing association website redesign"
+description: "A website redesign for a marketing association."
 slug: "smps-new-york"
 category: "Web Development"
 client: "SMPS New York"
@@ -32,51 +32,14 @@ technologies: ["WordPress", "PHP", "CSS3", "JavaScript", "MySQL"]
 gallery: []
 ---
 
-# SMPS New York
+SMPS New York is the local chapter of the Society for Marketing Professional Services. Its members do marketing for architecture, engineering and construction firms. They come to the site for events, resources and each other.
 
-A complete website redesign for SMPS New York, the local chapter of the Society for Marketing Professional Services. The organization needed a modern, professional website that would serve their membership and promote their events and educational programs.
+# The Tricky Parts
 
-## Project Overview
+Members, board members and the public all needed to see different things, so a lot of the work went into logins and who gets access to what.
 
-SMPS New York is a professional association for marketing professionals in the architecture, engineering, and construction industries. Their website serves as a hub for member resources, event information, and industry news.
+There were also years of old content to bring over. We sorted it along the way, so the new site wasn't just the old one with fresh paint.
 
-## Key Features
+# What I Built
 
-- **Member Portal**: Secure login system for members to access exclusive resources
-- **Event Management**: Comprehensive event calendar with registration capabilities
-- **Resource Library**: Searchable database of marketing resources and best practices
-- **News & Blog**: Content management system for industry news and chapter updates
-- **Member Directory**: Searchable directory of professional members
-- **Responsive Design**: Mobile-friendly design for professionals on the go
-
-## Design Approach
-
-The design focused on professionalism and ease of use, with a clean layout that emphasizes content and functionality. The color scheme reflects the organization's brand while maintaining readability and accessibility.
-
-## Technical Implementation
-
-Built on WordPress for easy content management by the organization's staff. Custom PHP development for member portal functionality and event management features. The site includes advanced search capabilities and integration with external event management systems.
-
-## Key Challenges
-
-- **Complex User Roles**: Managing different access levels for members, board members, and public users
-- **Event Integration**: Seamless integration with external event registration systems
-- **Content Migration**: Migrating years of existing content while improving organization and searchability
-- **Performance Optimization**: Ensuring fast loading times despite the large amount of content
-
-## Results
-
-The redesigned website has significantly improved the organization's digital presence:
-
-- **Better search engine visibility** for industry-related keywords
-- **Positive feedback** from members about the improved user experience
-- **Reduced administrative workload** through automated processes
-
-## Technologies Used
-
-- **CMS**: WordPress
-- **Backend**: PHP, MySQL
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Plugins**: Custom development for member portal and event management
-- **Hosting**: Managed WordPress hosting with CDN
-- **Security**: SSL certificate and regular security updates
+It's a WordPress redesign with custom PHP behind the member area and the events calendar. The calendar connects to the system they use for event sign-ups. Members can also search a directory and a library of marketing resources.

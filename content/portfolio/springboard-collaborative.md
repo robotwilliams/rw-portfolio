@@ -1,6 +1,6 @@
 ---
 title: "Springboard Collaborative"
-description: "Educational nonprofit website and learning platform"
+description: "A website and learning system for a literacy nonprofit."
 slug: "springboard-collaborative"
 category: "Web Development"
 client: "Springboard Collaborative"
@@ -13,44 +13,14 @@ technologies: ["WordPress", "PHP", "CSS3", "JavaScript", "MySQL", "LMS"]
 gallery: []
 ---
 
-# Springboard Collaborative
+Springboard Collaborative is a nonprofit that works on closing the literacy gap. Teachers, parents and donors all use the site, and they all come for different reasons.
 
-A comprehensive website redesign and learning management system for Springboard Collaborative, a nonprofit organization dedicated to closing the literacy gap in underserved communities.
+# One Site, Three Crowds
 
-## Project Overview
+Teachers and parents get a library of reading resources they can search. Donors get their own area with reports. Everyone else can read about the programs and find out how to join one.
 
-Springboard Collaborative needed a modern website that would serve multiple audiences: educators, parents, donors, and program participants. The site needed to include a learning management system for their educational programs and resources.
+I used bright colors and kept the pages easy to get around, since not everybody who visits is good with computers.
 
-## Key Features
+# The Learning Part
 
-- **Learning Management System**: Custom LMS for educational content and progress tracking
-- **Resource Library**: Comprehensive collection of literacy resources for educators and parents
-- **Program Information**: Detailed information about their various literacy programs
-- **Donor Portal**: Secure area for donors to track their impact and access reports
-- **Blog & News**: Content management for sharing success stories and educational insights
-- **Contact & Registration**: Multiple ways for schools and families to get involved
-
-## Design Approach
-
-The design emphasized accessibility and education, using bright, engaging colors that appeal to both children and adults. The layout was designed to be welcoming and easy to navigate for users of all technical abilities.
-
-## Technical Implementation
-
-Built on WordPress with custom development for the learning management system. The LMS includes user registration, progress tracking, and content delivery systems. The site features advanced search and filtering for the resource library.
-
-## Results
-
-The new platform has significantly expanded Springboard Collaborative's reach:
-
-- **Better engagement** with educational content
-- **Increased donor support** through improved transparency
-- **Positive feedback** from educators and parents
-
-## Technologies Used
-
-- **CMS**: WordPress
-- **Backend**: PHP, MySQL
-- **Frontend**: HTML5, CSS3, JavaScript
-- **LMS**: Custom learning management system
-- **Hosting**: Managed WordPress hosting with CDN
-- **Security**: SSL certificate and user authentication
+The site also has a learning system built into WordPress. People sign up, work through the material and see how far they've come. That took custom PHP and JavaScript on top of the usual WordPress setup.

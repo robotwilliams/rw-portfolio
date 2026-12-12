@@ -59,7 +59,7 @@ export const getApps = ({ about, contact, projects }: DesktopContent): DesktopAp
     content: (
       <PageLayout
         title="About"
-        description="Learn more about Rob Williams, Frontend Maker and creative developer."
+        description="Frontend developer and designer in Seattle."
         icon="about"
       >
         <div className="prose" dangerouslySetInnerHTML={{ __html: about }} />
@@ -74,7 +74,7 @@ export const getApps = ({ about, contact, projects }: DesktopContent): DesktopAp
     content: (
       <PageLayout
         title="Say Hello"
-        description="Get in touch with Rob Williams for your next project."
+        description="Tell me about your project, or just say hi."
         icon="contact"
       >
         <ContactPage html={contact} />

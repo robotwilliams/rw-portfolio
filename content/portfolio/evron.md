@@ -1,55 +1,24 @@
 ---
 title: "Evron"
-description: "E-commerce platform and brand identity design"
+description: "An online store and a brand to go with it."
 slug: "evron"
 category: "Web Development"
 client: "Evron"
 duration: "3 months"
 date: "2021-03-15"
 featured: false
-live_url: "https://evron.com"
+live_url: ""
 github_url: ""
 technologies: ["Shopify", "Liquid", "CSS3", "JavaScript", "Figma"]
 gallery: []
 ---
 
-# Evron
+Evron is a lifestyle brand that sells sustainable products. They needed an online store and a look to go with it, so this project was half design and half code.
 
-A complete e-commerce platform redesign and brand identity development for Evron, a premium lifestyle brand focused on sustainable products and modern design.
+# The Brand
 
-## Project Overview
+I worked on the logo, the colors and the type. We went for something clean and simple with natural colors, so the products could do the talking.
 
-Evron needed a complete digital transformation, including a new e-commerce platform, brand identity, and marketing website. The project involved creating a cohesive brand experience that would appeal to their target audience of environmentally conscious consumers.
+# The Store
 
-## Key Features
-
-- **E-commerce Platform**: Full-featured online store with product catalog and checkout
-- **Brand Identity**: Complete visual identity including logo, color palette, and typography
-- **Product Showcase**: Beautiful product photography and detailed product pages
-- **Mobile-First Design**: Optimized for mobile shopping experience
-- **SEO Optimization**: Built for search engine visibility and organic traffic
-- **Analytics Integration**: Comprehensive tracking and reporting
-
-## Design Approach
-
-The design emphasized sustainability and premium quality, using a clean, minimalist aesthetic with natural colors and typography. The brand identity was built around the concept of "conscious luxury" - high-quality products that don't compromise on environmental responsibility.
-
-## Technical Implementation
-
-Built on Shopify for reliable e-commerce functionality, with custom Liquid templates and CSS for the unique design. The site includes advanced product filtering, wishlist functionality, and seamless checkout process.
-
-## Results
-
-The new platform has transformed Evron's online presence:
-
-- **Stronger brand recognition** through consistent visual identity
-- **Better customer engagement** with improved user experience
-- **Increased organic traffic** through SEO optimization
-
-## Technologies Used
-
-- **E-commerce**: Shopify
-- **Frontend**: Liquid, CSS3, JavaScript
-- **Design**: Figma
-- **Analytics**: Google Analytics, Shopify Analytics
-- **Payment**: Shopify Payments, PayPal
+I built it on Shopify and customized the templates in Liquid, CSS and JavaScript so the store looked like Evron and not like a stock theme. Shoppers could filter the products, save things to a wishlist and check out from their phones.
