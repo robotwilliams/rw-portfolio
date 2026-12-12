@@ -6,18 +6,6 @@ import Link from "next/link";
 import { checkAuth, login, logout } from "@/lib/admin-auth";
 import AdminDashboard from "@/components/AdminDashboard";
 
-/**
- * Admin Login Page
- *
- * Entry point for admin dashboard. Handles auth state and renders login form
- * or dashboard.
- *
- * On mount, checks if user is authenticated via session cookie. Shows login
- * form if not, dashboard if yes. Handles logout by clearing session.
- *
- * Credentials sent to server API route for validation against env vars.
- * Client component because it needs hooks and user interactions.
- */
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [username, setUsername] = useState("");

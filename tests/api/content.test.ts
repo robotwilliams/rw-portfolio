@@ -1,10 +1,5 @@
 /**
  * @jest-environment node
- *
- * API Content Tests
- *
- * Tests for API routes that handle content delivery and markdown processing.
- * Covers all API endpoints and their response formats.
  */
 
 // Mock the markdown module before importing

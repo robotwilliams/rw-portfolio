@@ -1,10 +1,4 @@
-/**
- * Mock Markdown Data for Testing
- *
- * This file contains mock data that simulates the markdown content
- * used throughout the application. It includes sample pages, projects,
- * and content structures for comprehensive testing.
- */
+// Sample content for the tests
 
 export const mockPageData = {
   home: {

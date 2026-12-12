@@ -10,11 +10,6 @@ interface AdminProjectEditorProps {
   onCancel: () => void;
 }
 
-/**
- * Admin Project Editor
- *
- * Form for editing portfolio project markdown content.
- */
 export default function AdminProjectEditor({
   slug,
   onSave,

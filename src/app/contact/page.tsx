@@ -6,21 +6,12 @@ import { Metadata } from "next";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-/**
- * Contact Page Metadata
- */
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Rob Williams for your next project.",
 };
 
-/**
- * Contact Page Component
- *
- * This page displays contact information and form from markdown content.
- * Content is loaded from the markdown CMS system, making it easy
- * to update without touching code.
- */
+// Never shown. ConditionalLayout draws the desktop instead.
 export default async function Page() {
   // Load page content from markdown CMS
   const content = getPageContent("contact");

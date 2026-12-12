@@ -8,19 +8,7 @@ import VintageButton from "@/components/VintageButton";
 
 import { PortfolioProject } from "@/types";
 
-/**
- * Work Page Component
- *
- * This page displays all portfolio projects in a Windows 98-style grid layout with:
- * - Project icons representing each project
- * - Project cards showing key information
- * - Technology tags for each project
- * - Category filtering and organization
- * - Windows 98-style popup windows for each project
- *
- * The page fetches all projects from the API and displays them sorted by date (newest first).
- * Each project can be opened in its own draggable window.
- */
+// Never shown. ConditionalLayout draws the desktop instead.
 export default function WorkPage() {
   // State for projects and loading
   const [projects, setProjects] = useState<PortfolioProject[]>([]);
@@ -106,11 +94,7 @@ export default function WorkPage() {
   return (
     <div className="min-h-screen bg-[#c0c0c0] p-4 relative">
       <div className="max-w-7xl mx-auto">
-        {/*
-          Page Header - Windows 98 Style
-          Main title and description that introduces the portfolio
-          with classic Windows 98 styling.
-        */}
+        {/* Page Header */}
         <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
           <h1>📁 My Work</h1>
           <p className="text-sm" style={{ color: '#2F4F4F' }}>
@@ -120,15 +104,7 @@ export default function WorkPage() {
           </p>
         </div>
 
-        {/*
-          Projects Grid - Windows 98 Desktop Style
-          Displays all projects as desktop icons in a grid layout.
-          Each project icon contains:
-          - Project icon representation
-          - Project title
-          - Category information
-          - Click to open in window
-        */}
+        {/* Projects Grid */}
         <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fill, 100px)', justifyContent: 'center' }}>
           {projects.map((project) => (
             <button
@@ -172,11 +148,7 @@ export default function WorkPage() {
           ))}
         </div>
 
-        {/*
-          Categories Summary - Windows 98 Style
-          Shows a breakdown of project categories with counts.
-          Helps visitors understand the range of work and expertise areas.
-        */}
+        {/* Categories Summary */}
         <div className="mt-8">
           <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
             <h3>
@@ -206,11 +178,7 @@ export default function WorkPage() {
           </div>
         </div>
 
-        {/*
-          Call-to-Action Section - Windows 98 Style
-          Encourages visitors to start a project or get in touch.
-          Uses classic Windows 98 button styling.
-        */}
+        {/* Call-to-Action Section */}
         <div className="mt-8 text-center">
           <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-6">
             <h2>

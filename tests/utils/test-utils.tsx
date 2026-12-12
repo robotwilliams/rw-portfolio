@@ -1,13 +1,3 @@
-/**
- * Test Utilities for React Testing Library
- *
- * This file contains reusable test utilities that provide common testing functionality across all component tests.
- * It includes mocks and helper functions for consistent testing.
- */
-
-/**
- * Mock window dimensions for responsive testing
- */
 export const setWindowDimensions = (width: number, height: number) => {
   Object.defineProperty(window, "innerWidth", {
     writable: true,
@@ -20,9 +10,6 @@ export const setWindowDimensions = (width: number, height: number) => {
   window.dispatchEvent(new Event("resize"));
 };
 
-/**
- * Mock fetch for API testing
- */
 export const mockFetch = (data: unknown, status = 200) => {
   return jest.fn().mockImplementation(() =>
     Promise.resolve({
@@ -33,9 +20,6 @@ export const mockFetch = (data: unknown, status = 200) => {
   );
 };
 
-/**
- * Wait for a condition to be true
- */
 export const waitFor = (condition: () => boolean, timeout = 1000) => {
   return new Promise<void>((resolve, reject) => {
     const startTime = Date.now();
@@ -54,9 +38,6 @@ export const waitFor = (condition: () => boolean, timeout = 1000) => {
   });
 };
 
-/**
- * Simulate user interactions
- */
 export const userInteractions = {
   click: (element: Element) => {
     element.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -94,9 +75,6 @@ export const userInteractions = {
   },
 };
 
-/**
- * Test data generators
- */
 export const testData = {
   createProject: (overrides = {}) => ({
     slug: "test-project",
@@ -131,13 +109,6 @@ export const testData = {
 export * from "@testing-library/react";
 export { waitFor as rtlWaitFor } from "@testing-library/react";
 
-/**
- * Mock Data for Testing
- *
- * Provides consistent test data across all test files.
- * This ensures tests are reliable and use realistic data
- * that matches the actual application structure.
- */
 export const mockProjects = [
   {
     slug: "test-project-1",
@@ -167,13 +138,6 @@ export const mockProjects = [
   },
 ];
 
-/**
- * Mock Window Data
- *
- * Provides mock data for testing the window management system.
- * This includes window states, positions, and content that
- * matches the actual application behavior.
- */
 export const mockWindowData = {
   id: "test-window",
   title: "Test Window",

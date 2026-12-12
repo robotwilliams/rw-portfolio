@@ -10,12 +10,6 @@ interface AdminDashboardProps {
   onLogout: () => void;
 }
 
-/**
- * Admin Dashboard
- *
- * Main admin interface showing all pages and projects
- * with ability to edit each one.
- */
 export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [pages] = useState([
     { name: "About", slug: "about" },

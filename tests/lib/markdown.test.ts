@@ -7,13 +7,6 @@ jest.mock("@/lib/markdown", () => ({
   markdownToHtml: jest.fn(),
 }));
 
-/**
- * Markdown Processing Tests
- *
- * Tests for markdown processing utilities including frontmatter parsing,
- * markdown to HTML conversion, and portfolio project data extraction.
- */
-
 import * as markdownModule from "@/lib/markdown";
 
 // Type the mocked functions

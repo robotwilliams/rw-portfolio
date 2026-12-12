@@ -2,13 +2,7 @@
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-/**
- * Admin Layout
- *
- * Separate layout for admin pages that bypasses the desktop interface.
- * This ensures the admin login and dashboard are accessible without
- * the Windows 98 desktop UI interfering.
- */
+// Admin skips the desktop
 export default function AdminLayout({
   children,
 }: {

@@ -646,6 +646,10 @@
     line-height: 1.2;
   }
 
+  .sky:is([data-time="evening"], [data-time="night"]) .hero-actions {
+    --focus: var(--sun);
+  }
+
   .hero-actions {
     display: flex;
     gap: 20px;
@@ -663,7 +667,6 @@
 
   /* ========================================================================
      Sticky note
-     Shown only where it fits beside the sun and above the name
      ======================================================================== */
 
   .desktop-helper {
@@ -678,6 +681,7 @@
   }
 
   .helper-button {
+    --focus: var(--sun);
     margin-bottom: -6px;
     padding: 10px 4px 0;
   }

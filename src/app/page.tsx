@@ -6,18 +6,7 @@ import VintageButton from "@/components/VintageButton";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-/**
- * Home Page Component
- *
- * This is the main landing page of the portfolio website. It showcases:
- * - Hero section with introduction and call-to-action
- * - Featured work section highlighting key projects
- * - About preview section with skills overview
- * - Final call-to-action to encourage contact
- *
- * The page uses data from markdown files in the content/pages/ directory
- * and dynamically loads featured projects from the portfolio.
- */
+// Never shown. ConditionalLayout draws the desktop instead.
 export default function HomePage() {
   // Load page data from markdown CMS
   const homeData = getPageData("home");
@@ -27,13 +16,7 @@ export default function HomePage() {
 
   return (
     <div className="p-4">
-      {/*
-        Hero Section
-        Main introduction area with:
-        - Page title and subtitle from markdown frontmatter
-        - Call-to-action button linking to work page
-        - Clean, centered layout for maximum impact
-      */}
+      {/* Hero Section */}
       <div className="text-center">
         <h1 className="text-3xl font-bold">{homeData.hero_title}</h1>
         <p className="text-lg mb-5">{homeData.hero_subtitle}</p>
@@ -44,15 +27,7 @@ export default function HomePage() {
         </Link>
       </div>
 
-      {/*
-        Featured Work Section
-        Showcases selected projects that best represent skills and experience.
-        Features:
-        - Grid layout for project cards
-        - Technology tags for each project
-        - Links to individual project pages
-        - "View All Work" button for complete portfolio
-      */}
+      {/* Featured Work Section */}
       <div>
         <h2 className="text-2xl font-bold text-center">Featured Work</h2>
         <p className="text-center mb-5">
@@ -97,14 +72,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/*
-        About Preview Section
-        Brief introduction to skills and expertise areas.
-        Features:
-        - Four key skill areas with descriptions
-        - Grid layout for easy scanning
-        - Link to full about page for more details
-      */}
+      {/* About Preview Section */}
       <div>
         <h2 className="text-2xl font-bold text-center">About Me</h2>
         <p className="mb-5 text-center">
@@ -147,14 +115,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/*
-        Final Call-to-Action Section
-        Encourages visitors to start a project or get in touch.
-        Features:
-        - Clear value proposition
-        - Direct call-to-action button
-        - Simple, focused messaging
-      */}
+      {/* Final Call-to-Action Section */}
       <div className="text-center">
         <h2 className="text-2xl font-bold">
           Ready to Start Your Project?
