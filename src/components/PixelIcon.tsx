@@ -8,7 +8,9 @@ export type IconName =
   | "folder-open"
   | "start"
   | "calculator"
-  | "paint";
+  | "paint"
+  | "note"
+  | "resume";
 
 interface PixelIconProps {
   name: IconName;

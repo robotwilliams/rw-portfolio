@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 import type { PortfolioProject } from "@/types";
-import PageLayout, { ContentSection, LinkButton, LoadingMessage } from "./PageLayout";
+import { useContent } from "@/lib/useContent";
+import PageLayout, {
+  ContentSection,
+  ErrorMessage,
+  LinkButton,
+  LoadingMessage,
+} from "./PageLayout";
 import ProjectImageGallery from "./ProjectImageGallery";
 
 // What a project window shows
@@ -65,4 +71,14 @@ export default function ProjectWindow({ project }: { project: PortfolioProject }
       </div>
     </PageLayout>
   );
+}
+
+// For links to a project from outside the Work window
+export function ProjectWindowBySlug({ slug }: { slug: string }) {
+  const { data, failed, retry } = useContent<{ data: PortfolioProject[] }>("projects");
+  const project = data?.data.find((item) => item.slug === slug);
+
+  if (project) return <ProjectWindow project={project} />;
+  if (data || failed) return <ErrorMessage title="Failed to load project" onRetry={retry} />;
+  return <LoadingMessage />;
 }

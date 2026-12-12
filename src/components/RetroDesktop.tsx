@@ -3,13 +3,17 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { NOTE, RESUME_URL } from "@/lib/site";
 import { nextZIndex } from "@/lib/window-layout";
 import CrtGlass from "./CrtGlass";
 import DesktopSky from "./DesktopSky";
 import { OpenWindowContext, type DesktopApp } from "./OpenWindowContext";
 import PixelIcon from "./PixelIcon";
+import { ProjectWindowBySlug } from "./ProjectWindow";
 import RetroWindow from "./RetroWindow";
+import StickyNote from "./StickyNote";
 import SystemClock from "./SystemClock";
+import VintageButton, { vintageButtonClass } from "./VintageButton";
 import WindowContent from "./WindowContent";
 
 interface DesktopWindow extends DesktopApp {
@@ -17,11 +21,28 @@ interface DesktopWindow extends DesktopApp {
   zIndex: number;
 }
 
+const workApp: DesktopApp = {
+  id: "/work",
+  title: "Work",
+  icon: "work",
+  content: <WindowContent page="work" />,
+};
+
 const apps: DesktopApp[] = [
   { id: "/about", title: "About", icon: "about", content: <WindowContent page="about" /> },
-  { id: "/work", title: "Work", icon: "work", content: <WindowContent page="work" /> },
+  workApp,
   { id: "/contact", title: "Contact", icon: "contact", content: <WindowContent page="contact" /> },
 ];
+
+const featuredProject: DesktopApp = {
+  id: `/work/${NOTE.featured.slug}`,
+  title: NOTE.featured.title,
+  icon: "folder",
+  content: <ProjectWindowBySlug slug={NOTE.featured.slug} />,
+};
+
+// Addresses that open a window when a link points at them
+const linkedApps = [...apps, featuredProject];
 
 const trayApps = [
   { title: "Calculator", icon: "calculator" },
@@ -39,6 +60,7 @@ export default function RetroDesktop() {
       .map((app) => ({ ...app, isMinimized: false, zIndex: nextZIndex() }))
   );
   const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
+  const [isNoteOpen, setIsNoteOpen] = useState(true);
   const [openMenu, setOpenMenu] = useState<"start" | "tray" | null>(null);
 
   // Windows measure the screen, so the server leaves them out
@@ -71,7 +93,7 @@ export default function RetroDesktop() {
   const handleLinkClick = (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     const href = (e.target as Element).closest("a")?.getAttribute("href");
-    const app = apps.find(({ id }) => id === href);
+    const app = linkedApps.find(({ id }) => id === href);
     if (!app) return;
 
     e.preventDefault();
@@ -110,7 +132,29 @@ export default function RetroDesktop() {
         <DesktopSky>
           <h1>Robot Williams</h1>
           <p>Rob Williams. Frontend Maker.</p>
+          <div className="hero-actions">
+            <VintageButton
+              type="button"
+              variant="purple"
+              className="hero-button"
+              onClick={() => openWindow(workApp)}
+            >
+              <PixelIcon name="work" />
+              View Work
+            </VintageButton>
+            {RESUME_URL && (
+              <a
+                href={RESUME_URL}
+                className={vintageButtonClass({ variant: "face", className: "hero-button" })}
+              >
+                <PixelIcon name="resume" />
+                Resume
+              </a>
+            )}
+          </div>
         </DesktopSky>
+
+        {isNoteOpen && <StickyNote onClose={() => setIsNoteOpen(false)} />}
 
         <nav className="desktop-icons" aria-label="Desktop">
           {apps.map((app) => (

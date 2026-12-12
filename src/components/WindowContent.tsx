@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useContext, useEffect } from "react";
+import { useContent } from "@/lib/useContent";
 import type { PortfolioProject } from "@/types";
 import { ContactPageBody } from "./ContactForm";
 import { OpenWindowContext, type DesktopApp } from "./OpenWindowContext";
@@ -27,35 +28,6 @@ const markdownPages = {
 
 const MAP_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2687.5!2d-122.3493!3d47.6205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490154f4f66dd1d%3A0x385b22aac5770c0!2sSpace%20Needle!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus&q=Space+Needle+Seattle+WA";
-
-// Loads JSON from the content API
-function useContent<T>(name: string) {
-  const [data, setData] = useState<T | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  const load = useCallback(
-    () =>
-      fetch(`/api/content/${name}`, { cache: "no-store" })
-        .then((response) => {
-          if (!response.ok) throw new Error(response.statusText);
-          return response.json();
-        })
-        .then(setData)
-        .catch(() => setFailed(true)),
-    [name]
-  );
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const retry = () => {
-    setFailed(false);
-    void load();
-  };
-
-  return { data, failed, retry };
-}
 
 function MarkdownPage({ page }: { page: "about" | "contact" }) {
   const { data, failed, retry } = useContent<{ html: string }>(page);
