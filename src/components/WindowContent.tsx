@@ -5,7 +5,7 @@ import { useContext, useEffect } from "react";
 import { useContent } from "@/lib/useContent";
 import type { PortfolioProject } from "@/types";
 import { ContactPageBody } from "./ContactForm";
-import { OpenWindowContext, type DesktopApp } from "./OpenWindowContext";
+import { DesktopContext, type DesktopApp } from "./DesktopContext";
 import PageLayout, {
   ContentSection,
   ErrorMessage,
@@ -73,7 +73,7 @@ function projectApp(project: PortfolioProject): DesktopApp {
 }
 
 function ProjectList({ projects }: { projects: PortfolioProject[] }) {
-  const openWindow = useContext(OpenWindowContext);
+  const { openWindow } = useContext(DesktopContext);
   const pathname = usePathname();
 
   // A project's own address opens its window
@@ -99,9 +99,11 @@ function ProjectList({ projects }: { projects: PortfolioProject[] }) {
               <PixelIcon name="folder-open" size={64} className="hidden group-hover:block" />
               <span className="project-tile-title">{project.title}</span>
               <span className="project-tile-meta">
-                {project.category} · {new Date(project.date).getUTCFullYear()}
+                {project.category}
+                <br />
+                {new Date(project.date).getUTCFullYear()}
               </span>
-              {project.featured && <span className="tag tag-featured">Featured</span>}
+              {project.featured && <span className="project-tile-featured">Featured</span>}
             </button>
           ))}
         </div>

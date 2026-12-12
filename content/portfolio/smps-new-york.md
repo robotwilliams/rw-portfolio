@@ -25,7 +25,7 @@ category: "Web Development"
 client: "SMPS New York"
 duration: "4 months"
 date: "2021-09-10"
-featured: true
+featured: false
 live_url: "https://smpsny.org"
 github_url: ""
 technologies: ["WordPress", "PHP", "CSS3", "JavaScript", "MySQL"]

@@ -3,50 +3,51 @@
 import Image from "next/image";
 import { useContext } from "react";
 import type { ProjectImage } from "@/types";
-import { OpenWindowContext } from "./OpenWindowContext";
-
-// What an image window shows
-function ImageWindow({ image }: { image: ProjectImage }) {
-  return (
-    <div className="flex h-full items-center justify-center p-4">
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        sizes="100vw"
-        className="max-h-full max-w-full object-contain"
-      />
-    </div>
-  );
-}
+import { DesktopContext } from "./DesktopContext";
+import ImageViewer, { imageFileName } from "./ImageViewer";
 
 export default function ProjectImageGallery({ images }: { images: ProjectImage[] }) {
-  const openWindow = useContext(OpenWindowContext);
+  const { openWindow, closeWindow } = useContext(DesktopContext);
+
+  // One window per gallery. Moving to another image opens the same window again.
+  const showImage = (index: number, thumbnail: HTMLElement) => {
+    const app = {
+      id: `${images[0].src} viewer`,
+      onClose: () => thumbnail.focus(),
+    };
+
+    openWindow({
+      ...app,
+      title: imageFileName(index),
+      icon: "image",
+      content: (
+        <ImageViewer
+          images={images}
+          index={index}
+          onShow={(next) => showImage(next, thumbnail)}
+          onClose={() => closeWindow(app)}
+        />
+      ),
+    });
+  };
 
   return (
     <div className="gallery-grid">
-      {images.map((image) => (
+      {images.map((image, index) => (
         <button
           key={image.src}
           type="button"
           className="gallery-item"
-          onClick={() =>
-            openWindow({
-              id: image.src,
-              title: image.alt,
-              icon: "folder",
-              content: <ImageWindow image={image} />,
-            })
-          }
+          onClick={(e) => showImage(index, e.currentTarget)}
         >
           <Image
             src={image.src}
-            alt={image.alt}
+            alt=""
             width={image.width}
             height={image.height}
             sizes="(max-width: 768px) 100vw, 480px"
           />
+          <span>{image.alt}</span>
         </button>
       ))}
     </div>
