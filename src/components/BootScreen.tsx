@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { preload } from "react-dom";
 import { BOOT_LINES } from "@/lib/boot-messages";
 
 // Time each step stays up before the next one, in milliseconds.
@@ -34,6 +34,8 @@ interface BootScreenProps {
 }
 
 export default function BootScreen({ onDone }: BootScreenProps) {
+  preload("/images/boot/logo-B-sparks.png", { as: "image" });
+
   const reducedMotion = usePrefersReducedMotion();
   const [step, setStep] = useState(1);
   const [closing, setClosing] = useState(false);
@@ -69,15 +71,7 @@ export default function BootScreen({ onDone }: BootScreenProps) {
       <p className="sr-only" role="status">
         robotOS is starting. Press any key to skip.
       </p>
-      <Image
-        className="boot-logo"
-        src="/images/pixel-logo.png"
-        alt=""
-        width={640}
-        height={160}
-        preload
-        unoptimized
-      />
+      <div className="boot-logo" aria-hidden="true" />
       <div className="boot-log" aria-hidden="true">
         {BOOT_LINES.slice(0, shown).map(({ kind, text, status }) => (
           <div key={text} className={`boot-line ${kind}`}>

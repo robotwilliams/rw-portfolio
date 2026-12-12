@@ -12,6 +12,7 @@
   --boot-size: 20px;
   --boot-row: 28px;
   --boot-rows: 12;
+  --logo-scale: 1;
 
   position: fixed;
   inset: 0;
@@ -22,7 +23,7 @@
     "log" minmax(0, calc(var(--boot-row) * var(--boot-rows)))
     "footer" auto / min(100%, 768px);
   place-content: center;
-  gap: 20px;
+  gap: 16px;
   padding: max(24px, env(safe-area-inset-top))
     max(16px, env(safe-area-inset-right))
     max(24px, env(safe-area-inset-bottom))
@@ -61,13 +62,14 @@
   pointer-events: none;
 }
 
-/* The art is 160 pixels wide */
+/* A strip of 8 frames, each 294 x 101, shown at whole sizes only */
 .boot-logo {
   grid-area: logo;
   justify-self: center;
-  width: 320px;
+  width: calc(294px * var(--logo-scale));
+  height: calc(101px * var(--logo-scale));
+  background: url("/images/boot/logo-B-sparks.png") 0 0 / 800% 100%;
   image-rendering: pixelated;
-  filter: drop-shadow(0 0 16px rgb(53 224 234 / 0.35));
 }
 
 /* Anchored to the bottom, so each new line pushes the rest up the glass. */
@@ -172,16 +174,23 @@
   color: var(--boot-hint);
 }
 
+@media (min-width: 640px) and (min-height: 481px) {
+  .boot {
+    --logo-scale: 2;
+  }
+}
+
+@media (min-width: 960px) and (min-height: 700px) {
+  .boot {
+    --logo-scale: 3;
+  }
+}
+
 @media (min-width: 768px) and (min-height: 481px) {
   .boot {
     --boot-size: 32px;
     --boot-row: 36px;
     --boot-rows: 10;
-    gap: 28px;
-  }
-
-  .boot-logo {
-    width: 640px;
   }
 
   .boot-progress span {
@@ -194,18 +203,17 @@
 }
 
 /* Landscape phones: logo and progress on the left, log on the right */
-@media (max-height: 480px) and (orientation: landscape) {
+@media (min-width: 640px) and (max-height: 480px) {
   .boot {
     grid-template:
       "logo log" 1fr
-      "footer log" 1fr / minmax(0, 4fr) minmax(0, 5fr);
+      "footer log" 1fr / 294px minmax(0, 1fr);
     place-content: stretch;
     gap: 16px 32px;
   }
 
   .boot-logo {
     align-self: end;
-    width: 240px;
   }
 
   /* Out of flow sizing, so a long log cannot stretch the rows */
@@ -220,7 +228,9 @@
   }
 
   .boot-logo {
-    animation: boot-draw 420ms steps(7);
+    animation:
+      boot-draw 420ms steps(7),
+      boot-sparks 720ms steps(8) infinite;
   }
 
   .boot-line {
@@ -262,6 +272,12 @@
   }
   to {
     clip-path: inset(0);
+  }
+}
+
+@keyframes boot-sparks {
+  to {
+    background-position-x: calc(-2352px * var(--logo-scale));
   }
 }
 
