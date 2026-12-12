@@ -37,12 +37,12 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found",
+      title: "Not Found",
     };
   }
 
   return {
-    title: `${project.title} - Robot Williams`,
+    title: project.title,
     description: project.description,
   };
 }

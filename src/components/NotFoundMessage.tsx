@@ -1,11 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useContext } from "react";
+import { DesktopContext } from "./DesktopContext";
 import PixelIcon from "./PixelIcon";
-import { vintageButtonClass } from "./VintageButton";
+import VintageButton from "./VintageButton";
+
+export const NOT_FOUND_ID = "not-found";
 
 export default function NotFoundMessage() {
+  const { closeWindow } = useContext(DesktopContext);
   const path = usePathname().replaceAll("/", "\\");
 
   return (
@@ -17,9 +21,13 @@ export default function NotFoundMessage() {
         <span>C:\ROBOT{path}</span>
         <span>Error 404</span>
       </p>
-      <Link href="/" className={vintageButtonClass({ className: "default-button" })}>
+      <VintageButton
+        type="button"
+        className="default-button"
+        onClick={() => closeWindow({ id: NOT_FOUND_ID })}
+      >
         OK
-      </Link>
+      </VintageButton>
     </div>
   );
 }

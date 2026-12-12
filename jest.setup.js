@@ -53,6 +53,9 @@ Object.defineProperty(window, "innerHeight", {
   value: 800,
 });
 
+// Not implemented in jsdom
+Element.prototype.scrollIntoView = jest.fn();
+
 // Mock ResizeObserver
 global.ResizeObserver = jest.fn().mockImplementation(() => ({
   observe: jest.fn(),

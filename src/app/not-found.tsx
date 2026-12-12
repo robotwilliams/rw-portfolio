@@ -3,7 +3,7 @@ import RetroDesktop from "@/components/RetroDesktop";
 import { getProjectLinks } from "@/lib/markdown";
 
 export const metadata: Metadata = {
-  title: "Not Found | Robot Williams",
+  title: "Not Found",
 };
 
 export default function NotFound() {

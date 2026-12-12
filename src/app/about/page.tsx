@@ -16,7 +16,7 @@ export const revalidate = 0;
  * - Other SEO-related information
  */
 export const metadata: Metadata = {
-  title: "About Robot Williams",
+  title: "About",
   description:
     "Learn more about Rob Williams, Frontend Maker and creative developer.",
 };
