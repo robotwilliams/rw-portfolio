@@ -209,7 +209,7 @@ src/
     globals.css        Nearly all of the look
     boot.css           The boot screen
     admin/             The editor
-    api/content/       Gives windows their words
+    api/content/       Project list for the editor
     api/admin/         Login and saving
   components/
     RetroDesktop.tsx   Icons, window list, Start menu and taskbar

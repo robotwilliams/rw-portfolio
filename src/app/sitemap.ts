@@ -1,9 +1,9 @@
-import { getProjectLinks } from "@/lib/markdown";
+import { getAllPortfolioProjects } from "@/lib/markdown";
 import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getProjectLinks().map(({ slug }) => `/work/${slug}`);
+  const projects = getAllPortfolioProjects().map(({ slug }) => `/work/${slug}`);
   return ["/", "/about", "/work", "/contact", ...projects].map((path) => ({
     url: `${SITE_URL}${path}`,
   }));

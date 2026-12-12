@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import PixelIcon, { type IconName } from "./PixelIcon";
-import VintageButton, { vintageButtonClass } from "./VintageButton";
+import { vintageButtonClass } from "./VintageButton";
 
 interface PageLayoutProps {
   title: string;
@@ -48,22 +48,5 @@ export function LinkButton({ href, children }: { href: string; children: ReactNo
     <a href={href} target="_blank" rel="noopener noreferrer" className={vintageButtonClass()}>
       {children}
     </a>
-  );
-}
-
-export function LoadingMessage() {
-  return (
-    <p className="message" role="status">
-      Loading content...
-    </p>
-  );
-}
-
-export function ErrorMessage({ title, onRetry }: { title: string; onRetry: () => void }) {
-  return (
-    <div className="message" role="alert">
-      <h2>{title}</h2>
-      <VintageButton onClick={onRetry}>Try Again</VintageButton>
-    </div>
   );
 }

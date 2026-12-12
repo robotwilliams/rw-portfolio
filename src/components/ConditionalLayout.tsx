@@ -3,7 +3,7 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { usePathname } from "next/navigation";
 import { GOOGLE_ANALYTICS_ID } from "@/lib/site";
-import type { ProjectLink } from "@/types";
+import type { DesktopContent } from "@/types";
 import PageLoadWrapper from "./PageLoadWrapper";
 import RetroDesktop from "./RetroDesktop";
 
@@ -15,10 +15,10 @@ import RetroDesktop from "./RetroDesktop";
  */
 export default function ConditionalLayout({
   children,
-  projects,
+  content,
 }: {
   children: React.ReactNode;
-  projects: ProjectLink[];
+  content: DesktopContent;
 }) {
   const pathname = usePathname();
 
@@ -27,7 +27,7 @@ export default function ConditionalLayout({
     "/about",
     "/work",
     "/contact",
-    ...projects.map(({ slug }) => `/work/${slug}`),
+    ...content.projects.map(({ slug }) => `/work/${slug}`),
   ].includes(pathname);
 
   if (!isDesktopRoute) {
@@ -36,7 +36,8 @@ export default function ConditionalLayout({
 
   return (
     <PageLoadWrapper>
-      <RetroDesktop projects={projects} />
+      {children}
+      <RetroDesktop content={content} />
       {process.env.NODE_ENV === "production" && (
         <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} />
       )}

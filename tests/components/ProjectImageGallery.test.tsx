@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import ProjectImageGallery from "@/components/ProjectImageGallery";
 import RetroDesktop from "@/components/RetroDesktop";
+import { mockContent, mockProject } from "../__mocks__/content";
 
 const mockImages = ["One", "Two", "Three"].map((alt) => ({
   src: `/images/${alt}.png`,
@@ -9,16 +9,12 @@ const mockImages = ["One", "Two", "Three"].map((alt) => ({
   height: 300,
 }));
 
-// The About window stands in for a project with three images
-jest.mock("@/components/WindowContent", () => {
-  return function MockWindowContent() {
-    return <ProjectImageGallery images={mockImages} />;
-  };
-});
+const content = mockContent({ projects: [mockProject({ gallery: mockImages })] });
 
 const openImage = (name: string) => {
-  render(<RetroDesktop projects={[]} />);
-  fireEvent.click(screen.getByText("About"));
+  render(<RetroDesktop content={content} />);
+  fireEvent.click(screen.getByRole("link", { name: "Work" }));
+  fireEvent.click(screen.getByRole("link", { name: /Test Project/ }));
   const thumbnail = screen.getByRole("button", { name });
   fireEvent.click(thumbnail);
   return thumbnail;
@@ -36,7 +32,7 @@ describe("image viewer", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Previous image" }));
     expect(viewer("IMG_03.PNG")).toHaveTextContent("3 / 3");
-    expect(screen.getAllByRole("region")).toHaveLength(2);
+    expect(screen.getAllByRole("region")).toHaveLength(3); // Work, the project and one viewer
   });
 
   it("follows the arrow keys", () => {

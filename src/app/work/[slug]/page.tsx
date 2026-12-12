@@ -1,241 +1,50 @@
-import {
-  getAllPortfolioProjects,
-  getPortfolioProject,
-  markdownToHtml,
-} from "@/lib/markdown";
-import { Metadata } from "next";
-import VintageButton from "@/components/VintageButton";
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
+import { getAllPortfolioProjects, getPortfolioProject } from "@/lib/markdown";
+import { SITE_URL } from "@/lib/site";
+import type { Metadata } from "next";
 
 interface ProjectPageProps {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 }
-
-// Force dynamic rendering to ensure admin updates are immediately visible
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 // Any other address goes straight to the 404 page
 export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  const projects = getAllPortfolioProjects();
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+export function generateStaticParams() {
+  return getAllPortfolioProjects().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: ProjectPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getPortfolioProject(slug);
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const project = getPortfolioProject((await params).slug);
+  if (!project) return {};
 
-  if (!project) {
-    return {
-      title: "Not Found",
-    };
-  }
-
+  const tools = new Intl.ListFormat("en").format(project.technologies);
   return {
     title: project.title,
-    description: project.description,
+    description: `My work for ${project.client}. It took ${project.duration}, and I used ${tools}. Open the folder for the details.`,
   };
 }
 
+// The layout draws the desktop and its windows
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getPortfolioProject(slug);
-
-  if (!project) {
-    notFound();
-  }
-
-  const htmlContent = await markdownToHtml(project.content);
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+    { name: getPortfolioProject(slug)?.title, path: `/work/${slug}` },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#c0c0c0] p-4">
-      <div className="max-w-4xl mx-auto">
-        {/* Back to Work - Windows 98 Style */}
-        <div className="mb-5">
-          <Link
-            href="/work"
-            className="inline-flex items-center text-[#DDA0DD] hover:text-[#9370DB] font-medium text-sm"
-          >
-            ← Back to Work
-          </Link>
-        </div>
-
-        {/* Project Header - Windows 98 Window */}
-        <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4 mb-5">
-          <div className="flex items-center gap-3 mb-5">
-            <Image
-              src="/images/rw-site-icon-folder-close.png"
-              alt={`${project.title} folder`}
-              width={32}
-              height={32}
-              className="object-contain"
-            />
-            <div>
-              <h1>
-                {project.title}
-              </h1>
-              <p className="text-sm text-[#000000]">{project.description}</p>
-            </div>
-          </div>
-
-          {/* Project Meta - Windows 98 Style */}
-          <div className="grid grid-cols-1 md-grid-cols-3 gap-4 mb-5">
-            <div className="bg-[#ffffff] border border-[#808080] p-3">
-              <span className="text-xs text-[#808080]">Client</span>
-              <p className="font-medium text-sm">{project.client}</p>
-            </div>
-            <div className="bg-[#ffffff] border border-[#808080] p-3">
-              <span className="text-xs text-[#808080]">Duration</span>
-              <p className="font-medium text-sm">{project.duration}</p>
-            </div>
-            <div className="bg-[#ffffff] border border-[#808080] p-3">
-              <span className="text-xs text-[#808080]">Date</span>
-              <p className="font-medium text-sm">
-                {new Date(project.date).toLocaleDateString(undefined, { timeZone: "UTC" })}
-              </p>
-            </div>
-          </div>
-
-          {/* Project Links - Windows 98 Buttons */}
-          <div className="flex flex-wrap gap-3">
-            {project.live_url && (
-              <a href={project.live_url} target="_blank" rel="noopener noreferrer">
-                <VintageButton variant="purple" className="inline-flex items-center">
-                  View Live Site
-                  <svg
-                    className="ml-2 w-3 h-3"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
-                </VintageButton>
-              </a>
-            )}
-            {project.github_url && (
-              <a href={project.github_url} target="_blank" rel="noopener noreferrer">
-                <VintageButton variant="teal" className="inline-flex items-center">
-                  View Code
-                  <svg
-                    className="ml-2 w-3 h-3"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
-                </VintageButton>
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* Project Content - Windows 98 Window */}
-        <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4 mb-5">
-          <h2>
-            📄 Project Details
-          </h2>
-          <div
-            className="prose prose-sm max-w-none"
-            style={
-              {
-                "--tw-prose-body": "#0077AA",
-                "--tw-prose-headings": "#000080",
-                "--tw-prose-links": "#000080",
-              } as React.CSSProperties
-            }
-            dangerouslySetInnerHTML={{ __html: htmlContent }}
-          />
-        </div>
-
-        {/* Technologies Used - Windows 98 Window */}
-        <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4 mb-5">
-          <h2>
-            🔧 Technologies Used
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="px-3 py-1 bg-[#ffffff] border border-[#808080] text-[#000000] font-medium text-xs"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Project Gallery - Windows 98 Window */}
-        {project.gallery && project.gallery.length > 0 && (
-          <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4 mb-5">
-            <h2>
-              🖼️ Project Gallery
-            </h2>
-            <div className="grid grid-cols-1 md-grid-cols-2 gap-4">
-              {project.gallery.map((image, index) => (
-                <div
-                  key={index}
-                  className="bg-[#ffffff] border border-[#808080] h-48 flex items-center justify-center"
-                >
-                  <span className="text-[#808080] text-sm">
-                    Gallery Image {index + 1}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Related Projects - Windows 98 Window */}
-        <div className="bg-[#c0c0c0] border-2 border-[#dfdfdf] border-t-[#808080] border-l-[#808080] p-4">
-          <h2>
-            📁 Related Projects
-          </h2>
-          <div className="grid grid-cols-1 md-grid-cols-2 gap-4">
-            {getAllPortfolioProjects()
-              .filter(
-                (p) =>
-                  p.slug !== project.slug && p.category === project.category
-              )
-              .slice(0, 2)
-              .map((relatedProject) => (
-                <Link
-                  key={relatedProject.slug}
-                  href={`/work/${relatedProject.slug}`}
-                  className="bg-[#ffffff] border border-[#808080] p-3 hover:bg-[#f0f0f0] transition-colors"
-                >
-                  <h3>
-                    {relatedProject.title}
-                  </h3>
-                  <p className="text-xs text-[#808080]">
-                    {relatedProject.description}
-                  </p>
-                </Link>
-              ))}
-          </div>
-        </div>
-      </div>
-    </div>
+    <JsonLd
+      data={{
+        "@type": "BreadcrumbList",
+        itemListElement: trail.map(({ name, path }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          item: `${SITE_URL}${path}`,
+        })),
+      }}
+    />
   );
 }

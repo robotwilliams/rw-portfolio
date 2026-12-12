@@ -5,36 +5,22 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { RESUME_URL } from "@/lib/site";
 import { nextZIndex } from "@/lib/window-layout";
-import type { ProjectLink } from "@/types";
+import type { DesktopContent } from "@/types";
 import CrtGlass from "./CrtGlass";
 import { DesktopContext, type DesktopApp } from "./DesktopContext";
 import DesktopHelper from "./DesktopHelper";
 import DesktopSky from "./DesktopSky";
 import NotFoundMessage, { NOT_FOUND_ID } from "./NotFoundMessage";
 import PixelIcon from "./PixelIcon";
-import { ProjectWindowBySlug } from "./ProjectWindow";
 import RetroWindow from "./RetroWindow";
 import SystemClock from "./SystemClock";
-import VintageButton, { vintageButtonClass } from "./VintageButton";
-import WindowContent from "./WindowContent";
+import { vintageButtonClass } from "./VintageButton";
+import { getApps, getProjectApps, WORK_PATH } from "./WindowContent";
 
 interface DesktopWindow extends DesktopApp {
   isMinimized: boolean;
   zIndex: number;
 }
-
-const workApp: DesktopApp = {
-  id: "/work",
-  title: "Work",
-  icon: "work",
-  content: <WindowContent page="work" />,
-};
-
-const apps: DesktopApp[] = [
-  { id: "/about", title: "About", icon: "about", content: <WindowContent page="about" /> },
-  workApp,
-  { id: "/contact", title: "Contact", icon: "contact", content: <WindowContent page="contact" /> },
-];
 
 const notFoundDialog: DesktopApp = {
   id: NOT_FOUND_ID,
@@ -52,23 +38,20 @@ const trayApps = [
 const subscribe = () => () => {};
 
 interface RetroDesktopProps {
-  projects: ProjectLink[];
+  content: DesktopContent;
   isNotFound?: boolean;
 }
 
-export default function RetroDesktop({ projects, isNotFound = false }: RetroDesktopProps) {
+export default function RetroDesktop({ content, isNotFound = false }: RetroDesktopProps) {
   const pathname = usePathname();
 
+  const apps = getApps(content);
+
   // Every app with an address of its own
-  const linkedApps: DesktopApp[] = [
-    ...apps,
-    ...projects.map(({ slug, title }) => ({
-      id: `/work/${slug}`,
-      title,
-      icon: "folder" as const,
-      content: <ProjectWindowBySlug slug={slug} />,
-    })),
-  ];
+  const linkedApps = [...apps, ...getProjectApps(content)];
+
+  // The window's own heading leads on every page but the first
+  const Wordmark = pathname === "/" ? "h1" : "div";
 
   const [windows, setWindows] = useState<DesktopWindow[]>(() =>
     // Starts with the window for the current route. A project opens on top of Work.
@@ -82,7 +65,7 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
   const taskbarRef = useRef<HTMLDivElement>(null);
   const [openMenu, setOpenMenu] = useState<"start" | "tray" | null>(null);
 
-  // Windows measure the screen, so the server leaves them out
+  // Windows measure the screen, so the server sends only the words of the top one
   const isBrowser = useSyncExternalStore(subscribe, () => true, () => false);
 
   // The active window is the one on top
@@ -161,18 +144,16 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
         onClick={handleLinkClick}
       >
         <DesktopSky>
-          <h1>Robot Williams</h1>
+          <Wordmark className="wordmark-name">Robot Williams</Wordmark>
           <p>Rob Williams. Frontend Maker.</p>
           <div className="hero-actions">
-            <VintageButton
-              type="button"
-              variant="purple"
-              className="hero-button"
-              onClick={() => openWindow(workApp)}
+            <a
+              href={WORK_PATH}
+              className={vintageButtonClass({ variant: "purple", className: "hero-button" })}
             >
               <PixelIcon name="work" />
               View Work
-            </VintageButton>
+            </a>
             {RESUME_URL && (
               <a
                 href={RESUME_URL}
@@ -189,20 +170,19 @@ export default function RetroDesktop({ projects, isNotFound = false }: RetroDesk
 
         <nav className="desktop-icons" aria-label="Desktop">
           {apps.map((app) => (
-            <button
+            <a
               key={app.id}
-              type="button"
+              href={app.id}
               className={`desktop-icon ${selectedIcon === app.id ? "selected" : ""}`}
-              onClick={() => {
-                setSelectedIcon(app.id);
-                openWindow(app);
-              }}
+              onClick={() => setSelectedIcon(app.id)}
             >
               <PixelIcon name={app.icon} size={64} />
               <span className="icon-label">{app.title}</span>
-            </button>
+            </a>
           ))}
         </nav>
+
+        {!isBrowser && <div className="sr-only">{windows.at(-1)?.content}</div>}
 
         {isBrowser && windows.map((w, index) => (
           <RetroWindow

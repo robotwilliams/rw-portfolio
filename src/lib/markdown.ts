@@ -8,7 +8,7 @@ import type { Root, Heading } from "mdast";
 
 const contentDirectory = path.join(process.cwd(), "content");
 
-import { PageData, PortfolioProject, ProjectImage, ProjectLink } from "@/types";
+import type { DesktopContent, PortfolioProject, ProjectImage } from "@/types";
 
 // Older projects list gallery images as plain paths
 function transformGalleryData(gallery: unknown): ProjectImage[] {
@@ -28,14 +28,6 @@ function transformGalleryData(gallery: unknown): ProjectImage[] {
     width: 1200,
     height: 900,
   }));
-}
-
-export function getPageData(pageName: string): PageData {
-  const fullPath = path.join(contentDirectory, "pages", `${pageName}.md`);
-  const fileContents = fs.readFileSync(fullPath, "utf8");
-  const { data } = matter(fileContents);
-
-  return data as PageData;
 }
 
 export function getPageContent(pageName: string): string {
@@ -70,11 +62,6 @@ export function getAllPortfolioProjects(): PortfolioProject[] {
   return allProjectsData;
 }
 
-/** Just the address and name of each project, for the desktop. */
-export function getProjectLinks(): ProjectLink[] {
-  return getAllPortfolioProjects().map(({ slug, title }) => ({ slug, title }));
-}
-
 export function getPortfolioProject(slug: string): PortfolioProject | null {
   try {
     const fullPath = path.join(contentDirectory, "portfolio", `${slug}.md`);
@@ -92,26 +79,29 @@ export function getPortfolioProject(slug: string): PortfolioProject | null {
   }
 }
 
-export function getFeaturedProjects(): PortfolioProject[] {
-  const allProjects = getAllPortfolioProjects();
-  return allProjects.filter((project) => project.featured);
-}
-
-// Project headings sit under window headings, so drop them two levels
-function shiftHeadingLevels() {
-  return function (tree: Root) {
+function shiftHeadings(levels: number) {
+  return (tree: Root) =>
     visit(tree, "heading", (node: Heading) => {
-      // Shift heading level down by 2, but don't go below h6
-      const newLevel = Math.min(6, node.depth + 2) as 1 | 2 | 3 | 4 | 5 | 6;
-      node.depth = newLevel;
+      node.depth = Math.min(6, node.depth + levels) as Heading["depth"];
     });
-  };
 }
 
-export async function markdownToHtml(markdown: string): Promise<string> {
-  const result = await remark()
-    .use(shiftHeadingLevels)
-    .use(html)
-    .process(markdown);
+export async function markdownToHtml(markdown: string, headingShift = 0): Promise<string> {
+  const result = await remark().use(shiftHeadings, headingShift).use(html).process(markdown);
   return result.toString();
+}
+
+/** The words for every window, so they arrive with the page. */
+export async function getDesktopContent(): Promise<DesktopContent> {
+  return {
+    about: await markdownToHtml(getPageContent("about")),
+    contact: await markdownToHtml(getPageContent("contact")),
+    projects: await Promise.all(
+      getAllPortfolioProjects().map(async ({ content, ...project }) => ({
+        ...project,
+        // Project headings sit under window headings, so drop them two levels
+        html: await markdownToHtml(content, 2),
+      })),
+    ),
+  };
 }
