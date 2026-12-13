@@ -2,9 +2,6 @@
 
 import Image from "next/image";
 import { useSyncExternalStore } from "react";
-import { every } from "@/lib/every";
-
-const everySecond = every(1000);
 
 function formatClock(date: Date) {
   const hours = date.getHours();
@@ -19,10 +16,42 @@ function formatClock(date: Date) {
 const getTime = () => formatClock(new Date());
 const getServerTime = () => "";
 
-export default function SystemClock() {
-  const time = useSyncExternalStore(everySecond, getTime, getServerTime);
+// Fire on the next whole second, then every second after that.
+function subscribeClock(onChange: () => void) {
+  let interval = 0;
+  let timeout = 0;
 
-  if (!time) return null;
+  const arm = () => {
+    window.clearTimeout(timeout);
+    window.clearInterval(interval);
+
+    const wait = 1000 - (Date.now() % 1000);
+
+    timeout = window.setTimeout(() => {
+      onChange();
+      interval = window.setInterval(onChange, 1000);
+    }, wait);
+  };
+
+  const onVisible = () => {
+    if (document.visibilityState !== "visible") return;
+
+    onChange();
+    arm();
+  };
+
+  arm();
+  document.addEventListener("visibilitychange", onVisible);
+
+  return () => {
+    window.clearTimeout(timeout);
+    window.clearInterval(interval);
+    document.removeEventListener("visibilitychange", onVisible);
+  };
+}
+
+export default function SystemClock() {
+  const time = useSyncExternalStore(subscribeClock, getTime, getServerTime);
 
   return (
     <div className="lcd clock">

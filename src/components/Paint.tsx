@@ -243,6 +243,8 @@ export default function Paint() {
               if (event.key !== " " && event.key !== "Enter") return;
 
               event.preventDefault();
+              if (event.repeat) return;
+
               remember();
               paintAt(cursor.x, cursor.y, null);
             }}

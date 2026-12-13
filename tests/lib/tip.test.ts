@@ -49,6 +49,13 @@ describe("tip", () => {
     expect(tipStatus(tipDigit(paid, "8"))).toBe("The bill.");
   });
 
+  it("keeps the bill when another preset follows a total", () => {
+    const paid = tipPreset(bill("40"), 20);
+    const again = tipPreset(paid, 15);
+
+    expect(again).toMatchObject({ display: "46.00", tip: "6.00" });
+  });
+
   it("says nope for a negative bill", () => {
     const paid = tipPreset({ ...bill("5"), display: "-5" }, 20);
 

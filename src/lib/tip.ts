@@ -86,6 +86,7 @@ export function tipSign(state: TipState): TipState {
 export function tipPreset(state: TipState, rate: number): TipState {
   if (state.typing === "rate" && state.bill !== null) return finish(state.bill, rate);
   if (state.display === "nope") return state;
+  if (state.tip !== null && state.bill !== null) return finish(state.bill, rate);
 
   return finish(Number(state.display), rate);
 }

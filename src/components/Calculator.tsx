@@ -169,6 +169,7 @@ export default function Calculator() {
       const frame = root?.closest(".desktop-window");
 
       if (!root || !frame?.classList.contains("active")) return;
+      if (!(event.target instanceof Node) || !frame.contains(event.target)) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
 
       if (
@@ -434,7 +435,7 @@ function RateButton({
 function SignMark() {
   return (
     <svg viewBox="0 0 7 7" width="14" height="14" shapeRendering="crispEdges" aria-hidden="true">
-      <path fill="currentColor" d="M3 0h1v1H3zM3 1h1v1H3zM1 2h5v1H1zM1 4h5v1H1z" />
+      <path fill="currentColor" d="M3 0h1v1H3zM3 1h1v1H3zM1 2h5v1H1zM3 3h1v1H3zM1 5h5v1H1z" />
     </svg>
   );
 }

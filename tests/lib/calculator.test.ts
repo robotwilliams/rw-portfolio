@@ -103,4 +103,25 @@ describe("calculator", () => {
 
     expect(inputEquals(pending).display).toBe("2.5");
   });
+
+  it("starts a new number after a scientific key", () => {
+    const rooted = inputScience(enter("2+9"), "sqrt");
+
+    expect(rooted).toMatchObject({ display: "3", fresh: true, unary: true });
+    expect(enter("5", rooted).display).toBe("5");
+    expect(backspace(rooted).display).toBe("3");
+  });
+
+  it("applies a waiting sum before the next operator after science", () => {
+    const rooted = inputScience(enter("2+9"), "sqrt");
+
+    expect(enter("*4=", rooted).display).toBe("20");
+  });
+
+  it("applies science when the result matches the stored number", () => {
+    const squared = inputScience(enter("1+1"), "square");
+
+    expect(enter("*4=", squared).display).toBe("8");
+    expect(inputEquals(squared).display).toBe("2");
+  });
 });
