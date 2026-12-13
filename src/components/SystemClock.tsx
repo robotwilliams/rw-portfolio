@@ -6,7 +6,17 @@ import { every } from "@/lib/every";
 
 const everySecond = every(1000);
 
-const getTime = () => new Date().toLocaleTimeString();
+function formatClock(date: Date) {
+  const hours = date.getHours();
+  const twelve = String(hours % 12 || 12).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const seconds = String(date.getSeconds()).padStart(2, "0");
+  const meridiem = hours < 12 ? "AM" : "PM";
+
+  return `${twelve}:${minutes}:${seconds} ${meridiem}`;
+}
+
+const getTime = () => formatClock(new Date());
 const getServerTime = () => "";
 
 export default function SystemClock() {

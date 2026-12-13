@@ -1161,22 +1161,25 @@
   }
 
   .clock {
-    gap: 8px;
-    height: 44px;
-    padding: 0 10px;
-    font-size: 26px;
+    gap: 6px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 20px;
   }
 
-  /* The digits sit high in the font box, so the glass moves up to meet them */
   .clock .hourglass {
-    position: relative;
-    top: -2px;
+    width: 14px;
+    height: 20px;
   }
 
-  /* Wide enough for 10:00:00 PM, so the taskbar never shifts */
+  /* Always 11 characters, so the tray never shifts */
   .clock > span {
-    min-width: 11ch;
-    text-align: right;
+    display: block;
+    width: 11ch;
+    letter-spacing: 0;
+    text-align: left;
+    /* Digital-7 ink sits high in the em box */
+    transform: translateY(2px);
   }
 
   .os-menu {
@@ -2374,8 +2377,10 @@
     }
 
     .clock {
-      padding: 0 8px;
-      font-size: 24px;
+      padding: 0 6px;
+      font-size: 18px;
+      height: 32px;
+      gap: 5px;
     }
   }
 
