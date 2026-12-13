@@ -5,7 +5,7 @@ export const GRAPH_ROWS = 48;
 
 export type PlotKind = "sin" | "cos" | "tan" | "sqrt" | "square" | "recip" | "log";
 
-export type PlotWindow = {
+type PlotWindow = {
   xMin: number;
   xMax: number;
   yMin: number;
@@ -21,10 +21,6 @@ const windows: Record<PlotKind, PlotWindow> = {
   recip: { xMin: -4, xMax: 4, yMin: -4, yMax: 4 },
   log: { xMin: 0.1, xMax: 10, yMin: -1.5, yMax: 1.5 },
 };
-
-export function plotWindow(kind: PlotKind): PlotWindow {
-  return windows[kind];
-}
 
 export function plotLabel(kind: PlotKind): string {
   if (kind === "sin") return "Y=sin X";
@@ -58,7 +54,7 @@ function valueAt(kind: PlotKind, x: number): number | null {
 // One cell per art pixel. True means the curve or an axis is on.
 export function plotCells(kind: PlotKind): boolean[] {
   const { xMin, xMax, yMin, yMax } = windows[kind];
-  const cells = new Array(GRAPH_COLUMNS * GRAPH_ROWS).fill(false) as boolean[];
+  const cells: boolean[] = Array.from({ length: GRAPH_COLUMNS * GRAPH_ROWS }, () => false);
   const mark = (column: number, row: number) => {
     if (column < 0 || column >= GRAPH_COLUMNS || row < 0 || row >= GRAPH_ROWS) return;
 

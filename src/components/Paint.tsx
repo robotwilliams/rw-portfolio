@@ -27,6 +27,8 @@ const colors = [
 
 type Tool = "pencil" | "eraser" | "fill";
 
+const tools: Tool[] = ["pencil", "eraser", "fill"];
+
 const toolLabels: Record<Tool, string> = {
   pencil: "Pencil",
   eraser: "Eraser",
@@ -160,7 +162,7 @@ export default function Paint() {
   return (
     <div className="paint">
       <div className="paint-tools" role="group" aria-label="Tools">
-        {(Object.keys(toolLabels) as Tool[]).map((name) => (
+        {tools.map((name) => (
           <VintageButton
             key={name}
             type="button"

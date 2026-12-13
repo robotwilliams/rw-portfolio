@@ -83,7 +83,9 @@ const modes: Array<{ id: Mode; label: string; name: string }> = [
   { id: "sci", label: "Sci", name: "Scientific calculator" },
 ];
 
-const plotKinds = new Set<Science>(["sin", "cos", "tan", "sqrt", "square", "recip", "log"]);
+function isPlotKind(name: Science): name is PlotKind {
+  return name !== "pi";
+}
 
 function press(state: CalculatorState, key: Key): CalculatorState {
   if ("digit" in key) return inputDigit(state, key.digit);
@@ -226,7 +228,7 @@ export default function Calculator() {
   function runScience(name: Science) {
     setState((current) => inputScience(current, name));
 
-    if (plotKinds.has(name)) setPlot(name as PlotKind);
+    if (isPlotKind(name)) setPlot(name);
   }
 
   const shown = mode === "tip" ? tip.display : state.display;
