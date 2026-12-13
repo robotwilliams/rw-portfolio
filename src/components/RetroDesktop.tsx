@@ -37,7 +37,7 @@ const trayApps: DesktopApp[] = [
     id: "calculator",
     title: "Calculator",
     icon: "calculator",
-    size: { width: 332, height: 520 },
+    size: { width: 360, height: 760 },
     content: <Calculator />,
   },
   {

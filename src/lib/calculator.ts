@@ -119,6 +119,37 @@ export function inputPercent(state: CalculatorState): CalculatorState {
   return { ...state, display, fresh: false };
 }
 
+export type Science = "sin" | "cos" | "tan" | "sqrt" | "square" | "recip" | "pi" | "log";
+
+function scienceValue(name: Science, current: number): number | null {
+  if (name === "pi") return Math.PI;
+  if (name === "sin") return Math.sin((current * Math.PI) / 180);
+  if (name === "cos") return Math.cos((current * Math.PI) / 180);
+  if (name === "tan") return Math.tan((current * Math.PI) / 180);
+  if (name === "sqrt") return current < 0 ? null : Math.sqrt(current);
+  if (name === "square") return current * current;
+  if (name === "recip") return current === 0 ? null : 1 / current;
+  if (current <= 0) return null;
+
+  return Math.log10(current);
+}
+
+// Works on the number on screen. Degrees, not radians.
+export function inputScience(state: CalculatorState, name: Science): CalculatorState {
+  if (name !== "pi" && state.display === "nope") return state;
+
+  const current = name === "pi" ? 0 : Number(state.display);
+  const value = scienceValue(name, current);
+
+  if (value === null) return failed("nope");
+
+  const display = format(value);
+
+  if (display === "nope") return failed(display);
+
+  return { ...state, display, fresh: state.operator === null };
+}
+
 export function backspace(state: CalculatorState): CalculatorState {
   if (state.display === "nope") return initialCalculator;
   if (state.fresh) return state;

@@ -6,6 +6,7 @@ import {
   inputEquals,
   inputOperator,
   inputPercent,
+  inputScience,
   toggleSign,
   type CalculatorState,
 } from "@/lib/calculator";
@@ -78,5 +79,28 @@ describe("calculator", () => {
   it("deletes the last digit and clears back to zero", () => {
     expect(enter("12<").display).toBe("1");
     expect(enter("1<").display).toBe("0");
+  });
+
+  it("runs the scientific keys in degrees", () => {
+    expect(inputScience(enter("30"), "sin").display).toBe("0.5");
+    expect(inputScience(enter("60"), "cos").display).toBe("0.5");
+    expect(inputScience(enter("45"), "tan").display).toBe("1");
+    expect(inputScience(enter("9"), "sqrt").display).toBe("3");
+    expect(inputScience(enter("12"), "square").display).toBe("144");
+    expect(inputScience(enter("4"), "recip").display).toBe("0.25");
+    expect(inputScience(enter("100"), "log").display).toBe("2");
+    expect(inputScience(initialCalculator, "pi").display).toBe("3.14159265");
+  });
+
+  it("says nope when a scientific key has no answer", () => {
+    expect(inputScience(enter("0-1="), "sqrt").display).toBe("nope");
+    expect(inputScience(enter("0"), "recip").display).toBe("nope");
+    expect(inputScience(enter("0"), "log").display).toBe("nope");
+  });
+
+  it("uses a scientific result as the number on screen", () => {
+    const pending = inputScience(enter("2+30"), "sin");
+
+    expect(inputEquals(pending).display).toBe("2.5");
   });
 });

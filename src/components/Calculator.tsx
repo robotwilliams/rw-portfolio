@@ -9,11 +9,34 @@ import {
   inputEquals,
   inputOperator,
   inputPercent,
+  inputScience,
   toggleSign,
   type CalculatorState,
   type Operator,
+  type Science,
 } from "@/lib/calculator";
+import {
+  GRAPH_COLUMNS,
+  GRAPH_ROWS,
+  plotCells,
+  plotLabel,
+  type PlotKind,
+} from "@/lib/calc-graph";
+import {
+  initialTip,
+  tipBackspace,
+  tipDigit,
+  tipDot,
+  tipEquals,
+  tipPreset,
+  tipRate,
+  tipSign,
+  tipStatus,
+  type TipState,
+} from "@/lib/tip";
 import VintageButton from "./VintageButton";
+
+type Mode = "plain" | "tip" | "sci";
 
 type Key =
   | { id: string; label: string; name: string; digit: string }
@@ -43,6 +66,25 @@ const keys: Key[] = [
   { id: "equals", label: "=", name: "Equals", action: "equals" },
 ];
 
+const scienceKeys: Array<{ id: Science; label: string; name: string }> = [
+  { id: "sin", label: "sin", name: "Sine" },
+  { id: "cos", label: "cos", name: "Cosine" },
+  { id: "tan", label: "tan", name: "Tangent" },
+  { id: "sqrt", label: "sqrt", name: "Square root" },
+  { id: "square", label: "x2", name: "Square" },
+  { id: "recip", label: "1/x", name: "Reciprocal" },
+  { id: "pi", label: "pi", name: "Pi" },
+  { id: "log", label: "log", name: "Log" },
+];
+
+const modes: Array<{ id: Mode; label: string; name: string }> = [
+  { id: "plain", label: "Plain", name: "Plain calculator" },
+  { id: "tip", label: "Tip", name: "Tip calculator" },
+  { id: "sci", label: "Sci", name: "Scientific calculator" },
+];
+
+const plotKinds = new Set<Science>(["sin", "cos", "tan", "sqrt", "square", "recip", "log"]);
+
 function press(state: CalculatorState, key: Key): CalculatorState {
   if ("digit" in key) return inputDigit(state, key.digit);
   if ("op" in key) return inputOperator(state, key.op);
@@ -70,9 +112,54 @@ function keyFromKeyboard(key: string): Key | null {
   return null;
 }
 
+function tipFromDisplay(display: string): TipState {
+  if (display === "nope" || Number.isNaN(Number(display))) return initialTip;
+
+  return { ...initialTip, display };
+}
+
+function plainFromTip(tip: TipState): CalculatorState {
+  if (tip.display === "nope") return { ...initialCalculator, display: "nope" };
+
+  return { ...initialCalculator, display: tip.display };
+}
+
+function drawPlot(canvas: HTMLCanvasElement, kind: PlotKind) {
+  const context = canvas.getContext("2d");
+
+  if (!context) return;
+
+  const cells = plotCells(kind);
+  const ink = "#241a40";
+  const mint = "#bfffbf";
+  const face = "#3a3644";
+
+  context.fillStyle = face;
+  context.fillRect(0, 0, GRAPH_COLUMNS, GRAPH_ROWS);
+  context.fillStyle = mint;
+
+  for (let index = 0; index < cells.length; index += 1) {
+    if (!cells[index]) continue;
+
+    context.fillRect(index % GRAPH_COLUMNS, Math.floor(index / GRAPH_COLUMNS), 1, 1);
+  }
+
+  // A quiet ink frame so the plot reads as a window inside the LCD
+  context.fillStyle = ink;
+  context.fillRect(0, 0, GRAPH_COLUMNS, 1);
+  context.fillRect(0, GRAPH_ROWS - 1, GRAPH_COLUMNS, 1);
+  context.fillRect(0, 0, 1, GRAPH_ROWS);
+  context.fillRect(GRAPH_COLUMNS - 1, 0, 1, GRAPH_ROWS);
+}
+
 export default function Calculator() {
+  const [mode, setMode] = useState<Mode>("plain");
   const [state, setState] = useState<CalculatorState>(initialCalculator);
+  const [tip, setTip] = useState<TipState>(initialTip);
+  const [plot, setPlot] = useState<PlotKind | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const plotRef = useRef<HTMLCanvasElement>(null);
+  const backKey = keys.find((key) => key.id === "back");
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -94,61 +181,258 @@ export default function Calculator() {
       if (!key) return;
 
       event.preventDefault();
+
+      if (mode === "tip") {
+        setTip((current) => {
+          if ("digit" in key) return tipDigit(current, key.digit);
+          if (!("action" in key)) return current;
+          if (key.action === "clear") return initialTip;
+          if (key.action === "sign") return tipSign(current);
+          if (key.action === "dot") return tipDot(current);
+          if (key.action === "back") return tipBackspace(current);
+          if (key.action === "equals") return tipEquals(current);
+
+          return current;
+        });
+        return;
+      }
+
+      if ("action" in key && key.action === "clear") setPlot(null);
+
       setState((current) => press(current, key));
     };
 
     document.addEventListener("keydown", onKeyDown);
 
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [mode]);
 
-  const backKey = keys.find((key) => key.id === "back");
+  useEffect(() => {
+    if (mode !== "sci" || !plot || !plotRef.current) return;
+
+    drawPlot(plotRef.current, plot);
+  }, [mode, plot]);
+
+  function chooseMode(next: Mode) {
+    if (next === mode) return;
+
+    if (mode === "tip") setState(plainFromTip(tip));
+    if (next === "tip") setTip(tipFromDisplay(state.display));
+    if (next !== "sci") setPlot(null);
+
+    setMode(next);
+  }
+
+  function runScience(name: Science) {
+    setState((current) => inputScience(current, name));
+
+    if (plotKinds.has(name)) setPlot(name as PlotKind);
+  }
+
+  const shown = mode === "tip" ? tip.display : state.display;
+  const note =
+    mode === "tip"
+      ? tipStatus(tip)
+      : mode === "sci"
+        ? plot
+          ? `${plotLabel(plot)} · Deg`
+          : "Degrees."
+        : null;
 
   return (
-    <div className="calculator" ref={rootRef}>
-      <div className="calculator-well">
-        <div
-          className={`lcd calculator-display${state.display.length > 8 ? " is-long" : ""}`}
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          {state.display}
-        </div>
-        {backKey && (
+    <div className={`calculator${mode === "sci" ? " is-sci" : ""}`} ref={rootRef}>
+      <div className="calculator-modes" role="group" aria-label="Mode">
+        {modes.map((item) => (
           <VintageButton
+            key={item.id}
             type="button"
             variant="face"
-            className="calculator-back"
-            aria-label={backKey.name}
-            onClick={() => setState((current) => press(current, backKey))}
+            aria-label={item.name}
+            aria-pressed={mode === item.id}
+            onClick={() => chooseMode(item.id)}
           >
-            BS
+            {item.label}
           </VintageButton>
-        )}
+        ))}
       </div>
-      <div className="calculator-keys">
-        {keys
-          .filter((key) => key.id !== "back")
-          .map((key) => (
+
+      <div className="calculator-screen">
+        {mode === "sci" && (
+          <div className="calculator-plot-frame">
+            {plot ? (
+              <canvas
+                ref={plotRef}
+                className="calculator-plot"
+                width={GRAPH_COLUMNS}
+                height={GRAPH_ROWS}
+                aria-label={plotLabel(plot)}
+              />
+            ) : (
+              <p className="calculator-plot-empty">Graph a key.</p>
+            )}
+          </div>
+        )}
+
+        <div className="calculator-readout">
+          <div
+            className={`lcd calculator-display${shown.length > 8 ? " is-long" : ""}`}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {shown}
+          </div>
+          {backKey && (
             <VintageButton
-              key={key.id}
               type="button"
-              variant={"op" in key || key.id === "equals" ? "teal" : "face"}
-              className={key.id === "0" ? "calculator-zero" : undefined}
-              aria-label={key.name}
-              onClick={() => setState((current) => press(current, key))}
+              variant="face"
+              className="calculator-back"
+              aria-label={backKey.name}
+              onClick={() => {
+                if (mode === "tip") setTip((current) => tipBackspace(current));
+                else setState((current) => press(current, backKey));
+              }}
             >
-              {key.id === "sign" ? (
-                <svg viewBox="0 0 7 7" width="14" height="14" shapeRendering="crispEdges" aria-hidden="true">
-                  <path fill="currentColor" d="M3 0h1v1H3zM3 1h1v1H3zM1 2h5v1H1zM1 4h5v1H1z" />
-                </svg>
-              ) : (
-                key.label
-              )}
+              BS
+            </VintageButton>
+          )}
+        </div>
+
+        {note && <p className="calculator-note">{note}</p>}
+      </div>
+
+      {mode === "sci" && (
+        <div className="calculator-science" role="group" aria-label="Scientific">
+          {scienceKeys.map((item) => (
+            <VintageButton
+              key={item.id}
+              type="button"
+              variant="teal"
+              aria-label={item.name}
+              aria-pressed={plot === item.id}
+              onClick={() => runScience(item.id)}
+            >
+              {item.label}
             </VintageButton>
           ))}
+        </div>
+      )}
+
+      <div className="calculator-keys">
+        {mode === "tip" ? (
+          <TipKeys tip={tip} onChange={setTip} />
+        ) : (
+          keys
+            .filter((key) => key.id !== "back")
+            .map((key) => (
+              <VintageButton
+                key={key.id}
+                type="button"
+                variant={"op" in key || key.id === "equals" ? "teal" : "face"}
+                className={key.id === "0" ? "calculator-zero" : undefined}
+                aria-label={key.name}
+                onClick={() => {
+                  if ("action" in key && key.action === "clear") setPlot(null);
+                  setState((current) => press(current, key));
+                }}
+              >
+                {key.id === "sign" ? <SignMark /> : key.label}
+              </VintageButton>
+            ))
+        )}
       </div>
     </div>
+  );
+}
+
+function TipKeys({ tip, onChange }: { tip: TipState; onChange: (next: TipState) => void }) {
+  const rows: Array<Array<string | number>> = [
+    ["7", "8", "9", 15],
+    ["4", "5", "6", 18],
+    ["1", "2", "3", 20],
+  ];
+
+  return (
+    <>
+      <VintageButton type="button" variant="face" aria-label="Clear" onClick={() => onChange(initialTip)}>
+        C
+      </VintageButton>
+      <VintageButton type="button" variant="face" aria-label="Plus or minus" onClick={() => onChange(tipSign(tip))}>
+        <SignMark />
+      </VintageButton>
+      <VintageButton
+        type="button"
+        variant="face"
+        className="calculator-word"
+        aria-label="Type a rate"
+        aria-pressed={tip.typing === "rate" && tip.tip === null}
+        onClick={() => onChange(tipRate(tip))}
+      >
+        Rate
+      </VintageButton>
+      <RateButton rate={10} onChange={onChange} tip={tip} />
+      {rows.map((row) =>
+        row.map((cell) =>
+          typeof cell === "number" ? (
+            <RateButton key={cell} rate={cell} onChange={onChange} tip={tip} />
+          ) : (
+            <VintageButton
+              key={cell}
+              type="button"
+              variant="face"
+              aria-label={cell}
+              onClick={() => onChange(tipDigit(tip, cell))}
+            >
+              {cell}
+            </VintageButton>
+          )
+        )
+      )}
+      <VintageButton
+        type="button"
+        variant="face"
+        className="calculator-zero"
+        aria-label="0"
+        onClick={() => onChange(tipDigit(tip, "0"))}
+      >
+        0
+      </VintageButton>
+      <VintageButton type="button" variant="face" aria-label="Decimal point" onClick={() => onChange(tipDot(tip))}>
+        .
+      </VintageButton>
+      <VintageButton type="button" variant="teal" aria-label="Figure the tip" onClick={() => onChange(tipEquals(tip))}>
+        =
+      </VintageButton>
+    </>
+  );
+}
+
+function RateButton({
+  rate,
+  tip,
+  onChange,
+}: {
+  rate: number;
+  tip: TipState;
+  onChange: (next: TipState) => void;
+}) {
+  return (
+    <VintageButton
+      type="button"
+      variant="teal"
+      className="calculator-word"
+      aria-label={`${rate} percent`}
+      onClick={() => onChange(tipPreset(tip, rate))}
+    >
+      {rate}%
+    </VintageButton>
+  );
+}
+
+function SignMark() {
+  return (
+    <svg viewBox="0 0 7 7" width="14" height="14" shapeRendering="crispEdges" aria-hidden="true">
+      <path fill="currentColor" d="M3 0h1v1H3zM3 1h1v1H3zM1 2h5v1H1zM1 4h5v1H1z" />
+    </svg>
   );
 }
