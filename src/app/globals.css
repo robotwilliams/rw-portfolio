@@ -1161,18 +1161,21 @@
   }
 
   .clock {
-    gap: 11px;
-    height: 48px;
-    padding: 0 12px 0 14px;
-    font-size: 30px;
+    gap: 8px;
+    height: 44px;
+    padding: 0 10px;
+    font-size: 26px;
+  }
+
+  /* The digits sit high in the font box, so the glass moves up to meet them */
+  .clock .hourglass {
+    position: relative;
+    top: -2px;
   }
 
   /* Wide enough for 10:00:00 PM, so the taskbar never shifts */
   .clock > span {
-    position: relative;
-    top: -3px;
-    min-width: calc(11ch + 11px);
-    letter-spacing: 1px;
+    min-width: 11ch;
     text-align: right;
   }
 
