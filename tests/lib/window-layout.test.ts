@@ -1,12 +1,26 @@
 import {
   clampWindowPosition,
   getCascadedPosition,
+  getPreferredWindowSize,
   getResponsiveWindowSize,
   TASKBAR_RESERVE,
   VIEWPORT_GUTTER,
 } from "@/lib/window-layout";
 
 describe("window layout", () => {
+  it("keeps a tool at the size it asked for", () => {
+    expect(getPreferredWindowSize({ width: 332, height: 520 }, 1280, 800)).toEqual({
+      width: 332,
+      height: 520,
+    });
+  });
+
+  it("fills the phone when a tool asks for a desktop size", () => {
+    expect(getPreferredWindowSize({ width: 640, height: 560 }, 390, 844)).toEqual(
+      getResponsiveWindowSize(390, 844),
+    );
+  });
+
   it("gives a desktop window a share of the screen", () => {
     expect(getResponsiveWindowSize(1280, 800)).toEqual({ width: 870, height: 592 });
   });

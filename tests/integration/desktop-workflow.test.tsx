@@ -157,6 +157,38 @@ describe("Desktop Workflow", () => {
     });
   });
 
+  describe("System tray", () => {
+    it("opens the calculator and does the math", async () => {
+      render(<RetroDesktop content={mockContent()} />);
+
+      fireEvent.click(screen.getByRole("button", { name: "System tray" }));
+      fireEvent.click(screen.getByRole("button", { name: "Calculator" }));
+
+      expect(await screen.findByRole("region", { name: "Calculator" })).toBeInTheDocument();
+      expect(screen.queryByText("soon")).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "1" }));
+      fireEvent.click(screen.getByRole("button", { name: "Add" }));
+      fireEvent.click(screen.getByRole("button", { name: "2" }));
+      fireEvent.click(screen.getByRole("button", { name: "Equals" }));
+
+      const calculator = screen.getByRole("region", { name: "Calculator" });
+
+      expect(calculator).toHaveTextContent("3");
+    });
+
+    it("opens paint with a pixel canvas", async () => {
+      render(<RetroDesktop content={mockContent()} />);
+
+      fireEvent.click(screen.getByRole("button", { name: "System tray" }));
+      fireEvent.click(screen.getByRole("button", { name: "Paint" }));
+
+      expect(await screen.findByRole("region", { name: "Paint" })).toBeInTheDocument();
+      expect(screen.getByLabelText("Pixel canvas")).toBeInTheDocument();
+      expect(screen.getByText("Nothing is saved.")).toBeInTheDocument();
+    });
+  });
+
   describe("Responsive Behavior", () => {
     it("adapts to different screen sizes", () => {
       // Mock different screen sizes

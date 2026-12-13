@@ -60,6 +60,24 @@ export function getResponsiveWindowSize(
   };
 }
 
+/** A tool asks for a size. Phones and short screens still fill the viewport. */
+export function getPreferredWindowSize(
+  preferred: WindowSize,
+  screenWidth = window.innerWidth,
+  screenHeight = window.innerHeight,
+): WindowSize {
+  if (screenWidth <= 768 || screenHeight <= 480) {
+    return getResponsiveWindowSize(screenWidth, screenHeight);
+  }
+
+  const limits = getViewportLimits(screenWidth, screenHeight);
+
+  return {
+    width: Math.min(limits.width, preferred.width),
+    height: Math.min(limits.height, preferred.height),
+  };
+}
+
 /** Centers a window above the taskbar. Each further index sits a step down and right. */
 export function getCascadedPosition(
   size: WindowSize,

@@ -4,10 +4,12 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import {
   clampWindowPosition,
   getCascadedPosition,
+  getPreferredWindowSize,
   getResponsiveWindowSize,
   getViewportLimits,
   TASKBAR_RESERVE,
   VIEWPORT_GUTTER,
+  type WindowSize,
 } from "@/lib/window-layout";
 import type { IconName } from "./PixelIcon";
 import WindowLoader from "./WindowLoader";
@@ -25,15 +27,16 @@ interface RetroWindowProps {
   isActive: boolean;
   isMinimized: boolean;
   isDialog?: boolean;
+  size?: WindowSize;
   onActivate: () => void;
   onMinimize: () => void;
   onClose: () => void;
   children: React.ReactNode;
 }
 
-function getDefaultFrame(index: number) {
-  const size = getResponsiveWindowSize();
-  return { ...size, ...getCascadedPosition(size, index) };
+function getDefaultFrame(index: number, size?: WindowSize) {
+  const fitted = size ? getPreferredWindowSize(size) : getResponsiveWindowSize();
+  return { ...fitted, ...getCascadedPosition(fitted, index) };
 }
 
 // Reports how far the pointer has moved until it is released
@@ -67,12 +70,13 @@ export default function RetroWindow({
   isActive,
   isMinimized,
   isDialog = false,
+  size,
   onActivate,
   onMinimize,
   onClose,
   children,
 }: RetroWindowProps) {
-  const [frame, setFrame] = useState(() => getDefaultFrame(index));
+  const [frame, setFrame] = useState(() => getDefaultFrame(index, size));
   const [isLoading, setIsLoading] = useState(true);
   const windowRef = useRef<HTMLElement>(null);
 
@@ -90,11 +94,11 @@ export default function RetroWindow({
   }, []);
 
   useEffect(() => {
-    const handleResize = () => setFrame(getDefaultFrame(index));
+    const handleResize = () => setFrame(getDefaultFrame(index, size));
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [index]);
+  }, [index, size]);
 
   const startDrag = (e: React.PointerEvent<HTMLElement>) => {
     if (e.button !== 0 || (e.target as Element).closest("button")) return;

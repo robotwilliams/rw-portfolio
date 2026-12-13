@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode } from "react";
+import type { WindowSize } from "@/lib/window-layout";
 import type { IconName } from "./PixelIcon";
 
 export interface DesktopApp {
@@ -11,6 +12,8 @@ export interface DesktopApp {
   onClose?: () => void;
   /** Dialogs fit their message and stay put */
   isDialog?: boolean;
+  /** Starting size on a large screen. Small screens still fill the viewport. */
+  size?: WindowSize;
 }
 
 // Lets anything on the desktop open and close windows.

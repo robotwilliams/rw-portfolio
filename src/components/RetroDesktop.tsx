@@ -14,6 +14,8 @@ import NotFoundMessage, { NOT_FOUND_ID } from "./NotFoundMessage";
 import PixelIcon from "./PixelIcon";
 import RetroWindow from "./RetroWindow";
 import SystemClock from "./SystemClock";
+import Calculator from "./Calculator";
+import Paint from "./Paint";
 import { vintageButtonClass } from "./VintageButton";
 import { getApps, getPrivacyApp, getProjectApps, WORK_PATH } from "./WindowContent";
 
@@ -30,10 +32,22 @@ const notFoundDialog: DesktopApp = {
   isDialog: true,
 };
 
-const trayApps = [
-  { title: "Calculator", icon: "calculator" },
-  { title: "Paint", icon: "paint" },
-] as const;
+const trayApps: DesktopApp[] = [
+  {
+    id: "calculator",
+    title: "Calculator",
+    icon: "calculator",
+    size: { width: 332, height: 520 },
+    content: <Calculator />,
+  },
+  {
+    id: "paint",
+    title: "Paint",
+    icon: "paint",
+    size: { width: 640, height: 560 },
+    content: <Paint />,
+  },
+];
 
 const subscribe = () => () => {};
 
@@ -46,7 +60,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
   const pathname = usePathname();
 
   const apps = getApps(content);
-  const startMenuApps = [...apps, getPrivacyApp(content)];
+  const startMenuApps = [...apps, ...trayApps, getPrivacyApp(content)];
 
   // Every app with an address of its own
   const linkedApps = [...startMenuApps, ...getProjectApps(content)];
@@ -195,6 +209,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
             isActive={w.id === activeId}
             isMinimized={w.isMinimized}
             isDialog={w.isDialog}
+            size={w.size}
             onActivate={() => openWindow(w)}
             onMinimize={() => minimizeWindow(w.id)}
             onClose={() => closeWindow(w)}
@@ -285,10 +300,17 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
             {openMenu === "tray" && (
               <div className="os-menu system-tray-menu" id="system-tray-menu">
                 {trayApps.map((app) => (
-                  <button key={app.title} type="button" className="os-menu-item" disabled>
+                  <button
+                    key={app.id}
+                    type="button"
+                    className="os-menu-item"
+                    onClick={() => {
+                      openWindow(app);
+                      setOpenMenu(null);
+                    }}
+                  >
                     <PixelIcon name={app.icon} />
                     <span>{app.title}</span>
-                    <span>soon</span>
                   </button>
                 ))}
               </div>
