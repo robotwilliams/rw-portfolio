@@ -187,6 +187,41 @@ describe("Desktop Workflow", () => {
       expect(screen.getByLabelText("Pixel canvas")).toBeInTheDocument();
       expect(screen.getByText("Nothing is saved.")).toBeInTheDocument();
     });
+
+    it("changes the sky from the controls and goes back to live", async () => {
+      jest.mocked(fetch).mockResolvedValueOnce({
+        json: async () => ({ kind: "rain", temperature: "50°F" }),
+      } as Response);
+      const { container } = render(<RetroDesktop content={mockContent()} />);
+      const sky = container.querySelector(".sky");
+      const weatherIcon = await screen.findByRole("button", { name: "Weather in your area" });
+      const liveTime = sky?.getAttribute("data-time");
+
+      fireEvent.click(screen.getByRole("button", { name: "System tray" }));
+      fireEvent.click(screen.getByRole("button", { name: "Controls" }));
+
+      const weather = await screen.findByLabelText("Weather");
+      expect(weather).toHaveDisplayValue("Live");
+      expect(screen.getByLabelText("Time")).toHaveDisplayValue("Live");
+
+      fireEvent.change(weather, { target: { value: "snow" } });
+      fireEvent.change(screen.getByLabelText("Time"), { target: { value: "night" } });
+      fireEvent.change(screen.getByLabelText("Scene"), { target: { value: "sea" } });
+      expect(sky).toHaveAttribute("data-weather", "snow");
+      expect(sky).toHaveAttribute("data-time", "night");
+      expect(document.documentElement).toHaveAttribute("data-scene", "sea");
+
+      // The icon keeps the real weather
+      fireEvent.click(weatherIcon);
+      expect(screen.getByRole("complementary", { name: "Weather" })).toHaveTextContent("50°F Rainy");
+
+      fireEvent.change(weather, { target: { value: "live" } });
+      fireEvent.change(screen.getByLabelText("Time"), { target: { value: "live" } });
+      expect(sky).toHaveAttribute("data-weather", "rain");
+      expect(sky).toHaveAttribute("data-time", liveTime);
+
+      delete document.documentElement.dataset.scene;
+    });
   });
 
   describe("Responsive Behavior", () => {

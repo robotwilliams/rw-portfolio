@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { WeatherKind } from "@/lib/weather";
 
 export type IconName =
   | "about"
@@ -10,6 +11,7 @@ export type IconName =
   | "start"
   | "calculator"
   | "paint"
+  | "controls"
   | "note"
   | "image"
   | "resume"
@@ -17,7 +19,8 @@ export type IconName =
   | "case"
   | "pen"
   | "home"
-  | "alert";
+  | "alert"
+  | `weather-${WeatherKind}`;
 
 interface PixelIconProps {
   name: IconName;

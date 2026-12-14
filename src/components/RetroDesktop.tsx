@@ -8,7 +8,7 @@ import { RESUME_URL } from "@/lib/site";
 import { nextZIndex } from "@/lib/window-layout";
 import type { DesktopContent } from "@/types";
 import CrtGlass from "./CrtGlass";
-import { DesktopContext, type DesktopApp } from "./DesktopContext";
+import { DesktopContext, type DesktopApp, type Scenery } from "./DesktopContext";
 import DesktopHelper from "./DesktopHelper";
 import DesktopSky from "./DesktopSky";
 import NotFoundMessage, { NOT_FOUND_ID } from "./NotFoundMessage";
@@ -16,6 +16,7 @@ import PixelIcon from "./PixelIcon";
 import RetroWindow from "./RetroWindow";
 import SystemClock from "./SystemClock";
 import Calculator from "./Calculator";
+import Controls from "./Controls";
 import Paint from "./Paint";
 import { vintageButtonClass } from "./VintageButton";
 import { getApps, getPrivacyApp, getProjectApps, WORK_PATH } from "./WindowContent";
@@ -48,6 +49,13 @@ const trayApps: DesktopApp[] = [
     size: { width: 640, height: 560 },
     content: <Paint />,
   },
+  {
+    id: "controls",
+    title: "Controls",
+    icon: "controls",
+    size: { width: 320, height: 328 },
+    content: <Controls />,
+  },
 ];
 
 const subscribe = () => () => {};
@@ -79,6 +87,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
   );
   const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
   const taskbarRef = useRef<HTMLDivElement>(null);
+  const [scenery, setScenery] = useState<Scenery>({});
   const [openMenu, setOpenMenu] = useState<"start" | "tray" | null>(null);
 
   // Windows measure the screen, so the server sends only the words of the top one
@@ -104,7 +113,10 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
     onClose?.();
   }, []);
 
-  const desktop = useMemo(() => ({ openWindow, closeWindow }), [openWindow, closeWindow]);
+  const desktop = useMemo(
+    () => ({ openWindow, closeWindow, scenery, setScenery }),
+    [openWindow, closeWindow, scenery]
+  );
 
   const minimizeWindow = (id: string) =>
     setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, isMinimized: true } : w)));

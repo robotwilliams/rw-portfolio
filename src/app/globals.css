@@ -389,6 +389,12 @@
     opacity: var(--tint-a);
   }
 
+  .ground > .ground-snow {
+    display: none;
+    background: var(--snow-color);
+    mask: var(--snow) 0 0 / var(--size) repeat-x;
+  }
+
   .ground > .ground-lights {
     background-image: var(--lights, none);
   }
@@ -437,6 +443,8 @@
   html:not([data-scene="city"], [data-scene="sea"]) .ground-back {
     --art: url("/images/scenes/meadow/meadow-back.png");
     --shading: url("/images/scenes/meadow/meadow-back-shade.png");
+    --snow: url("/images/weather/snow-meadow-back.png");
+    --frost: url("/images/weather/frost-meadow-back.png");
     --size: 2880px 140px;
     /* Fills the gap down to the taskbar */
     box-shadow: 0 40px 0 var(--color);
@@ -445,6 +453,8 @@
   html:not([data-scene="city"], [data-scene="sea"]) .ground-front {
     --art: url("/images/scenes/meadow/meadow-front.png");
     --shading: url("/images/scenes/meadow/meadow-front-shade.png");
+    --snow: url("/images/weather/snow-meadow-front.png");
+    --frost: url("/images/weather/frost-meadow-front.png");
     --size: 3360px 112px;
   }
 
@@ -481,6 +491,8 @@
   [data-scene="city"] .ground-back {
     --art: url("/images/scenes/city/city-back.png");
     --shading: url("/images/scenes/city/city-back-shade.png");
+    --snow: url("/images/weather/snow-city-back.png");
+    --frost: url("/images/weather/frost-city-back.png");
     --tint: url("/images/scenes/city/city-back-tint.png");
     --size: 2720px 220px;
     height: 220px;
@@ -490,6 +502,8 @@
   [data-scene="city"] .ground-front {
     --art: url("/images/scenes/city/city-front.png");
     --shading: url("/images/scenes/city/city-front-shade.png");
+    --snow: url("/images/weather/snow-city-front.png");
+    --frost: url("/images/weather/frost-city-front.png");
     --tint: url("/images/scenes/city/city-front-tint.png");
     --size: 3040px 128px;
     height: 128px;
@@ -556,6 +570,8 @@
   [data-scene="sea"] .ground-back {
     --art: url("/images/scenes/sea/sea-back.png");
     --shading: url("/images/scenes/sea/sea-back-shade.png");
+    --snow: url("/images/weather/snow-sea-back.png");
+    --frost: url("/images/weather/frost-sea-back.png");
     --size: 3040px 80px;
     bottom: 160px;
     height: 80px;
@@ -579,6 +595,8 @@
   [data-scene="sea"] .ground-front {
     --art: url("/images/scenes/sea/sea-front.png");
     --shading: url("/images/scenes/sea/sea-front-shade.png");
+    --snow: url("/images/weather/snow-sea-front.png");
+    --frost: url("/images/weather/frost-sea-front.png");
     --tint: url("/images/scenes/sea/sea-front-tint.png");
     --size: 2800px 300px;
     height: 300px;
@@ -609,6 +627,177 @@
     background: var(--glint);
     mask: url("/images/scenes/sea/sea-glint-strip.png") 0 0 / 80px 336px no-repeat;
     image-rendering: pixelated;
+  }
+
+  /* Weather
+     Three layers, each one tile bigger than the screen. A layer slides by
+     exactly that tile (--x across, --y down), so the loop never shows.
+     DesktopSky names the art as --bank, --far and --near. */
+
+  .sky {
+    --snow-color: #fff;
+  }
+
+  .sky[data-time="evening"] {
+    --snow-color: #d6c8f0;
+  }
+
+  .sky[data-time="night"] {
+    --snow-color: #a69ddb;
+  }
+
+  .weather {
+    --x: 0px;
+    --y: 0px;
+    position: absolute;
+    inset: calc(-1 * var(--y)) 0 0 calc(-1 * var(--x));
+    display: none;
+    background: var(--art) 0 0 / var(--size);
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  /* Falling weather comes from a bank of clouds that hides the sun and stars */
+  :is([data-weather="rain"], [data-weather="sleet"], [data-weather="snow"], [data-weather="hail"]) .weather {
+    display: block;
+  }
+
+  .sky:is([data-weather="rain"], [data-weather="sleet"], [data-weather="snow"], [data-weather="hail"]) :is(.sky-orb, .sky-stars, .sky-shooting-star, .sky-glint) {
+    display: none;
+  }
+
+  .weather-back {
+    --x: 960px;
+    --art: var(--bank);
+    --size: 960px 144px;
+    --loop: 600s steps(480);
+    bottom: auto;
+    height: 144px;
+  }
+
+  .weather-far {
+    --x: 256px;
+    --y: 1024px;
+    --art: var(--far);
+    --size: 256px 1024px;
+    --loop: 2.56s steps(128);
+  }
+
+  .weather-near {
+    --x: 320px;
+    --y: 1280px;
+    --art: var(--near);
+    --size: 320px 1280px;
+    --loop: 1.6s steps(80);
+  }
+
+  [data-weather="sleet"] .weather-far {
+    --loop: 3.2s steps(128);
+  }
+
+  [data-weather="sleet"] .weather-near {
+    --loop: 2.4s steps(80);
+  }
+
+  [data-weather="snow"] .weather-far {
+    --x: 0px;
+    --y: 512px;
+    left: -16px;
+    --size: 384px 512px;
+    --loop: 18s steps(256);
+  }
+
+  [data-weather="snow"] .weather-near {
+    --x: 0px;
+    --y: 640px;
+    left: -16px;
+    --size: 448px 640px;
+    --loop: 13s steps(320);
+  }
+
+  :is([data-weather="snow"], [data-weather="cold"]) .ground:not(.ground-water) > .ground-snow {
+    display: block;
+  }
+
+  /* A cold day only leaves frost */
+  [data-weather="cold"] .ground-snow {
+    mask-image: var(--frost);
+  }
+
+  /* Fog drifts sideways, low over the ground */
+  [data-weather="fog"] .weather {
+    opacity: 0.7;
+  }
+
+  [data-weather="fog"] .weather-far {
+    --x: 960px;
+    --y: 0px;
+    --size: 960px 96px;
+    --loop: 120s steps(480);
+    top: auto;
+    bottom: 84px;
+    display: block;
+    height: 96px;
+  }
+
+  [data-weather="fog"] .weather-near {
+    --x: 1120px;
+    --y: 0px;
+    --size: 1120px 72px;
+    --loop: 80s steps(560);
+    top: auto;
+    display: block;
+    height: 72px;
+  }
+
+  .weather-readout {
+    position: absolute;
+    top: 24px;
+    right: max(24px, env(safe-area-inset-right));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .weather-button {
+    --focus: var(--sun);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0 solid;
+    border-image: url("/images/frames/label.svg") 8 fill / 8px / 2px;
+    background: var(--ink);
+  }
+
+  .weather-button:hover,
+  .weather-button[aria-expanded="true"] {
+    filter: brightness(1.2);
+  }
+
+  .weather-popup {
+    width: 248px;
+  }
+
+  .weather-paper {
+    padding: 14px 16px 12px;
+    border: 2px solid;
+    border-color: var(--face-shadow) var(--face-light) var(--face-light) var(--face-shadow);
+    background: var(--paper);
+    font-size: 16px;
+  }
+
+  .weather-now {
+    color: var(--purple-dark);
+    font-family: var(--font-ui), sans-serif;
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .weather-now > span {
+    color: var(--ink);
+    font-size: 28px;
   }
 
   /* The sides stay clear of the desktop icons. The name takes two lines until
@@ -1963,6 +2152,7 @@
   @media (min-width: 2400px) and (min-height: 1200px) {
     .sky,
     .desktop-helper,
+    .weather-readout,
     .desktop-icons {
       --zoom: 1.5;
       zoom: var(--zoom);
@@ -1980,6 +2170,7 @@
   @media (min-width: 3600px) and (min-height: 1800px) {
     .sky,
     .desktop-helper,
+    .weather-readout,
     .desktop-icons {
       --zoom: 2;
     }
@@ -2204,6 +2395,12 @@
     }
   }
 
+  @media (max-width: 639px), (max-height: 480px) {
+    .desktop:has(.sticky-note) .weather-readout {
+      visibility: hidden;
+    }
+  }
+
   /* Short screens have more room in the top corner */
   @media (max-height: 480px) {
     .retro-window.sticky-note {
@@ -2234,6 +2431,18 @@
     .icon-label {
       padding-inline: 6px;
       font-size: 18px;
+    }
+  }
+
+  /* The icons fill the top of a phone, so this sits across from the helper */
+  @media (max-width: 639px) {
+    .weather-readout {
+      top: auto;
+      right: auto;
+      bottom: calc(var(--taskbar-height) + 12px);
+      left: max(12px, env(safe-area-inset-left));
+      flex-direction: column-reverse;
+      align-items: flex-start;
     }
   }
 
@@ -2418,6 +2627,7 @@
     .window-button,
     .vintage-button,
     .retro-window,
+    .weather-button,
     .lcd {
       border: 2px solid CanvasText;
       border-image-source: none;
@@ -2446,6 +2656,14 @@
     .sky-cloud {
       left: 0;
       animation: drift var(--speed) linear var(--delay) infinite;
+    }
+
+    .weather {
+      animation: fall var(--loop) infinite;
+    }
+
+    [data-weather="snow"] :is(.weather-far, .weather-near) {
+      animation: fall var(--loop) infinite, sway 5s steps(8) infinite alternate;
     }
 
     .sky-stars {
@@ -2478,6 +2696,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    /* Big drops look odd when they hang still */
+    .sky:not([data-weather="fog"]) .weather-near {
+      display: none;
+    }
+
     .project-tile:hover,
     .social-card:hover,
     .gallery-item:hover,
@@ -2489,12 +2712,13 @@
   }
 
   /* ========================================================================
-     Calculator and Paint
+     Calculator, Paint and Controls
      Programs, so the page behind them is the computer face, not paper.
      ======================================================================== */
 
   .calculator,
-  .paint {
+  .paint,
+  .controls {
     height: 100%;
     background: var(--face);
     color: var(--ink);
@@ -2507,6 +2731,62 @@
     min-height: 0;
     padding: 12px;
     overflow: hidden;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+    min-height: 100%;
+    padding: 14px;
+  }
+
+  .controls > label {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: center;
+    font-family: var(--font-ui), sans-serif;
+    font-size: 22px;
+  }
+
+  @media (forced-colors: none) {
+    .controls select {
+      padding-right: 38px;
+      background: var(--white) url("/images/frames/select-arrow.svg") no-repeat right 12px center / 14px 8px;
+      appearance: none;
+    }
+  }
+
+  .controls > p {
+    font-size: 14px;
+  }
+
+  /* Fits a phone on its side without scrolling */
+  @media (max-height: 480px) {
+    .controls {
+      gap: 4px;
+      padding: 8px 14px;
+    }
+
+    .controls select {
+      min-height: 44px;
+      padding-block: 6px;
+    }
+  }
+
+  /* Stays small on a phone, so the sky shows above it */
+  @media (max-width: 768px), (max-height: 480px) {
+    .desktop-window:has(.controls) {
+      inset: auto max(9px, env(safe-area-inset-right)) calc(var(--taskbar-height) + 9px) auto;
+      width: min(100% - 18px, 320px);
+      height: auto;
+      max-height: calc(100% - var(--taskbar-height) - 18px);
+    }
+
+    .desktop-window:has(.controls) > .window-resize-handle {
+      display: none;
+    }
   }
 
   .paint-stage {
@@ -2968,6 +3248,18 @@
   }
   to {
     transform: translateX(100vw);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+@keyframes sway {
+  to {
+    translate: 16px;
   }
 }
 

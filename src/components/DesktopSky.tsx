@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { CSSProperties, ReactNode, useSyncExternalStore } from "react";
+import { CSSProperties, ReactNode, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { every } from "@/lib/every";
-
-type TimeOfDay = "morning" | "afternoon" | "evening" | "night";
+import type { Weather, WeatherKind } from "@/lib/weather";
+import { DesktopContext, type TimeOfDay } from "./DesktopContext";
+import WeatherReadout from "./WeatherReadout";
 
 // Art sizes in native pixels, shown at exactly twice that
 const cloudSizes = {
@@ -59,7 +60,11 @@ function getTimeOfDay(): TimeOfDay {
   return "evening";
 }
 
+// These hide the sun behind a bank of clouds
+const wetWeather: (WeatherKind | undefined)[] = ["rain", "sleet", "snow", "hail"];
+
 const everyMinute = every(60_000);
+const everyHalfHour = every(30 * 60_000);
 
 // The server does not know the visitor's time
 const getServerTimeOfDay = () => null;
@@ -70,60 +75,115 @@ function Ground({ className }: { className: string }) {
     <div className={`ground ${className}`}>
       <span className="ground-shade" />
       <span className="ground-tint" />
+      <span className="ground-snow" />
       <span className="ground-rim" />
       <span className="ground-lights" />
     </div>
   );
 }
 
+// The weather where the visitor is, or null until it is known
+function useWeather() {
+  const [weather, setWeather] = useState<Weather | null>(null);
+
+  useEffect(() => {
+    const load = () =>
+      fetch("/api/weather")
+        .then((response) => response.json())
+        .then((latest: Weather | null) => setWeather((last) => latest ?? last))
+        .catch(() => {}); // Keeps the last weather it had
+
+    load();
+    return everyHalfHour(load);
+  }, []);
+
+  return weather;
+}
+
+// Names the art for the weather layers in globals.css
+function getWeatherArt(kind: WeatherKind, time: TimeOfDay | null) {
+  const art = (name: string) => `url("/images/weather/${name}${time === "night" ? "-night" : ""}.png")`;
+
+  return {
+    "--bank": art("bank"),
+    "--far": art(`${kind}-far`),
+    "--near": art(`${kind}-near`),
+  } as CSSProperties;
+}
+
 export default function DesktopSky({ children }: { children?: ReactNode }) {
-  const time = useSyncExternalStore<TimeOfDay | null>(everyMinute, getTimeOfDay, getServerTimeOfDay);
+  const clockTime = useSyncExternalStore<TimeOfDay | null>(everyMinute, getTimeOfDay, getServerTimeOfDay);
+  const weather = useWeather();
+  const { scenery } = useContext(DesktopContext);
+
+  const time = scenery.time ?? clockTime;
+  const kind = scenery.kind ?? weather?.kind;
+  const cloudArt = wetWeather.includes(kind) ? "/images/weather/cloud-" : "/images/pixel-cloud-";
 
   return (
-    <div className="sky" data-time={time ?? undefined}>
-      <div className="sky-stars" />
+    <>
+      <div
+        className="sky"
+        data-time={time ?? undefined}
+        data-weather={kind}
+        style={kind && getWeatherArt(kind, time)}
+      >
+        <div className="sky-stars" />
 
-      {time && (
-        <Image
-          className="sky-orb pixel-icon"
-          src={`/images/pixel-${time === "night" ? "moon" : "sun"}.png`}
-          alt=""
-          width={128}
-          height={128}
-          loading="eager"
-          unoptimized
+        {time && (
+          <Image
+            className="sky-orb pixel-icon"
+            src={`/images/pixel-${time === "night" ? "moon" : "sun"}.png`}
+            alt=""
+            width={128}
+            height={128}
+            loading="eager"
+            unoptimized
+          />
+        )}
+
+        <div className="weather weather-back" />
+
+        {time &&
+          clouds.map(({ shape, x, y, speed, delay, hideOnPhones }) => {
+            const [width, height] = cloudSizes[shape].map((size) => size * 2);
+
+            return (
+              <Image
+                key={`${shape} ${x}`}
+                className={`sky-cloud pixel-icon ${hideOnPhones ? "max-sm:hidden" : ""}`}
+                src={`${cloudArt}${shape}${time === "night" ? "-night" : ""}.png`}
+                alt=""
+                width={width}
+                height={height}
+                style={
+                  { "--x": x, "--y": y, "--w": `${width}px`, "--speed": speed, "--delay": delay } as CSSProperties
+                }
+                loading="eager"
+                unoptimized
+              />
+            );
+          })}
+
+        <div className="sky-shooting-star" />
+
+        <Ground className="ground-back" />
+        <Ground className="ground-water" />
+        <div className="sky-glint" />
+        <div className="weather weather-far" />
+        <Ground className="ground-front" />
+        <div className="weather weather-near" />
+
+        {children && <div className="wordmark">{children}</div>}
+      </div>
+
+      {/* Always the real weather, whatever the Controls window picked */}
+      {weather && (
+        <WeatherReadout
+          temperature={weather.temperature}
+          kind={weather.kind === "sunny" && clockTime === "night" ? "clear" : weather.kind}
         />
       )}
-
-      {time &&
-        clouds.map(({ shape, x, y, speed, delay, hideOnPhones }) => {
-          const [width, height] = cloudSizes[shape].map((size) => size * 2);
-
-          return (
-            <Image
-              key={`${shape} ${x}`}
-              className={`sky-cloud pixel-icon ${hideOnPhones ? "max-sm:hidden" : ""}`}
-              src={`/images/pixel-cloud-${shape}${time === "night" ? "-night" : ""}.png`}
-              alt=""
-              width={width}
-              height={height}
-              style={
-                { "--x": x, "--y": y, "--w": `${width}px`, "--speed": speed, "--delay": delay } as CSSProperties
-              }
-              loading="eager"
-              unoptimized
-            />
-          );
-        })}
-
-      <div className="sky-shooting-star" />
-
-      <Ground className="ground-back" />
-      <Ground className="ground-water" />
-      <div className="sky-glint" />
-      <Ground className="ground-front" />
-
-      {children && <div className="wordmark">{children}</div>}
-    </div>
+    </>
   );
 }

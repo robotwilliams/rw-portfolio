@@ -109,6 +109,30 @@ Want to see a certain scene? Add it to the address like `/?scene=sea`.
 
 The clouds are separate pictures at three distances. The close ones are bigger and drift faster.
 
+## The weather
+
+If it is raining where you are then it rains on the desktop.
+
+1. Vercel adds a visitor's rough location to each request.
+2. `src/app/api/weather/route.ts` rounds it to about 10 km and asks [Open-Meteo](https://open-meteo.com/) for the weather there. It needs no key and never sees the visitor's internet address.
+3. `src/lib/weather.ts` turns the answer into one of these.
+
+| Weather | What you see |
+| --- | --- |
+| Sunny, cloudy, or clear at night | Nothing new |
+| Fog | Low banks that drift over the ground |
+| Rain, sleet, hail | Darker clouds over the sun and something falling |
+| Snow | The same, with snow on the hills and roofs |
+| Cold | Frost on the hills and roofs |
+
+It sits on top of the time of day and never changes the sky colors. A small icon opens a window with the temperature. It sits in the top corner, and above the taskbar on a phone. If the lookup fails then none of it shows and you get the plain sky.
+
+Want to play with it? Open Controls from the Start menu or the little arrow by the clock. It changes the weather, the time and the scene. Nothing is saved, so a refresh goes back to live. The weather icon always shows the real weather.
+
+Falling weather is two see-through tiles in `public/images/weather`, a far one and a near one. The CSS slides each by exactly one tile so it loops without a seam.
+
+With `npm run dev` you get the weather in Seattle.
+
 ## The art direction
 
 The idea is a home computer from the 16 and 32-bit years that somebody kept in good shape. It should feel warm and a little funny but never get in the way of reading. The scenery is playful. The windows are tidy. The words are plain.
@@ -179,7 +203,7 @@ Dragging windows around a phone is no fun so I don't make you. On a small screen
 
 The stuff inside a window looks at the width of its window and not the width of the screen. Make the Work window skinny on a big monitor and the folders rearrange the same way they do on a phone.
 
-If your device asks for less motion then the clouds stop and the boot screen holds still.
+If your device asks for less motion then the clouds and the weather stop and the boot screen holds still.
 
 ## Keyboards and screen readers
 
@@ -306,6 +330,7 @@ src/
     admin/             The editor
     api/content/       Project list for the editor
     api/admin/         Login and saving
+    api/weather/       The weather near the visitor
   components/
     RetroDesktop.tsx   Icons, window list, Start menu and taskbar
     RetroWindow.tsx    One window frame
@@ -314,14 +339,18 @@ src/
     ImageViewer.tsx    The photo window
     ContactPage.tsx    Email, links, form and the Seattle clock
     PageLayout.tsx     The header and sections inside a window
-    DesktopSky.tsx     Sky, clouds and ground
+    DesktopSky.tsx     Sky, clouds, weather and ground
+    WeatherReadout.tsx The weather icon and its window
+    Controls.tsx       Changes the sky from a window
     DesktopHelper.tsx  The robot with the note
+    usePopup.ts        Opens and closes the note and the weather
     BootScreen.tsx     The startup screen
     TagManager.tsx     Google Tag Manager and its cookie rules
     JsonLd.tsx         Facts for search engines
   lib/
     window-layout.ts   Window sizes, positions and stacking
     scenes.ts          Picks the scenery
+    weather.ts         Names the weather
     markdown.ts        Reads the content folder
     site.ts            Email, links and the robot's note
 tests/                 Set out the same way as src
