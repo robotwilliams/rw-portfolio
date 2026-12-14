@@ -2,6 +2,9 @@
 
 export const SITE_URL = "https://robotwilliams.com";
 
+// The name search engines and shared links show for the site
+export const SITE_NAME = "robotwilliams";
+
 // Public id of the Tag Manager container that loads Google Analytics
 export const GOOGLE_TAG_MANAGER_ID = "GTM-N3CMX9GD";
 

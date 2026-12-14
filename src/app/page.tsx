@@ -1,5 +1,5 @@
 import JsonLd from "@/components/JsonLd";
-import { SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 
 // The layout draws the desktop and its windows
 export default function HomePage() {
@@ -8,8 +8,8 @@ export default function HomePage() {
       <JsonLd
         data={{
           "@type": "WebSite",
-          name: "Robot Williams",
-          alternateName: "Rob Williams",
+          name: SITE_NAME,
+          alternateName: ["Robot Williams", "Rob Williams"],
           url: `${SITE_URL}/`,
         }}
       />

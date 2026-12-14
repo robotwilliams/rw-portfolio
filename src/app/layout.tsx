@@ -1,7 +1,7 @@
 import ConditionalLayout from "@/components/ConditionalLayout";
 import { getDesktopContent } from "@/lib/markdown";
 import { sceneScript } from "@/lib/scenes";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Jersey_10, VT323 } from "next/font/google";
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description:
     "I'm Rob Williams, also known as Robot Williams. I design and build websites in Seattle and work remotely. My portfolio works like an old desktop computer.",
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: "Robot Williams", url: "./" },
+  openGraph: { type: "website", siteName: SITE_NAME, url: "./" },
   twitter: { card: "summary_large_image" },
 };
 
