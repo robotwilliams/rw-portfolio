@@ -29,6 +29,18 @@ Then open http://localhost:3000.
 
 It is a Next.js app with React and TypeScript. Tailwind handles small layout bits and nearly all of the look is plain CSS. There is no database. The words live in markdown files.
 
+## How a word gets to the screen
+
+```
+content/pages/about.md
+  -> src/lib/markdown.ts      reads the file and makes HTML
+  -> src/app/layout.tsx       passes every page and project to the desktop
+  -> WindowContent.tsx        puts the HTML in a window
+  -> RetroDesktop.tsx         opens that window
+```
+
+All of it arrives with the first page, so a window opens without waiting. It also means search engines get the real words without running any code.
+
 ## What happens when you visit
 
 Say you go to `/about`.
@@ -36,7 +48,7 @@ Say you go to `/about`.
 1. A tiny script in the page head picks the scenery before anything is drawn. Otherwise you would see one background flash into another.
 2. The boot screen plays. Any key or tap skips it. The real desktop is already loaded underneath and it just can't be clicked yet.
 3. The desktop looks at the address and sees `/about` so the About window is open when the boot screen goes away.
-4. The window shows a little loading bar while it asks the server for its words.
+4. The words came with the page, so the window has them right away.
 
 After that you are on a desktop. Opening another window does not load a new page or change the address. The addresses are there so you can send somebody a link straight to a window. `/work/evron` opens Work with the Evron project on top of it.
 
@@ -55,7 +67,7 @@ It has one catch. What the pages in `src/app/about`, `src/app/work`, `src/app/se
   id: "/about",
   title: "About",
   icon: "about",
-  content: <WindowContent page="about" />,
+  content: <PageLayout>...</PageLayout>,
   isMinimized: false,
   zIndex: 4,
 }
@@ -97,17 +109,69 @@ Want to see a certain scene? Add it to the address like `/?scene=sea`.
 
 The clouds are separate pictures at three distances. The close ones are bigger and drift faster.
 
-## How it stays pixel art
+## The art direction
 
-Pixel art falls apart fast if you are careless with it. These are the rules.
+The idea is a home computer from the 16 and 32-bit years that somebody kept in good shape. It should feel warm and a little funny but never get in the way of reading. The scenery is playful. The windows are tidy. The words are plain.
 
-- Art is made small and shown at exactly twice its size. A 16 pixel icon is 32 on screen.
-- Corners are stepped. No rounded corners and no soft shadows.
-- Window and button edges are small SVG files in `public/images/frames`. CSS stretches the sides and leaves the corners alone.
-- Colors come from the list at the top of `globals.css`. Teal is for the computer itself like title bars and buttons. Purple is for headings inside a window.
-- The pixel font is for labels. Anything you have to sit and read is in a normal font.
+Three things keep it from falling apart:
+
+- **One grid.** Art is made small and shown at exactly twice its size. A 16 pixel icon is 32 on screen. Nothing is scaled to an odd size or blurred.
+- **One light.** Windows and buttons are bright along the top left and dark along the bottom right, as if they share a lamp.
+- **One job per color.** If something is teal then it belongs to the computer. If it is purple then it belongs to the page.
+
+Corners are stepped. There are no rounded corners and no soft shadows.
+
+## The design system
+
+The colors and fonts are variables at the top of `globals.css`. Use those and not new values.
+
+| Color | Variable | Used for |
+| --- | --- | --- |
+| Dark purple | `--ink` | Text, outlines and labels |
+| Cream | `--paper` | The page inside a window |
+| Lilac | `--lilac` | Window headers |
+| Purple | `--purple` | Headings and the main button |
+| Teal | `--teal` | Title bars, links and anything the computer owns |
+| Warm gray | `--face` | The taskbar and plain buttons |
+| Yellow | `--sun` | Minimize, the featured tab and focus rings on the desktop |
+| Red | `--red` | Close |
+
+| Font | Used for |
+| --- | --- |
+| Wheaton Capitals | The big name and the headings |
+| Jersey 10 | Icon labels, buttons and title bars |
+| IBM Plex Sans | Anything you sit and read |
+| VT323 | The boot screen |
+| Digital-7 | The clock |
+
+The shared parts:
+
+- **`PixelIcon`** draws an icon by name at 32 or 64 pixels.
+- **`PixelGlyph`** draws the tiny arrows and checks inside buttons.
+- **`VintageButton`** is every button. Links that look like buttons borrow its classes.
+- **`PageLayout`** and **`ContentSection`** give every window the same header and headings.
+- **Frames** are small SVG files in `public/images/frames`. CSS stretches the sides and leaves the corners alone.
+
+`globals.css` holds the desktop and `boot.css` holds the boot screen. Tailwind is for small one-off layout bits.
 
 On very big monitors the whole scene is drawn larger so it does not look like a postage stamp.
+
+### Adding an icon
+
+1. Draw it at 32 by 32 and again at 16 by 16, with the dark outline and the colors above.
+2. Save them as `name.png` and `name-16.png` in `public/images/icons`.
+3. Add the name to `IconName` in `PixelIcon.tsx`.
+
+## Adding a window
+
+Say you want one at `/notes`.
+
+1. Write `content/pages/notes.md` with a title and a description at the top.
+2. Add `notes` to `DesktopContent` in `src/types/index.ts` and to `getDesktopContent` in `src/lib/markdown.ts`.
+3. Add it to `getApps` in `WindowContent.tsx`. That gives it a desktop icon and a place in the Start menu.
+4. Add `src/app/notes/page.tsx` with the title and description for search engines.
+5. Add `/notes` to the list in `ConditionalLayout.tsx`. Skip this and the page comes up blank.
+6. Add it to `src/app/sitemap.ts`, and to `AdminDashboard.tsx` if you want to edit it in the browser.
 
 ## Phones
 
@@ -116,6 +180,10 @@ Dragging windows around a phone is no fun so I don't make you. On a small screen
 The stuff inside a window looks at the width of its window and not the width of the screen. Make the Work window skinny on a big monitor and the folders rearrange the same way they do on a phone.
 
 If your device asks for less motion then the clouds stop and the boot screen holds still.
+
+## Keyboards and screen readers
+
+Every icon, menu and window button works from the keyboard and shows a clear focus ring. Escape closes menus and the robot's note. Windows have names, the desktop can't be reached until the boot screen is done, and decorative art is hidden from screen readers.
 
 ## Changing the words
 
@@ -181,9 +249,35 @@ Put these in a file called `.env.local` on your computer. On Vercel they go in t
 
 You can skip all of them if you never open `/admin`. Vercel only picks up a changed setting on the next deploy.
 
+## Being found
+
+Every address has its own title and description in its `page.tsx`. Project pages build theirs from the project file. The rest is small:
+
+- `src/app/sitemap.ts` lists every page and picks up new projects by itself.
+- `src/app/robots.ts` points search engines at the sitemap.
+- `JsonLd.tsx` describes the site and me in the format search engines read. Keep it to things the site already says.
+- `opengraph-image.png` beside a page is the picture people see when they share the link.
+
 ## Counting visits
 
-Vercel Analytics and Google Analytics both count visits on the live site. Google Analytics loads through Google Tag Manager and the container id is in `src/lib/site.ts`. If you copy this project then swap it for your own. `TagManager.tsx` loads it and keeps its cookies off in Europe. The site also sends it `window_open`, `email_click`, `email_copy` and `generate_lead`, and never what anyone typed. The Privacy window in the Start menu tells visitors what gets counted so keep `content/pages/privacy.md` true if this changes.
+Vercel Analytics and Google Analytics both count visits on the live site. Google Analytics stays off while you work with `npm run dev`.
+
+`TagManager.tsx` loads Google Tag Manager, which loads Google Analytics. The container id is in `src/lib/site.ts`. If you copy this project then swap it for your own.
+
+Opening a window is not a page view, so the site sends a few events of its own:
+
+| Event | When it is sent |
+| --- | --- |
+| `window_open` | A window opens. `window_name` says which one |
+| `email_click` | Somebody clicks the email address |
+| `email_copy` | Somebody copies the email address |
+| `generate_lead` | Somebody fills in the contact form and their email app is asked to open |
+
+Nothing anyone types is ever sent. A new event also needs a tag in Tag Manager before it shows up in Google Analytics.
+
+Visitors in the European Economic Area, the UK and Switzerland get no Google cookies, because the site has no cookie banner. The admin pages are never counted by Google.
+
+The Privacy window in the Start menu tells visitors all of this, so keep `content/pages/privacy.md` true if any of it changes.
 
 ## Putting it live
 
@@ -202,7 +296,8 @@ npm run build
 
 ```
 content/               The words
-public/images/         Icons, scenes, clouds and project photos
+public/fonts/          The display and clock fonts
+public/images/         Icons, scenes, clouds, window frames and project photos
 src/
   app/
     layout.tsx         Fonts, page info and the scene script
@@ -218,9 +313,12 @@ src/
     ProjectWindow.tsx  One project
     ImageViewer.tsx    The photo window
     ContactPage.tsx    Email, links, form and the Seattle clock
+    PageLayout.tsx     The header and sections inside a window
     DesktopSky.tsx     Sky, clouds and ground
     DesktopHelper.tsx  The robot with the note
     BootScreen.tsx     The startup screen
+    TagManager.tsx     Google Tag Manager and its cookie rules
+    JsonLd.tsx         Facts for search engines
   lib/
     window-layout.ts   Window sizes, positions and stacking
     scenes.ts          Picks the scenery
