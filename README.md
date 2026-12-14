@@ -125,13 +125,35 @@ If it is raining where you are then it rains on the desktop.
 | Snow | The same, with snow on the hills and roofs |
 | Cold | Frost on the hills and roofs |
 
-It sits on top of the time of day and never changes the sky colors. A small icon opens a window with the temperature. It sits in the top corner, and above the taskbar on a phone. If the lookup fails then none of it shows and you get the plain sky.
+It sits on top of the time of day and never changes the sky colors. A small icon opens a window with the temperature and the place, like Seattle, WA or Bristol, UK. The icon sits in the top corner, and above the taskbar on a phone. It checks again every half hour. If the lookup fails then none of it shows and you get the plain sky.
 
-Want to play with it? Open Controls from the Start menu or the little arrow by the clock. It changes the weather, the time and the scene. Nothing is saved, so a refresh goes back to live. The weather icon always shows the real weather.
+Want to play with it? Open Controls, which is in the next section.
 
 Falling weather is two see-through tiles in `public/images/weather`, a far one and a near one. The CSS slides each by exactly one tile so it loops without a seam.
 
 With `npm run dev` you get the weather in Seattle.
+
+## The small programs
+
+Three windows are programs and not pages. They have no address and nothing in them is saved.
+
+| Program | What it does |
+| --- | --- |
+| Calculator | Plain sums, tips and a scientific mode that draws graphs |
+| Paint | A 48 by 36 pixel canvas with undo |
+| Controls | Changes the weather, the time and the scene |
+
+The little arrow by the clock lists all three. In the Start menu, Calculator and Paint are in the Tools folder and Controls has its own row.
+
+Controls starts on Live, which means your real weather and your own clock. Pick something else and the sky changes behind the window. A refresh goes back to live. The weather icon always shows the real weather, whatever you pick.
+
+To add a setting to Controls:
+
+1. Add it to `Scenery` in `DesktopContext.ts`. Leaving it out means live.
+2. Add a `Control` row in `Controls.tsx`.
+3. Read it from `DesktopContext` in the part it changes. `DesktopSky.tsx` does this for the weather and the time.
+
+To add a program, put it in `tools` at the top of `RetroDesktop.tsx`. That gives it a place in the Tools folder and by the clock.
 
 ## The art direction
 
@@ -199,7 +221,7 @@ Say you want one at `/notes`.
 
 ## Phones
 
-Dragging windows around a phone is no fun so I don't make you. On a small screen a window fills the space above the taskbar and the icons sit in a row along the top.
+Dragging windows around a phone is no fun so I don't make you. On a small screen a window fills the space above the taskbar and the icons sit in a row along the top. Controls stays small so you can watch the sky change above it.
 
 The stuff inside a window looks at the width of its window and not the width of the screen. Make the Work window skinny on a big monitor and the folders rearrange the same way they do on a phone.
 
@@ -207,7 +229,7 @@ If your device asks for less motion then the clouds and the weather stop and the
 
 ## Keyboards and screen readers
 
-Every icon, menu and window button works from the keyboard and shows a clear focus ring. Escape closes menus and the robot's note. Windows have names, the desktop can't be reached until the boot screen is done, and decorative art is hidden from screen readers.
+Every icon, menu and window button works from the keyboard and shows a clear focus ring. Escape closes menus, the robot's note and the weather. Windows have names, the desktop can't be reached until the boot screen is done, and decorative art is hidden from screen readers.
 
 ## Changing the words
 
@@ -342,6 +364,8 @@ src/
     PageLayout.tsx     The header and sections inside a window
     DesktopSky.tsx     Sky, clouds, weather and ground
     WeatherReadout.tsx The weather icon and its window
+    Calculator.tsx     Sums, tips and graphs
+    Paint.tsx          The pixel canvas
     Controls.tsx       Changes the sky from a window
     DesktopHelper.tsx  The robot with the note
     usePopup.ts        Opens and closes the note and the weather
