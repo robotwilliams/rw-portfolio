@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RetroDesktop from "@/components/RetroDesktop";
+import TagManager from "@/components/TagManager";
 import { getDesktopContent } from "@/lib/markdown";
 
 export const metadata: Metadata = {
@@ -7,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default async function NotFound() {
-  return <RetroDesktop content={await getDesktopContent()} isNotFound />;
+  return (
+    <>
+      <RetroDesktop content={await getDesktopContent()} isNotFound />
+      <TagManager />
+    </>
+  );
 }

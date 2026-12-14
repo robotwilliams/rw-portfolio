@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGTMEvent } from "@next/third-parties/google";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import VintageButton from "./VintageButton";
@@ -61,6 +62,7 @@ export default function ContactForm() {
     }
 
     setError(null);
+    sendGTMEvent({ event: "generate_lead" });
     const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
     const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;

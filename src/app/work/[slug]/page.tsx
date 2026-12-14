@@ -19,10 +19,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return {};
 
   const tools = new Intl.ListFormat("en").format(project.technologies);
-  const timeTaken = project.duration ? `It took ${project.duration}, and I` : "I";
   return {
     title: project.title,
-    description: `My work for ${project.client}. ${timeTaken} used ${tools}. Open the folder for the details.`,
+    description: `${project.description} Built by Rob Williams, a Seattle web designer, with ${tools}.`,
   };
 }
 

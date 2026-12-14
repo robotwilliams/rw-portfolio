@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { every } from "@/lib/every";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
@@ -28,6 +29,7 @@ function CopyEmail() {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
       setStatus(COPIED);
+      sendGTMEvent({ event: "email_copy" });
     } catch {
       // Some browsers block copying, so select the address instead
       if (addressRef.current) getSelection()?.selectAllChildren(addressRef.current);

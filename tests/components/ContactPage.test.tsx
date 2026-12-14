@@ -1,12 +1,16 @@
+import { sendGTMEvent } from "@next/third-parties/google";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import ContactPage from "@/components/ContactPage";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
+
+jest.mock("@next/third-parties/google", () => ({ sendGTMEvent: jest.fn() }));
 
 const writeText = jest.fn();
 
 beforeEach(() => {
   jest.useFakeTimers();
   writeText.mockReset();
+  jest.mocked(sendGTMEvent).mockClear();
   Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
 });
 
@@ -28,6 +32,7 @@ describe("contact page", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Copy" })));
 
     expect(writeText).toHaveBeenCalledWith(CONTACT_EMAIL);
+    expect(sendGTMEvent).toHaveBeenCalledWith({ event: "email_copy" });
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
     act(() => jest.advanceTimersByTime(2000));
     expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
@@ -39,6 +44,7 @@ describe("contact page", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Copy" })));
 
     expect(getSelection()?.toString()).toBe(CONTACT_EMAIL);
+    expect(sendGTMEvent).not.toHaveBeenCalled();
   });
 
   it("points at the field that needs fixing", () => {
@@ -50,5 +56,6 @@ describe("contact page", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid email address.");
     expect(screen.getByLabelText("Where can I reply?")).toHaveFocus();
+    expect(sendGTMEvent).not.toHaveBeenCalled();
   });
 });

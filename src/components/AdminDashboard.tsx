@@ -13,6 +13,7 @@ interface AdminDashboardProps {
 export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [pages] = useState([
     { name: "About", slug: "about" },
+    { name: "Services", slug: "services" },
     { name: "Contact", slug: "contact" },
     { name: "Privacy", slug: "privacy" },
   ]);

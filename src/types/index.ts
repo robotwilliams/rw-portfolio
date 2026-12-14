@@ -44,6 +44,7 @@ export interface PageView {
 /** Everything the windows show */
 export interface DesktopContent {
   about: PageView;
+  services: PageView;
   contact: PageView;
   privacy: PageView;
   projects: ProjectView[];

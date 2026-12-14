@@ -16,6 +16,7 @@ describe("page from the server", () => {
     ["/", "Robot Williams"],
     ["/about", "About words"],
     ["/work", "Test Project"],
+    ["/services", "Services words"],
     ["/contact", "Contact words"],
     ["/privacy", "Privacy words"],
     ["/work/test-project", "Project words"],
@@ -25,6 +26,6 @@ describe("page from the server", () => {
 
     expect(page).toContain(words);
     expect(page.match(/<h1/g)).toHaveLength(1);
-    ["/about", "/work", "/contact"].forEach((href) => expect(page).toContain(`href="${href}"`));
+    ["/about", "/work", "/services", "/contact"].forEach((href) => expect(page).toContain(`href="${href}"`));
   });
 });

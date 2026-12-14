@@ -1,38 +1,36 @@
 ---
 title: About
-description: Frontend developer and designer in Seattle.
+description: Web designer and frontend developer in Seattle.
 ---
 
 ## Hello
 
-I'm Rob Williams, a frontend developer and designer in Seattle. Online I go by Robot Williams.
+I'm Rob Williams, a web designer and frontend developer in Seattle. I design websites and write the code behind them, so very little gets lost between the two.
 
-I design websites and I build them. I miss the Windows 98 days, so I made this one look like an old desktop.
+I work with businesses, nonprofits and creative studios, in Seattle and remotely. I'm also fond of old operating systems and pixel art, which is how my portfolio ended up as a desktop.
 
 ## What I Do
 
-I work on the part of a website you see and click on. Sometimes that means a full redesign. Sometimes it's a web app, or a WordPress site the owners can update themselves.
-
-I also help with sites that already exist. If the code has become a mess or the CMS needs looking after, I can do that too.
+My work covers web design, frontend development, and the brand and print design that goes with them. Some projects start from nothing. Others are redesigns, web apps, or existing websites that need to be faster, clearer or easier to maintain. You can read more in [Services](/services).
 
 ## How I Work
 
-I start with the people who will use the site. What did they come for, and how fast can they get to it? The layout and the code come after that.
+I start with the audience and the goal. Structure, design and code follow from there, and I check speed and accessibility along the way.
 
-I try to build things that are easy to change. A site is never really finished, and the next person to open the code might be you.
+I write code that other developers can pick up without a guided tour. I'm comfortable working independently or as part of a team.
 
-I'm happy working on my own or with a team.
+## Skills
 
-## Tools I Use
+I know the fundamentals well, and I keep current with the tools built on top of them.
 
-- **Code**: React, Vue.js, TypeScript, JavaScript, HTML and CSS
-- **Design**: Figma, Sketch and Adobe Creative Suite
-- **CMS**: WordPress, Contentful and Strapi
-- **Behind the scenes**: Git, Node.js and Webpack
+- **Frontend**: HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue.js, Astro, Tailwind CSS and jQuery
+- **CMS and backend**: WordPress, custom CMS development, Shopify, Webflow, Wix, Squarespace, Drupal, Contentful, Sanity, Strapi, PHP, MySQL, Node.js and REST APIs
+- **Quality**: Responsive design, web accessibility, performance, technical SEO and testing
+- **UX and UI design**: Wireframes, prototypes, design systems, Figma and Sketch
+- **Brand and print**: Logos, typography, color, layout, icons, pixel art and Adobe Creative Cloud
+- **Tools**: Git, GitHub, Vite, Webpack, Jest, Vercel and Netlify
 
-Every site I build should load fast, fit on a phone and work for people who use a keyboard or a screen reader.
-
-## Who I've Worked With
+## Selected Clients
 
 - [Evergreen Moving Systems](/work/evergreen-moving-systems), a family-owned moving company
 - [Edgewater Landscapes LLC](/work/brand-design), a landscaping company
@@ -42,6 +40,6 @@ Every site I build should load fast, fit on a phone and work for people who use 
 - [Springboard Collaborative](/work/springboard-collaborative), a nonprofit that helps kids learn to read
 - [U3 Studio](/work/u3-studio), a creative studio
 
-## Need a Website?
+## Work With Me
 
-Or help with the one you have? [Send me a note](/contact) and tell me about it.
+If you have a project in mind, or a website that needs attention, [get in touch](/contact).

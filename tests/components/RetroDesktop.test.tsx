@@ -1,13 +1,18 @@
+import { sendGTMEvent } from "@next/third-parties/google";
 import { fireEvent, render, screen } from "@testing-library/react";
 import RetroDesktop from "@/components/RetroDesktop";
-import { NOTE } from "@/lib/site";
+import { CONTACT_EMAIL, NOTE } from "@/lib/site";
 import { mockContent, mockProject } from "../__mocks__/content";
+
+jest.mock("@next/third-parties/google", () => ({ sendGTMEvent: jest.fn() }));
 
 let mockPath = "/";
 jest.mock("next/navigation", () => ({ usePathname: () => mockPath }));
 
 const projects = [mockProject({ title: "Edgewater Landscapes LLC", featured: true })];
 const content = mockContent({ projects });
+
+beforeEach(() => jest.mocked(sendGTMEvent).mockClear());
 
 describe("desktop", () => {
   it("opens the window for the address", () => {
@@ -26,6 +31,31 @@ describe("desktop", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Close Contact window" }));
     expect(screen.queryByRole("region", { name: "Contact" })).not.toBeInTheDocument();
+  });
+
+  it("counts a window when it opens, not when it comes back to the front", () => {
+    mockPath = "/about";
+    render(<RetroDesktop content={content} />);
+    expect(sendGTMEvent).not.toHaveBeenCalled();
+
+    const icon = screen.getByRole("link", { name: "Services" });
+    fireEvent.click(icon);
+    fireEvent.click(screen.getByRole("button", { name: "Minimize Services window" }));
+    fireEvent.click(icon);
+    expect(jest.mocked(sendGTMEvent).mock.calls).toEqual([
+      [{ event: "window_open", window_name: "Services" }],
+    ]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Close Services window" }));
+    fireEvent.click(icon);
+    expect(sendGTMEvent).toHaveBeenCalledTimes(2);
+  });
+
+  it("counts a click on the email address", () => {
+    mockPath = "/contact";
+    render(<RetroDesktop content={content} />);
+    fireEvent.click(screen.getByRole("link", { name: CONTACT_EMAIL }));
+    expect(sendGTMEvent).toHaveBeenCalledWith({ event: "email_click" });
   });
 
   it("opens a project on top of Work once", () => {

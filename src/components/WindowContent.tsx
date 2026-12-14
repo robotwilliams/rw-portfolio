@@ -1,8 +1,8 @@
-import type { DesktopContent, ProjectView } from "@/types";
+import type { DesktopContent, PageView, ProjectView } from "@/types";
 import ContactPage from "./ContactPage";
 import type { DesktopApp } from "./DesktopContext";
 import PageLayout, { ContentSection, InfoCard } from "./PageLayout";
-import PixelIcon from "./PixelIcon";
+import PixelIcon, { type IconName } from "./PixelIcon";
 import ProjectWindow from "./ProjectWindow";
 
 function WorkPage({ projects }: { projects: ProjectView[] }) {
@@ -50,23 +50,28 @@ function WorkPage({ projects }: { projects: ProjectView[] }) {
 
 export const WORK_PATH = "/work";
 
+// A window that shows one markdown page
+const getPageApp = (id: string, title: string, icon: IconName, page: PageView): DesktopApp => ({
+  id,
+  title,
+  icon,
+  content: (
+    <PageLayout title={page.title} description={page.description} icon={icon}>
+      <div className="prose" dangerouslySetInnerHTML={{ __html: page.html }} />
+    </PageLayout>
+  ),
+});
+
 // The apps with an icon on the desktop
-export const getApps = ({ about, contact, projects }: DesktopContent): DesktopApp[] => [
-  {
-    id: "/about",
-    title: "About",
-    icon: "about",
-    content: (
-      <PageLayout
-        title={about.title}
-        description={about.description}
-        icon="about"
-      >
-        <div className="prose" dangerouslySetInnerHTML={{ __html: about.html }} />
-      </PageLayout>
-    ),
-  },
+export const getApps = ({
+  about,
+  services,
+  contact,
+  projects,
+}: DesktopContent): DesktopApp[] => [
+  getPageApp("/about", "About", "about", about),
   { id: WORK_PATH, title: "Work", icon: "work", content: <WorkPage projects={projects} /> },
+  getPageApp("/services", "Services", "services", services),
   {
     id: "/contact",
     title: "Contact",
@@ -84,16 +89,8 @@ export const getApps = ({ about, contact, projects }: DesktopContent): DesktopAp
 ];
 
 // Opens from the Start menu only
-export const getPrivacyApp = ({ privacy }: DesktopContent): DesktopApp => ({
-  id: "/privacy",
-  title: "Privacy",
-  icon: "start",
-  content: (
-    <PageLayout title={privacy.title} description={privacy.description} icon="start">
-      <div className="prose" dangerouslySetInnerHTML={{ __html: privacy.html }} />
-    </PageLayout>
-  ),
-});
+export const getPrivacyApp = ({ privacy }: DesktopContent) =>
+  getPageApp("/privacy", "Privacy", "start", privacy);
 
 export const getProjectApps = ({ projects }: DesktopContent): DesktopApp[] =>
   projects.map((project) => ({

@@ -26,11 +26,11 @@ const terminalFont = VT323({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Robot Williams | Frontend Developer in Seattle",
+    default: "Rob Williams | Web Designer and Developer in Seattle",
     template: "%s | Robot Williams",
   },
   description:
-    "I'm Rob Williams, a frontend developer in Seattle. My portfolio works like an old desktop computer, so click around and open a few windows.",
+    "I'm Rob Williams, also known as Robot Williams. I design and build websites in Seattle and work remotely. My portfolio works like an old desktop computer.",
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: "Robot Williams", url: "./" },
   twitter: { card: "summary_large_image" },

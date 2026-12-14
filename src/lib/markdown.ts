@@ -99,6 +99,7 @@ export async function markdownToHtml(markdown: string, headingShift = 0): Promis
 export async function getDesktopContent(): Promise<DesktopContent> {
   return {
     about: await getPage("about"),
+    services: await getPage("services"),
     contact: await getPage("contact"),
     privacy: await getPage("privacy"),
     projects: await Promise.all(

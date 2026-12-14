@@ -129,7 +129,7 @@ describe("Desktop Workflow", () => {
   });
 
   describe("Navigation and Content", () => {
-    it.each(["About", "Work", "Contact"])("opens the %s window", (title) => {
+    it.each(["About", "Work", "Services", "Contact"])("opens the %s window", (title) => {
       render(<RetroDesktop content={mockContent()} />);
       fireEvent.click(screen.getByText(title));
 

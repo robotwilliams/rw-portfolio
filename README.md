@@ -2,7 +2,7 @@
 
 This is my portfolio. It lives at [robotwilliams.com](https://robotwilliams.com) and it pretends to be a computer.
 
-Most portfolios are a white page with a grid on it. I missed the Windows 98 days so I built a desktop instead. You get a boot screen and icons and a Start menu. My work sits in folders and you open them the same way you opened folders back then.
+Most portfolios are a white page with a grid on it. I like old operating systems and pixel art so I built a desktop instead. You get a boot screen and icons and a Start menu. My work sits in folders and you open them the same way you opened folders back then.
 
 The joke only works if it behaves like a real desktop. So the windows drag and resize and stack. The clock tells the right time. The sky outside goes dark at night.
 
@@ -44,7 +44,7 @@ After that you are on a desktop. Opening another window does not load a new page
 
 Next.js wants every address to have its own page. I want every address to show the same desktop. `ConditionalLayout.tsx` sorts that out. If the address belongs to the portfolio it ignores the page and shows `RetroDesktop`. Anything else like `/admin` gets its normal page.
 
-It has one catch. What the pages in `src/app/about`, `src/app/work` and `src/app/contact` draw never reaches the screen. They are there so the address exists and so search engines get a title. If you want to change what a window says then go to the markdown or `src/components/WindowContent.tsx`.
+It has one catch. What the pages in `src/app/about`, `src/app/work`, `src/app/services` and `src/app/contact` draw never reaches the screen. They are there so the address exists and so search engines get a title. If you want to change what a window says then go to the markdown or `src/components/WindowContent.tsx`.
 
 ## Windows
 
@@ -123,7 +123,7 @@ Most of it is in `content`. The top of each page file has the heading and intro 
 
 ```
 content/
-  pages/       about.md, contact.md and privacy.md
+  pages/       about.md, services.md, contact.md and privacy.md
   portfolio/   one file for each project
 ```
 
@@ -158,7 +158,7 @@ The email address, social links and the rest of the note are in `src/lib/site.ts
 
 ### Editing from the browser
 
-Go to `/admin` and log in. You can edit the About, Contact and Privacy pages and any project that already exists. New projects start as a file.
+Go to `/admin` and log in. You can edit the About, Services, Contact and Privacy pages and any project that already exists. New projects start as a file.
 
 Saving does one of two things:
 
@@ -183,7 +183,7 @@ You can skip all of them if you never open `/admin`. Vercel only picks up a chan
 
 ## Counting visits
 
-Vercel Analytics and Google Analytics both count visits on the live site. Google Analytics loads through Google Tag Manager and the container id is in `src/lib/site.ts`. If you copy this project then swap it for your own. The Privacy window in the Start menu tells visitors what gets counted so keep `content/pages/privacy.md` true if this changes.
+Vercel Analytics and Google Analytics both count visits on the live site. Google Analytics loads through Google Tag Manager and the container id is in `src/lib/site.ts`. If you copy this project then swap it for your own. `TagManager.tsx` loads it and keeps its cookies off in Europe. The site also sends it `window_open`, `email_click`, `email_copy` and `generate_lead`, and never what anyone typed. The Privacy window in the Start menu tells visitors what gets counted so keep `content/pages/privacy.md` true if this changes.
 
 ## Putting it live
 
@@ -214,7 +214,7 @@ src/
   components/
     RetroDesktop.tsx   Icons, window list, Start menu and taskbar
     RetroWindow.tsx    One window frame
-    WindowContent.tsx  About, Work and Contact
+    WindowContent.tsx  About, Work, Services and Contact
     ProjectWindow.tsx  One project
     ImageViewer.tsx    The photo window
     ContactPage.tsx    Email, links, form and the Seattle clock

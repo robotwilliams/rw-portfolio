@@ -3,6 +3,7 @@ import Image from "next/image";
 export type IconName =
   | "about"
   | "work"
+  | "services"
   | "contact"
   | "folder"
   | "folder-open"

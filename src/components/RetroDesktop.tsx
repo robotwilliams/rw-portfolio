@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGTMEvent } from "@next/third-parties/google";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -111,10 +112,21 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
   const toggleMenu = (menu: "start" | "tray") =>
     setOpenMenu((prev) => (prev === menu ? null : menu));
 
+  // Counts each newly opened window. The first ones came with the page view.
+  const countedIds = useRef(windows.map(({ id }) => id));
+  useEffect(() => {
+    windows
+      .filter(({ id }) => !countedIds.current.includes(id))
+      .forEach(({ title }) => sendGTMEvent({ event: "window_open", window_name: title }));
+    countedIds.current = windows.map(({ id }) => id);
+  }, [windows]);
+
   // Links between pages open a window instead of reloading the desktop
   const handleLinkClick = (e: React.MouseEvent) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     const href = (e.target as Element).closest("a")?.getAttribute("href");
+    if (href?.startsWith("mailto:")) sendGTMEvent({ event: "email_click" });
+
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     const app = linkedApps.find(({ id }) => id === href);
     if (!app) return;
 

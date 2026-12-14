@@ -1,11 +1,10 @@
 "use client";
 
-import { GoogleTagManager } from "@next/third-parties/google";
 import { usePathname } from "next/navigation";
-import { GOOGLE_TAG_MANAGER_ID } from "@/lib/site";
 import type { DesktopContent } from "@/types";
 import PageLoadWrapper from "./PageLoadWrapper";
 import RetroDesktop from "./RetroDesktop";
+import TagManager from "./TagManager";
 
 /**
  * Conditional Layout Wrapper
@@ -26,6 +25,7 @@ export default function ConditionalLayout({
     "/",
     "/about",
     "/work",
+    "/services",
     "/contact",
     "/privacy",
     ...content.projects.map(({ slug }) => `/work/${slug}`),
@@ -39,9 +39,7 @@ export default function ConditionalLayout({
     <PageLoadWrapper>
       {children}
       <RetroDesktop content={content} />
-      {process.env.NODE_ENV === "production" && (
-        <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
-      )}
+      <TagManager />
     </PageLoadWrapper>
   );
 }
