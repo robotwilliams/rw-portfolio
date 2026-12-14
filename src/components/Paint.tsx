@@ -12,17 +12,17 @@ import {
 } from "@/lib/paint";
 import VintageButton from "./VintageButton";
 
-const PAPER = "#fdfaf3";
+const WHITE = "#ffffff";
 
 const colors = [
-  { name: "Ink", hex: "#241a40" },
-  { name: "Paper", hex: PAPER },
-  { name: "Teal", hex: "#0f7377" },
-  { name: "Purple", hex: "#5b2bb5" },
-  { name: "Sun", hex: "#ffcf3f" },
-  { name: "Red", hex: "#c22f49" },
-  { name: "White", hex: "#ffffff" },
-  { name: "Sky", hex: "#4fa9e8" },
+  { name: "Black", hex: "#000000" },
+  { name: "White", hex: WHITE },
+  { name: "Red", hex: "#ff0000" },
+  { name: "Orange", hex: "#ff8000" },
+  { name: "Yellow", hex: "#ffff00" },
+  { name: "Green", hex: "#008000" },
+  { name: "Blue", hex: "#0000ff" },
+  { name: "Purple", hex: "#800080" },
 ] as const;
 
 type Tool = "pencil" | "eraser" | "fill";
@@ -35,11 +35,16 @@ const toolLabels: Record<Tool, string> = {
   fill: "Fill",
 };
 
+// Can land outside the canvas when a stroke runs off the edge
 function cellFromPointer(canvas: HTMLCanvasElement, event: React.PointerEvent<HTMLCanvasElement>) {
   const rect = canvas.getBoundingClientRect();
   const x = Math.floor(((event.clientX - rect.left) / rect.width) * PAINT_COLUMNS);
   const y = Math.floor(((event.clientY - rect.top) / rect.height) * PAINT_ROWS);
 
+  return { x, y };
+}
+
+function clampCell(x: number, y: number) {
   return {
     x: Math.min(PAINT_COLUMNS - 1, Math.max(0, x)),
     y: Math.min(PAINT_ROWS - 1, Math.max(0, y)),
@@ -54,10 +59,9 @@ export default function Paint() {
   const [tool, setTool] = useState<Tool>("pencil");
   const [color, setColor] = useState<string>(colors[0].hex);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
-  const [canvasFocused, setCanvasFocused] = useState(false);
   const [canUndo, setCanUndo] = useState(false);
 
-  const cursorColor = tool === "eraser" ? PAPER : color;
+  const cursorColor = tool === "eraser" ? WHITE : color;
 
   function drawingContext(canvas: HTMLCanvasElement) {
     try {
@@ -90,12 +94,12 @@ export default function Paint() {
     setCanUndo(true);
   }
 
-  function fillPaper() {
+  function fillWhite() {
     const pair = context();
 
     if (!pair) return;
 
-    pair.ctx.fillStyle = PAPER;
+    pair.ctx.fillStyle = WHITE;
     pair.ctx.fillRect(0, 0, PAINT_COLUMNS, PAINT_ROWS);
   }
 
@@ -106,7 +110,7 @@ export default function Paint() {
     if (!canvas || !ctx) return;
 
     ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = PAPER;
+    ctx.fillStyle = WHITE;
     ctx.fillRect(0, 0, PAINT_COLUMNS, PAINT_ROWS);
   }, []);
 
@@ -125,7 +129,7 @@ export default function Paint() {
   }
 
   function paintAt(x: number, y: number, from: [number, number] | null) {
-    const rgba = tool === "eraser" ? hexToRgba(PAPER) : hexToRgba(color);
+    const rgba = tool === "eraser" ? hexToRgba(WHITE) : hexToRgba(color);
 
     if (tool === "fill") {
       const pair = context();
@@ -156,7 +160,7 @@ export default function Paint() {
 
   function clear() {
     remember();
-    fillPaper();
+    fillWhite();
   }
 
   return (
@@ -167,7 +171,7 @@ export default function Paint() {
             key={name}
             type="button"
             variant="face"
-            className="paint-tool"
+            className="paint-tool p-0"
             aria-label={toolLabels[name]}
             aria-pressed={tool === name}
             onClick={() => setTool(name)}
@@ -186,10 +190,8 @@ export default function Paint() {
             height={PAINT_ROWS}
             aria-label="Pixel canvas"
             tabIndex={0}
-            onFocus={() => setCanvasFocused(true)}
-            onBlur={() => setCanvasFocused(false)}
             onPointerDown={(event) => {
-              if (event.button !== 0) return;
+              if (event.button !== 0 || !event.isPrimary) return;
 
               const point = cellFromPointer(event.currentTarget, event);
 
@@ -197,20 +199,20 @@ export default function Paint() {
               remember();
               drawingRef.current = tool !== "fill";
               lastRef.current = [point.x, point.y];
-              setCursor(point);
+              setCursor(clampCell(point.x, point.y));
               paintAt(point.x, point.y, null);
             }}
             onPointerMove={(event) => {
-              if (!drawingRef.current || tool === "fill") return;
+              if (!drawingRef.current || !event.isPrimary) return;
 
               const point = cellFromPointer(event.currentTarget, event);
 
               paintAt(point.x, point.y, lastRef.current);
               lastRef.current = [point.x, point.y];
-              setCursor(point);
+              setCursor(clampCell(point.x, point.y));
             }}
             onPointerUp={(event) => {
-              if (event.button !== 0) return;
+              if (!event.isPrimary) return;
 
               drawingRef.current = false;
               lastRef.current = null;
@@ -233,10 +235,7 @@ export default function Paint() {
 
               if (step) {
                 event.preventDefault();
-                setCursor((current) => ({
-                  x: Math.min(PAINT_COLUMNS - 1, Math.max(0, current.x + step[0])),
-                  y: Math.min(PAINT_ROWS - 1, Math.max(0, current.y + step[1])),
-                }));
+                setCursor((current) => clampCell(current.x + step[0], current.y + step[1]));
                 return;
               }
 
@@ -249,16 +248,14 @@ export default function Paint() {
               paintAt(cursor.x, cursor.y, null);
             }}
           />
-          {canvasFocused && (
-            <span
-              className="paint-cursor"
-              style={{
-                left: `${(cursor.x / PAINT_COLUMNS) * 100}%`,
-                top: `${(cursor.y / PAINT_ROWS) * 100}%`,
-                background: cursorColor,
-              }}
-            />
-          )}
+          <span
+            className="paint-cursor"
+            style={{
+              left: `${(cursor.x / PAINT_COLUMNS) * 100}%`,
+              top: `${(cursor.y / PAINT_ROWS) * 100}%`,
+              background: cursorColor,
+            }}
+          />
         </div>
       </div>
 

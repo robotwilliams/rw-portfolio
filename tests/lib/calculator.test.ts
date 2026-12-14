@@ -124,4 +124,39 @@ describe("calculator", () => {
     expect(enter("*4=", squared).display).toBe("8");
     expect(inputEquals(squared).display).toBe("2");
   });
+
+  it("fits long decimals beside a big whole number", () => {
+    expect(enter("1000/3=").display).toBe("333.3333333");
+    expect(enter("10000000/3=").display).toBe("3333333.333");
+    expect(enter("9999999999+0.6=").display).toBe("nope");
+  });
+
+  it("keeps the exact number behind a rounded display", () => {
+    expect(enter("1/3=*3=").display).toBe("1");
+    expect(inputScience(inputScience(enter("2"), "sqrt"), "square").display).toBe("2");
+    expect(inputScience(enter("0.3-0.1-0.2="), "sqrt").display).toBe("0");
+  });
+
+  it("starts a new number after percent or equals", () => {
+    expect(enter("50%3").display).toBe("3");
+    expect(enter("5=3").display).toBe("3");
+  });
+
+  it("uses a sign changed right after an operator", () => {
+    expect(enter("5+s=").display).toBe("0");
+    expect(enter("5+s3=").display).toBe("8");
+  });
+
+  it("drops the sign when only a zero is left", () => {
+    expect(enter("0.s<5").display).toBe("5");
+  });
+
+  it("has no tangent at a quarter turn, however many turns in", () => {
+    for (const angle of ["90", "270", "450", "9999999990"]) {
+      expect(inputScience(enter(angle), "tan").display).toBe("nope");
+    }
+
+    expect(inputScience(enter("180"), "sin").display).toBe("0");
+    expect(inputScience(enter("3600000030"), "sin").display).toBe("0.5");
+  });
 });

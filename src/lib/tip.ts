@@ -5,6 +5,8 @@ export type TipState = {
   bill: number | null;
   typing: "bill" | "rate";
   tip: string | null;
+  /** The next digit starts a new bill. */
+  fresh: boolean;
 };
 
 const MAX_DIGITS = 8;
@@ -14,6 +16,7 @@ export const initialTip: TipState = {
   bill: null,
   typing: "bill",
   tip: null,
+  fresh: true,
 };
 
 function money(value: number): string {
@@ -29,23 +32,25 @@ function money(value: number): string {
 function finish(bill: number, rate: number): TipState {
   if (bill < 0 || rate < 0) return { ...initialTip, display: "nope" };
 
-  const tip = money(Math.round(bill * rate) / 100);
+  // Whole cents, so a half cent always rounds up
+  const cents = Math.round(bill * 100);
+  const tip = money(Math.round((cents * rate) / 100) / 100);
 
   if (tip === "nope") return { ...initialTip, display: "nope" };
 
-  const display = money(bill + Number(tip));
+  const display = money(cents / 100 + Number(tip));
 
   if (display === "nope") return { ...initialTip, display: "nope" };
 
-  return { display, bill, typing: "bill", tip };
+  return { display, bill, typing: "bill", tip, fresh: true };
 }
 
-function freshBill(digit: string): TipState {
-  return { display: digit, bill: null, typing: "bill", tip: null };
+function newBill(display: string): TipState {
+  return { ...initialTip, display, fresh: false };
 }
 
 export function tipDigit(state: TipState, digit: string): TipState {
-  if (state.display === "nope" || state.tip !== null) return freshBill(digit);
+  if (state.fresh) return newBill(digit);
   if (state.display === "0") return { ...state, display: digit };
 
   const digits = state.display.replace("-", "").replace(".", "");
@@ -56,10 +61,7 @@ export function tipDigit(state: TipState, digit: string): TipState {
 }
 
 export function tipDot(state: TipState): TipState {
-  if (state.display === "nope" || state.tip !== null) {
-    return { display: "0.", bill: null, typing: state.tip ? "bill" : state.typing, tip: null };
-  }
-
+  if (state.fresh) return newBill("0.");
   if (state.display.includes(".")) return state;
 
   return { ...state, display: `${state.display}.` };
@@ -70,9 +72,7 @@ export function tipBackspace(state: TipState): TipState {
 
   const next = state.display.slice(0, -1);
 
-  if (next === "" || next === "-") return { ...state, display: "0" };
-
-  return { ...state, display: next };
+  return { ...state, display: /^-?0?$/.test(next) ? "0" : next, fresh: false };
 }
 
 export function tipSign(state: TipState): TipState {
@@ -99,7 +99,7 @@ export function tipRate(state: TipState): TipState {
 
   if (!Number.isFinite(bill)) return state;
 
-  return { display: "0", bill, typing: "rate", tip: null };
+  return { display: "0", bill, typing: "rate", tip: null, fresh: false };
 }
 
 export function tipEquals(state: TipState): TipState {

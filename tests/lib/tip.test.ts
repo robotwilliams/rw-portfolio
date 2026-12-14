@@ -56,10 +56,22 @@ describe("tip", () => {
     expect(again).toMatchObject({ display: "46.00", tip: "6.00" });
   });
 
+  it("starts a new bill after a number carried over from the calculator", () => {
+    const carried = { ...initialTip, display: "0.96279129" };
+
+    expect(bill("40", carried).display).toBe("40");
+    expect(tipPreset(carried, 20)).toMatchObject({ display: "1.15", tip: "0.19" });
+  });
+
   it("says nope for a negative bill", () => {
     const paid = tipPreset({ ...bill("5"), display: "-5" }, 20);
 
     expect(paid.display).toBe("nope");
     expect(tipStatus(paid)).toBe("That will not work.");
+  });
+
+  it("rounds a half cent up at any typed rate", () => {
+    expect(tipEquals(bill("15", tipRate(bill("4.10"))))).toMatchObject({ display: "4.72", tip: "0.62" });
+    expect(tipEquals(bill("25", tipRate(bill("0.58"))))).toMatchObject({ display: "0.73", tip: "0.15" });
   });
 });

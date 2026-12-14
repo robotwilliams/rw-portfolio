@@ -83,6 +83,8 @@ const modes: Array<{ id: Mode; label: string; name: string }> = [
   { id: "sci", label: "Sci", name: "Scientific calculator" },
 ];
 
+const degreePlots: PlotKind[] = ["sin", "cos", "tan"];
+
 function isPlotKind(name: Science): name is PlotKind {
   return name !== "pi";
 }
@@ -123,7 +125,7 @@ function tipFromDisplay(display: string): TipState {
 function plainFromTip(tip: TipState): CalculatorState {
   if (tip.display === "nope") return { ...initialCalculator, display: "nope" };
 
-  return { ...initialCalculator, display: tip.display };
+  return { ...initialCalculator, display: tip.display, value: Number(tip.display) };
 }
 
 function drawPlot(canvas: HTMLCanvasElement, kind: PlotKind) {
@@ -238,12 +240,20 @@ export default function Calculator() {
       ? tipStatus(tip)
       : mode === "sci"
         ? plot
-          ? `${plotLabel(plot)} · Deg`
+          ? `${plotLabel(plot)}${degreePlots.includes(plot) ? " · Deg" : ""}`
           : "Degrees."
         : null;
 
   return (
-    <div className={`calculator${mode === "sci" ? " is-sci" : ""}`} ref={rootRef}>
+    <div
+      className={`calculator${mode === "sci" ? " is-sci" : ""}`}
+      ref={rootRef}
+      onMouseDown={(event) => {
+        // Focus stays on the window, so Enter means equals and not the last key clicked
+        event.preventDefault();
+        event.currentTarget.closest<HTMLElement>(".desktop-window")?.focus({ preventScroll: true });
+      }}
+    >
       <div className="calculator-modes" role="group" aria-label="Mode">
         {modes.map((item) => (
           <VintageButton
@@ -332,7 +342,7 @@ export default function Calculator() {
                 key={key.id}
                 type="button"
                 variant={"op" in key || key.id === "equals" ? "teal" : "face"}
-                className={key.id === "0" ? "calculator-zero" : undefined}
+                className={key.id === "0" ? "calculator-wide" : undefined}
                 aria-label={key.name}
                 onClick={() => {
                   if ("action" in key && key.action === "clear") setPlot(null);
@@ -350,14 +360,20 @@ export default function Calculator() {
 
 function TipKeys({ tip, onChange }: { tip: TipState; onChange: (next: TipState) => void }) {
   const rows: Array<Array<string | number>> = [
-    ["7", "8", "9", 15],
-    ["4", "5", "6", 18],
-    ["1", "2", "3", 20],
+    ["7", "8", "9", 18],
+    ["4", "5", "6", 20],
+    ["1", "2", "3", 22],
   ];
 
   return (
     <>
-      <VintageButton type="button" variant="face" aria-label="Clear" onClick={() => onChange(initialTip)}>
+      <VintageButton
+        type="button"
+        variant="face"
+        className="calculator-wide"
+        aria-label="Clear"
+        onClick={() => onChange(initialTip)}
+      >
         C
       </VintageButton>
       <VintageButton type="button" variant="face" aria-label="Plus or minus" onClick={() => onChange(tipSign(tip))}>
@@ -373,7 +389,6 @@ function TipKeys({ tip, onChange }: { tip: TipState; onChange: (next: TipState) 
       >
         Rate
       </VintageButton>
-      <RateButton rate={10} onChange={onChange} tip={tip} />
       {rows.map((row) =>
         row.map((cell) =>
           typeof cell === "number" ? (
@@ -394,7 +409,7 @@ function TipKeys({ tip, onChange }: { tip: TipState; onChange: (next: TipState) 
       <VintageButton
         type="button"
         variant="face"
-        className="calculator-zero"
+        className="calculator-wide"
         aria-label="0"
         onClick={() => onChange(tipDigit(tip, "0"))}
       >
