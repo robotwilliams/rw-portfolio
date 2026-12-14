@@ -188,18 +188,20 @@ export default function Paint() {
             className="paint-canvas"
             width={PAINT_COLUMNS}
             height={PAINT_ROWS}
+            role="application"
             aria-label="Pixel canvas"
             tabIndex={0}
             onPointerDown={(event) => {
               if (event.button !== 0 || !event.isPrimary) return;
 
-              const point = cellFromPointer(event.currentTarget, event);
+              const { x, y } = cellFromPointer(event.currentTarget, event);
+              const point = clampCell(x, y);
 
               event.currentTarget.setPointerCapture(event.pointerId);
               remember();
               drawingRef.current = tool !== "fill";
               lastRef.current = [point.x, point.y];
-              setCursor(clampCell(point.x, point.y));
+              setCursor(point);
               paintAt(point.x, point.y, null);
             }}
             onPointerMove={(event) => {

@@ -278,6 +278,7 @@ export default function Calculator() {
                 className="calculator-plot"
                 width={GRAPH_COLUMNS}
                 height={GRAPH_ROWS}
+                role="img"
                 aria-label={plotLabel(plot)}
               />
             ) : (

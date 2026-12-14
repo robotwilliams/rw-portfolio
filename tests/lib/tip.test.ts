@@ -73,5 +73,7 @@ describe("tip", () => {
   it("rounds a half cent up at any typed rate", () => {
     expect(tipEquals(bill("15", tipRate(bill("4.10"))))).toMatchObject({ display: "4.72", tip: "0.62" });
     expect(tipEquals(bill("25", tipRate(bill("0.58"))))).toMatchObject({ display: "0.73", tip: "0.15" });
+    expect(tipEquals(bill("4.35", tipRate(bill("30"))))).toMatchObject({ display: "31.31", tip: "1.31" });
+    expect(tipEquals(bill("33.3", tipRate(bill("15"))))).toMatchObject({ display: "20.00", tip: "5.00" });
   });
 });

@@ -32,9 +32,9 @@ function money(value: number): string {
 function finish(bill: number, rate: number): TipState {
   if (bill < 0 || rate < 0) return { ...initialTip, display: "nope" };
 
-  // Whole cents, so a half cent always rounds up
+  // Whole cents, with a tiny nudge so an exact half cent always rounds up
   const cents = Math.round(bill * 100);
-  const tip = money(Math.round((cents * rate) / 100) / 100);
+  const tip = money(Math.round((cents * rate) / 100 + 1e-6) / 100);
 
   if (tip === "nope") return { ...initialTip, display: "nope" };
 

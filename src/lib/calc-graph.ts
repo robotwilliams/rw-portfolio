@@ -60,7 +60,9 @@ export function plotCells(kind: PlotKind): boolean[] {
   let last = NaN;
 
   for (let column = 0; column < GRAPH_COLUMNS; column += 1) {
-    const y = scienceValue(kind, xMin + ((xMax - xMin) * column) / (GRAPH_COLUMNS - 1));
+    const value = scienceValue(kind, xMin + ((xMax - xMin) * column) / (GRAPH_COLUMNS - 1));
+    // Log drops forever at 0, so it leaves through the bottom edge
+    const y = value === -Infinity ? yMin : value;
 
     if (inView(y)) mark(column, toRow(y));
 

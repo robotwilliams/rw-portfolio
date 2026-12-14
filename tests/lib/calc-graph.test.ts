@@ -36,6 +36,12 @@ describe("calc graph", () => {
     expect(curve("log", 88, 8)).toBe(true);
   });
 
+  it("drops the log curve into the axis at zero", () => {
+    // log 0.0625 = -1.2, the last point before the curve shares the axis column
+    expect(curve("log", 9, 42)).toBe(true);
+    expect(curve("log", 9, 47)).toBe(false);
+  });
+
   it("runs steep curves to the edge without joining across a break", () => {
     const rowsInColumn = (column: number) =>
       Array.from({ length: GRAPH_ROWS }, (_, row) => curve("tan", column, row)).filter(Boolean).length;

@@ -2510,6 +2510,7 @@
   }
 
   .paint-stage {
+    --focus: var(--sun);
     background: repeating-conic-gradient(#2c2150 0 25%, var(--ink) 0 50%) 0 0 / 16px 16px;
   }
 
@@ -2891,7 +2892,7 @@
     }
 
     .calculator-plot-frame {
-      height: 56px;
+      height: 57px;
       min-height: 36px;
       max-height: 72px;
       padding: 4px;
