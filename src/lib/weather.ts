@@ -17,6 +17,8 @@ export interface Weather {
   kind: WeatherKind;
   /** Ready to show, like 47°F. */
   temperature: string;
+  /** The nearest city, like Seattle, WA. Empty when it is not known. */
+  place: string;
 }
 
 // Turns a WMO weather code into one of the kinds the desktop can draw
@@ -29,6 +31,16 @@ export function getWeatherKind(code: number, celsius: number, isDay = true): Wea
   if (celsius <= 0) return "cold";
   if (code >= 2) return "cloudy";
   return isDay ? "sunny" : "clear";
+}
+
+const countryNames = new Intl.DisplayNames("en", { type: "region", style: "short" });
+
+// Seattle, WA in the US and Bristol, UK elsewhere
+export function formatPlace(city: string | null, region: string | null, country: string | null) {
+  if (!city) return "";
+
+  const area = country === "US" ? region : country && countryNames.of(country);
+  return area ? `${city}, ${area}` : city;
 }
 
 export function formatTemperature(celsius: number, country: string | null) {

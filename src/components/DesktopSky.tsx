@@ -180,7 +180,7 @@ export default function DesktopSky({ children }: { children?: ReactNode }) {
       {/* Always the real weather, whatever the Controls window picked */}
       {weather && (
         <WeatherReadout
-          temperature={weather.temperature}
+          {...weather}
           kind={weather.kind === "sunny" && clockTime === "night" ? "clear" : weather.kind}
         />
       )}

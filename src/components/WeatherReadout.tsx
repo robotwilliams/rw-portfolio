@@ -4,7 +4,7 @@ import usePopup from "./usePopup";
 import WindowTitlebar from "./WindowTitlebar";
 
 // A small icon on the desktop that opens the weather where the visitor is
-export default function WeatherReadout({ kind, temperature }: Weather) {
+export default function WeatherReadout({ kind, temperature, place }: Weather) {
   const { isOpen, close, popupProps, buttonProps } = usePopup();
   const icon = `weather-${kind}` as const;
 
@@ -21,6 +21,7 @@ export default function WeatherReadout({ kind, temperature }: Weather) {
               {temperature} <span>{WEATHER_LABELS[kind]}</span>
             </p>
             <p>Weather in your area</p>
+            {place && <p className="weather-place">{place}</p>}
           </div>
         </aside>
       )}

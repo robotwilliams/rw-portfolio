@@ -1,4 +1,4 @@
-import { formatTemperature, getWeatherKind } from "@/lib/weather";
+import { formatPlace, formatTemperature, getWeatherKind } from "@/lib/weather";
 
 describe("weather", () => {
   it.each([
@@ -26,6 +26,14 @@ describe("weather", () => {
   it("is clear, not sunny, after dark", () => {
     expect(getWeatherKind(0, 10, false)).toBe("clear");
     expect(getWeatherKind(61, 10, false)).toBe("rain");
+  });
+
+  it("names the state in the US and the country elsewhere", () => {
+    expect(formatPlace("Seattle", "WA", "US")).toBe("Seattle, WA");
+    expect(formatPlace("Bristol", "ENG", "GB")).toBe("Bristol, UK");
+    expect(formatPlace("Toronto", "ON", "CA")).toBe("Toronto, Canada");
+    expect(formatPlace("Seattle", null, "US")).toBe("Seattle");
+    expect(formatPlace(null, "WA", "US")).toBe("");
   });
 
   it("shows Fahrenheit in the US and Celsius elsewhere", () => {

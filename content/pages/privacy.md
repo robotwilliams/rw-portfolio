@@ -21,7 +21,7 @@ The form opens your own email app with your message filled in. Nothing is sent u
 
 ## The weather
 
-The desktop shows the weather near you. My web host works out your rough location from your internet address. The site rounds it to about 10 km and asks [Open-Meteo](https://open-meteo.com/) for the weather there. Open-Meteo doesn't get your internet address, and this site doesn't keep your location.
+The desktop shows the weather near you and the name of the nearest city. My web host works out your rough location from your internet address. The site rounds it to about 10 km and asks [Open-Meteo](https://open-meteo.com/) for the weather there. Open-Meteo doesn't get your internet address, and this site doesn't keep your location.
 
 ## Your browser
 

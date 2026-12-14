@@ -334,6 +334,7 @@ src/
   components/
     RetroDesktop.tsx   Icons, window list, Start menu and taskbar
     RetroWindow.tsx    One window frame
+    MenuFolder.tsx     The Tools folder in the Start menu
     WindowContent.tsx  About, Work, Services and Contact
     ProjectWindow.tsx  One project
     ImageViewer.tsx    The photo window

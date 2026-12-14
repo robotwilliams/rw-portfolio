@@ -18,6 +18,7 @@ import SystemClock from "./SystemClock";
 import Calculator from "./Calculator";
 import Controls from "./Controls";
 import Paint from "./Paint";
+import MenuFolder from "./MenuFolder";
 import { vintageButtonClass } from "./VintageButton";
 import { getApps, getPrivacyApp, getProjectApps, WORK_PATH } from "./WindowContent";
 
@@ -34,7 +35,7 @@ const notFoundDialog: DesktopApp = {
   isDialog: true,
 };
 
-const trayApps: DesktopApp[] = [
+const tools: DesktopApp[] = [
   {
     id: "calculator",
     title: "Calculator",
@@ -49,14 +50,15 @@ const trayApps: DesktopApp[] = [
     size: { width: 640, height: 560 },
     content: <Paint />,
   },
-  {
-    id: "controls",
-    title: "Controls",
-    icon: "controls",
-    size: { width: 320, height: 328 },
-    content: <Controls />,
-  },
 ];
+
+const controls: DesktopApp = {
+  id: "controls",
+  title: "Controls",
+  icon: "controls",
+  size: { width: 320, height: 328 },
+  content: <Controls />,
+};
 
 const subscribe = () => () => {};
 
@@ -69,10 +71,10 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
   const pathname = usePathname();
 
   const apps = getApps(content);
-  const startMenuApps = [...apps, ...trayApps, getPrivacyApp(content)];
+  const privacy = getPrivacyApp(content);
 
   // Every app with an address of its own
-  const linkedApps = [...startMenuApps, ...getProjectApps(content)];
+  const linkedApps = [...apps, privacy, ...getProjectApps(content)];
 
   // The window's own heading leads on every page but the first
   const Wordmark = pathname === "/" ? "h1" : "div";
@@ -173,6 +175,21 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
     };
   }, [openMenu]);
 
+  const menuItem = (app: DesktopApp) => (
+    <button
+      key={app.id}
+      type="button"
+      className="os-menu-item"
+      onClick={() => {
+        openWindow(app);
+        setOpenMenu(null);
+      }}
+    >
+      <PixelIcon name={app.icon} />
+      <span>{app.title}</span>
+    </button>
+  );
+
   return (
     <DesktopContext.Provider value={desktop}>
       <div
@@ -267,20 +284,9 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
                 />
               </div>
               <div className="os-menu-items">
-                {startMenuApps.map((app) => (
-                  <button
-                    key={app.id}
-                    type="button"
-                    className="os-menu-item"
-                    onClick={() => {
-                      openWindow(app);
-                      setOpenMenu(null);
-                    }}
-                  >
-                    <PixelIcon name={app.icon} />
-                    <span>{app.title}</span>
-                  </button>
-                ))}
+                {apps.map(menuItem)}
+                <MenuFolder title="Tools">{tools.map(menuItem)}</MenuFolder>
+                {[controls, privacy].map(menuItem)}
               </div>
             </div>
           )}
@@ -323,20 +329,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
 
             {openMenu === "tray" && (
               <div className="os-menu system-tray-menu" id="system-tray-menu">
-                {trayApps.map((app) => (
-                  <button
-                    key={app.id}
-                    type="button"
-                    className="os-menu-item"
-                    onClick={() => {
-                      openWindow(app);
-                      setOpenMenu(null);
-                    }}
-                  >
-                    <PixelIcon name={app.icon} />
-                    <span>{app.title}</span>
-                  </button>
-                ))}
+                {[...tools, controls].map(menuItem)}
               </div>
             )}
 

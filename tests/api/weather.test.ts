@@ -4,6 +4,8 @@ import { GET } from "@/app/api/weather/route";
 const seattle = {
   "x-vercel-ip-latitude": "47.6062",
   "x-vercel-ip-longitude": "-122.3321",
+  "x-vercel-ip-city": "SeaTac%20Heights",
+  "x-vercel-ip-country-region": "WA",
   "x-vercel-ip-country": "US",
 };
 
@@ -21,10 +23,15 @@ beforeEach(() => {
 
 describe("weather route", () => {
   it("looks up a rounded location and sends back the weather", async () => {
-    expect(await ask(seattle)).toEqual({ kind: "rain", temperature: "47°F" });
+    expect(await ask(seattle)).toEqual({
+      kind: "rain",
+      temperature: "47°F",
+      place: "SeaTac Heights, WA",
+    });
 
     const [url] = mockFetch.mock.calls[0];
     expect(url).toContain("latitude=47.6&longitude=-122.3&");
+    expect(url).not.toContain("SeaTac");
   });
 
   it("sends null when the location is unknown", async () => {

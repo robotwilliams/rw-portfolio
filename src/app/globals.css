@@ -788,6 +788,12 @@
     font-size: 16px;
   }
 
+  .weather-place {
+    color: var(--purple-dark);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
   .weather-now {
     color: var(--purple-dark);
     font-family: var(--font-ui), sans-serif;
@@ -1376,7 +1382,7 @@
 
   .os-menu {
     position: fixed;
-    bottom: calc(var(--taskbar-height) + 10px);
+    bottom: calc(var(--taskbar-height) - 3px); /* Shares its bottom line with the taskbar */
     z-index: 9500;
     min-width: 240px;
     max-height: calc(100dvh - var(--taskbar-height) - 24px);
@@ -1386,6 +1392,7 @@
     border-image: url("/images/frames/window.svg") 12 fill / 12px / 3px;
     background: var(--face);
     box-shadow: 9px 9px 0 var(--shade);
+    clip-path: inset(0 -9px 0 0); /* Keeps the shadow off the taskbar */
   }
 
   .start-menu {
@@ -1429,6 +1436,14 @@
     line-height: 1.2;
     text-align: left;
     cursor: pointer;
+  }
+
+  .os-menu-folder > .os-menu-item {
+    padding-left: 48px;
+  }
+
+  .os-menu-folder > .os-menu-item::before {
+    left: 28px;
   }
 
   /* The little arrow that picks a row, like a game menu */

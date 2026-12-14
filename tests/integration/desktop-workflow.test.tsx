@@ -77,6 +77,21 @@ describe("Desktop Workflow", () => {
       expect(await screen.findByText("Privacy words")).toBeInTheDocument();
     });
 
+    it("keeps the calculator and paint in a tools folder", async () => {
+      render(<RetroDesktop content={mockContent()} />);
+
+      fireEvent.click(screen.getByRole("button", { name: /start/i }));
+      expect(screen.getByRole("button", { name: "Controls" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Calculator" })).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Tools" }));
+      expect(screen.getByRole("button", { name: "Calculator" })).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Paint" }));
+      expect(await screen.findByRole("region", { name: "Paint" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Tools" })).not.toBeInTheDocument();
+    });
+
     it("closes start menu when clicking outside", async () => {
       render(<RetroDesktop content={mockContent()} />);
 

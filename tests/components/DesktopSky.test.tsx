@@ -13,12 +13,14 @@ afterEach(() => jest.useRealTimers());
 
 describe("weather in the sky", () => {
   it("shows the weather in the scenery and in words", async () => {
-    const sky = await renderSky({ kind: "snow", temperature: "30°F" });
+    const sky = await renderSky({ kind: "snow", temperature: "30°F", place: "Bristol, UK" });
     expect(sky).toHaveAttribute("data-weather", "snow");
 
     expect(screen.queryByText("30°F")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Weather in your area" }));
-    expect(screen.getByRole("complementary", { name: "Weather" })).toHaveTextContent("30°F Snowy");
+    expect(screen.getByRole("complementary", { name: "Weather" })).toHaveTextContent(
+      "30°F SnowyWeather in your areaBristol, UK"
+    );
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
