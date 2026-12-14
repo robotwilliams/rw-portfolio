@@ -641,6 +641,8 @@
 
   .wordmark > p {
     padding: 6px 18px;
+    border: 0 solid;
+    border-image: url("/images/frames/label.svg") 8 fill / 8px / 2px;
     background: var(--ink);
     color: var(--paper);
     font-family: var(--font-ui), sans-serif;
