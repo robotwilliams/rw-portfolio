@@ -2,7 +2,7 @@
 title: 'Get Out of There, Cat!'
 description: Cover and interior design for a gift book about cats.
 slug: get-out-of-there-cat
-category: Print
+category: 'Print, Design'
 client: Running Press
 date: '2013-03-05'
 featured: false

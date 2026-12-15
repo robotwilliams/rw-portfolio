@@ -2,7 +2,7 @@
 title: Unity
 description: A poster for an AIGA design contest.
 slug: unity
-category: Print
+category: 'Print, Design'
 client: AIGA Blue Ridge
 date: '2011-05-07'
 featured: false

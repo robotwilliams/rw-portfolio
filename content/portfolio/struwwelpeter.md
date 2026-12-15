@@ -2,7 +2,7 @@
 title: Struwwelpeter
 description: An illustrated book of German cautionary tales.
 slug: struwwelpeter
-category: Print
+category: 'Print, Design'
 client: Personal project
 date: '2013-05-09'
 featured: false

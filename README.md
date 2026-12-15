@@ -268,7 +268,7 @@ The write up goes here.
 
 Drop a new file in `content/portfolio` and it shows up in Work. Name the file after the slug. Newest projects come first. `featured: true` puts a yellow tab on the folder and the robot's note links to it. So feature one project at a time.
 
-Projects come in four categories so far: Web Development, Design, Print and Product Design. A Web Development project with no `live_url` shows a grayed out No Live Link button, which covers older sites that are gone. Other categories just leave the button out.
+Projects come in four categories so far: Web Development, Design, Print and Product Design. A project can have more than one, separated by commas, like `category: "Print, Design"`. Each one gets counted in Work. Every project that isn't a website also gets Design. A Web Development project with no `live_url` shows a grayed out No Live Link button, which covers older sites that are gone. Other categories just leave the button out.
 
 Project photos go in `public/images/Projects` named `project-<slug>-1.jpg`, `-2.jpg` and so on, in the order they show up. Keep them 1280 pixels or less on the long side with the metadata stripped. Photos are cropped to 4:3 in the grid and shown whole in the viewer, so put the important part near the top.
 

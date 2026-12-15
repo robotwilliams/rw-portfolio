@@ -1,3 +1,4 @@
+import { splitCategories } from "@/lib/utils";
 import type { DesktopContent, PageView, ProjectView } from "@/types";
 import ContactPage from "./ContactPage";
 import type { DesktopApp } from "./DesktopContext";
@@ -6,7 +7,7 @@ import PixelIcon, { type IconName } from "./PixelIcon";
 import ProjectWindow from "./ProjectWindow";
 
 function WorkPage({ projects }: { projects: ProjectView[] }) {
-  const categories = [...new Set(projects.map((project) => project.category))];
+  const categories = [...new Set(projects.flatMap((project) => splitCategories(project.category)))];
 
   return (
     <PageLayout
@@ -35,7 +36,9 @@ function WorkPage({ projects }: { projects: ProjectView[] }) {
       <ContentSection title="Project Categories">
         <div className="info-cards">
           {categories.map((category) => {
-            const count = projects.filter((project) => project.category === category).length;
+            const count = projects.filter((project) =>
+              splitCategories(project.category).includes(category)
+            ).length;
             return (
               <InfoCard key={category} title={category}>
                 {count} {count === 1 ? "project" : "projects"}

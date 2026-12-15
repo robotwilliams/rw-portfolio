@@ -1,3 +1,4 @@
+import { splitCategories } from "@/lib/utils";
 import type { ProjectView } from "@/types";
 import PageLayout, { ContentSection, LinkButton } from "./PageLayout";
 import ProjectImageGallery from "./ProjectImageGallery";
@@ -35,7 +36,9 @@ export default function ProjectWindow({ project }: { project: ProjectView }) {
           {live_url ? (
             <LinkButton href={live_url}>View Live Site</LinkButton>
           ) : (
-            category === "Web Development" && <VintageButton disabled>No Live Link</VintageButton>
+            splitCategories(category).includes("Web Development") && (
+              <VintageButton disabled>No Live Link</VintageButton>
+            )
           )}
           {github_url && <LinkButton href={github_url}>View Code</LinkButton>}
         </aside>

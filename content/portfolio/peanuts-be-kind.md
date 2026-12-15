@@ -2,7 +2,7 @@
 title: 'Peanuts: Be Kind'
 description: Type and layout for a small Peanuts gift book.
 slug: peanuts-be-kind
-category: Print
+category: 'Print, Design'
 client: Running Press
 date: '2013-04-23'
 featured: false

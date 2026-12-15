@@ -2,7 +2,7 @@
 title: Coda
 description: Cover and interior design for a young adult novel.
 slug: coda
-category: Print
+category: 'Print, Design'
 client: Running Press
 date: '2013-05-07'
 featured: false

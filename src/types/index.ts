@@ -10,7 +10,7 @@ export interface PortfolioProject {
   title: string; // Project title
   description: string; // Short project description
   slug: string; // URL-friendly identifier
-  category: string; // Project category (e.g., "Web Development")
+  category: string; // Project category, or several separated by commas (e.g., "Print, Design")
   client: string; // Client name
   date: string; // Project completion date
   duration?: string; // Project duration (e.g., "3 months")
