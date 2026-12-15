@@ -15,6 +15,10 @@ import type { IconName } from "./PixelIcon";
 import WindowLoader from "./WindowLoader";
 import WindowTitlebar from "./WindowTitlebar";
 
+// The title of the window an element sits in, for counting where things happen
+export const windowTitleOf = (el: Element | null) =>
+  el?.closest(".desktop-window")?.getAttribute("aria-label") ?? undefined;
+
 const LOADING_MS = 400;
 const MIN_WIDTH = 220;
 const MIN_HEIGHT = 160;

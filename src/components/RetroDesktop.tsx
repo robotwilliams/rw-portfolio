@@ -13,7 +13,7 @@ import DesktopHelper from "./DesktopHelper";
 import DesktopSky from "./DesktopSky";
 import NotFoundMessage, { NOT_FOUND_ID } from "./NotFoundMessage";
 import PixelIcon from "./PixelIcon";
-import RetroWindow from "./RetroWindow";
+import RetroWindow, { windowTitleOf } from "./RetroWindow";
 import SystemClock from "./SystemClock";
 import Calculator from "./Calculator";
 import Controls from "./Controls";
@@ -123,22 +123,28 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
   const minimizeWindow = (id: string) =>
     setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, isMinimized: true } : w)));
 
-  const toggleMenu = (menu: "start" | "tray") =>
+  const toggleMenu = (menu: "start" | "tray") => {
+    if (menu === "start" && openMenu !== "start") sendGTMEvent({ event: "start_menu_open" });
     setOpenMenu((prev) => (prev === menu ? null : menu));
+  };
 
   // Counts each newly opened window. The first ones came with the page view.
+  // Photo windows are counted as image_view by the gallery instead.
   const countedIds = useRef(windows.map(({ id }) => id));
   useEffect(() => {
     windows
-      .filter(({ id }) => !countedIds.current.includes(id))
+      .filter(({ id, icon }) => !countedIds.current.includes(id) && icon !== "image")
       .forEach(({ title }) => sendGTMEvent({ event: "window_open", window_name: title }));
     countedIds.current = windows.map(({ id }) => id);
   }, [windows]);
 
   // Links between pages open a window instead of reloading the desktop
   const handleLinkClick = (e: React.MouseEvent) => {
-    const href = (e.target as Element).closest("a")?.getAttribute("href");
-    if (href?.startsWith("mailto:")) sendGTMEvent({ event: "email_click" });
+    const link = (e.target as Element).closest("a");
+    const href = link?.getAttribute("href");
+    if (href?.startsWith("mailto:")) {
+      sendGTMEvent({ event: "email_click", source_window: windowTitleOf(link) });
+    }
 
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     const app = linkedApps.find(({ id }) => id === href);

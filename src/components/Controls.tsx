@@ -1,3 +1,4 @@
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useContext, useState } from "react";
 import { WEATHER_LABELS, type WeatherKind } from "@/lib/weather";
 import { DesktopContext, type TimeOfDay } from "./DesktopContext";
@@ -20,7 +21,18 @@ function Control({ label, options, value, onPick }: ControlProps) {
   return (
     <label>
       {label}
-      <select className="form-input" value={value} onChange={(e) => onPick(e.target.value)}>
+      <select
+        className="form-input"
+        value={value}
+        onChange={(e) => {
+          onPick(e.target.value);
+          sendGTMEvent({
+            event: "scenery_change",
+            setting: label,
+            setting_value: options[e.target.value],
+          });
+        }}
+      >
         {Object.entries(options).map(([option, name]) => (
           <option key={option} value={option}>
             {name}

@@ -37,7 +37,7 @@ export default function ProjectWindow({ project }: { project: ProjectView }) {
         <div className="project-main">
           {gallery.length > 0 && (
             <ContentSection title="Project Gallery">
-              <ProjectImageGallery images={gallery} />
+              <ProjectImageGallery project={project.title} images={gallery} />
             </ContentSection>
           )}
           <ContentSection title="Project Details">

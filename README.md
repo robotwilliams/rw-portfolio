@@ -314,12 +314,17 @@ Opening a window is not a page view, so the site sends a few events of its own:
 
 | Event | When it is sent |
 | --- | --- |
-| `window_open` | A window opens. `window_name` says which one |
-| `email_click` | Somebody clicks the email address |
-| `email_copy` | Somebody copies the email address |
+| `window_open` | A window opens. `window_name` says which one. Photo windows are left out |
+| `image_view` | A project photo opens. `project` and `image_number` say which one |
+| `scenery_change` | Somebody picks a setting in Controls. `setting` and `setting_value` say which |
+| `start_menu_open` | The Start menu opens |
+| `email_click` | Somebody clicks the email address. `source_window` says which window it was in |
+| `email_copy` | Somebody copies the email address. `source_window` says which window it was in |
 | `generate_lead` | Somebody fills in the contact form and their email app is asked to open |
 
-Nothing anyone types is ever sent. A new event also needs a tag in Tag Manager before it shows up in Google Analytics.
+Google Analytics also counts outbound link clicks and file downloads by itself.
+
+Nothing anyone types is ever sent. A new event also needs a tag in Tag Manager, and each new field a custom dimension in Google Analytics, before it shows up there. The `robotwilliams` dashboard under Custom dashboards in Google Analytics shows all of it in one place.
 
 Visitors in the European Economic Area, the UK and Switzerland get no Google cookies, because the site has no cookie banner. The admin pages are never counted by Google.
 

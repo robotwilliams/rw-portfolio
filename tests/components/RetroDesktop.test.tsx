@@ -55,7 +55,17 @@ describe("desktop", () => {
     mockPath = "/contact";
     render(<RetroDesktop content={content} />);
     fireEvent.click(screen.getByRole("link", { name: CONTACT_EMAIL }));
-    expect(sendGTMEvent).toHaveBeenCalledWith({ event: "email_click" });
+    expect(sendGTMEvent).toHaveBeenCalledWith({ event: "email_click", source_window: "Contact" });
+  });
+
+  it("counts the Start menu opening but not closing", () => {
+    mockPath = "/";
+    render(<RetroDesktop content={content} />);
+    const start = screen.getByRole("button", { name: "Start" });
+    fireEvent.click(start);
+    fireEvent.click(start);
+    expect(sendGTMEvent).toHaveBeenCalledTimes(1);
+    expect(sendGTMEvent).toHaveBeenCalledWith({ event: "start_menu_open" });
   });
 
   it("opens a project on top of Work once", () => {

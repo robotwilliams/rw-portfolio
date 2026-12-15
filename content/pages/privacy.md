@@ -9,7 +9,7 @@ I like to know if anyone visits this site. Here's what gets collected and what d
 
 I use Google Analytics and Vercel Analytics. They tell me things like which pages get opened, roughly where visitors are, what kind of device they use and which site sent them here. I look at this to see what people are interested in, not to work out who you are.
 
-Google Analytics also counts which windows and projects get opened, and whether someone copies my email address or starts an email to me. It doesn't see what you write.
+Google Analytics also counts which windows and projects get opened, which photos you flip through, whether you open the Start menu or change the weather and time of day, which links you click to leave the site, and whether someone copies my email address or starts an email to me. It only records that those things happened. It never sees what you type or write.
 
 Google Analytics puts cookies in your browser so it can tell a new visit from a return one. I've set it to delete visit details after 14 months, and I keep Google signals turned off, which is the setting that links visits to people's Google accounts.
 

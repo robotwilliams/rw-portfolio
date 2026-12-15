@@ -1,16 +1,23 @@
 "use client";
 
+import { sendGTMEvent } from "@next/third-parties/google";
 import Image from "next/image";
 import { useContext } from "react";
 import type { ProjectImage } from "@/types";
 import { DesktopContext } from "./DesktopContext";
 import ImageViewer, { imageFileName } from "./ImageViewer";
 
-export default function ProjectImageGallery({ images }: { images: ProjectImage[] }) {
+interface ProjectImageGalleryProps {
+  project: string;
+  images: ProjectImage[];
+}
+
+export default function ProjectImageGallery({ project, images }: ProjectImageGalleryProps) {
   const { openWindow, closeWindow } = useContext(DesktopContext);
 
   // One window per gallery. Moving to another image opens the same window again.
   const showImage = (index: number, thumbnail: HTMLElement) => {
+    sendGTMEvent({ event: "image_view", project, image_number: index + 1 });
     const app = {
       id: `${images[0].src} viewer`,
       onClose: () => thumbnail.focus(),
