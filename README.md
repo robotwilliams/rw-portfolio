@@ -306,6 +306,7 @@ Every address has its own title and description in its `page.tsx`. Project pages
 - Search should land people on the main pages: home, About, Work, Services and Contact. So project pages tell search engines not to list them (`robots` in `src/app/work/[slug]/page.tsx`), they're left out of the sitemap, and their outside links are `nofollow`.
 - `src/app/sitemap.ts` lists the main pages and Privacy.
 - `src/app/robots.ts` points search engines at the sitemap.
+- Old blog addresses under `/posts/` from the site before this one send people to Work for good (`redirects` in `next.config.js`), so links out there still land somewhere.
 - `JsonLd.tsx` describes the site and me in the format search engines read. Keep it to things the site already says.
 - `opengraph-image.png` beside a page is the picture people see when they share the link.
 - `public/f9b99413f508a2a78d49eb63fbed5966.txt` is the IndexNow key. It lets the site tell Bing, Yandex and others about changed pages. Keep the file name and its contents the same.

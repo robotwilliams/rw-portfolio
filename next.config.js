@@ -20,16 +20,16 @@ const nextConfig = {
   // images: {
   //   domains: ['example.com'],
   // },
-  // Add redirects for legacy URLs
-  // async redirects() {
-  //   return [
-  //     {
-  //       source: '/old-page',
-  //       destination: '/new-page',
-  //       permanent: true,
-  //     },
-  //   ];
-  // },
+  // Blog posts from the old site still get visits
+  async redirects() {
+    return [
+      {
+        source: '/posts/:path*',
+        destination: '/work',
+        permanent: true,
+      },
+    ];
+  },
   // Configure headers for security and performance
   // async headers() {
   //   return [
