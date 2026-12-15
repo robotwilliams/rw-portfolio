@@ -26,7 +26,7 @@ gallery:
     height: 600
 ---
 
-I made these three banners for a science festival. Each one is 2 by 4 feet and celebrates something nerdy: space, math or chemistry.
+I made these three banners for a science festival. Each one is 2 by 4 feet, and they cover space, math and chemistry.
 
 # The Icons
 

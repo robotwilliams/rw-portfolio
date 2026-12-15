@@ -45,4 +45,4 @@ The art carries on to the back, where "Play Me" is spelled out next to a string 
 
 # The Inside
 
-Each chapter number is tucked into a line of binary digits, a nod to the music tracks in the story.
+Each chapter number is tucked into a line of binary digits to match the cover.
