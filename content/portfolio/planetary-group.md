@@ -4,7 +4,7 @@ description: A website for a music promotion company.
 slug: planetary-group
 category: Web Development
 client: Planetary Group
-date: '2017-05-08'
+date: '2016-09-15'
 featured: false
 live_url: 'https://www.planetarygroup.com/'
 github_url: ''

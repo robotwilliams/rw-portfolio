@@ -4,7 +4,7 @@ description: A website for a Maryland law firm.
 slug: bennett-and-heyman
 category: Web Development
 client: 'Bennett & Heyman'
-date: '2017-05-08'
+date: '2016-03-15'
 featured: false
 live_url: ''
 github_url: ''

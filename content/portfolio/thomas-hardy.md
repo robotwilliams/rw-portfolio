@@ -4,7 +4,7 @@ description: 'Cover and interior design for a mini book about Thomas Hardy''s no
 slug: thomas-hardy
 category: Print
 client: Running Press
-date: '2014-02-07'
+date: '2013-08-13'
 featured: false
 live_url: ''
 github_url: ''

@@ -4,7 +4,7 @@ description: Cover and interior design for a gift book about cats.
 slug: get-out-of-there-cat
 category: Print
 client: Running Press
-date: '2013-05-09'
+date: '2013-03-05'
 featured: false
 live_url: ''
 github_url: ''

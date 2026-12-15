@@ -4,7 +4,7 @@ description: Type and layout for a second Peanuts gift book.
 slug: peanuts-be-brave
 category: Print
 client: Running Press
-date: '2013-06-07'
+date: '2013-04-23'
 featured: false
 live_url: ''
 github_url: ''

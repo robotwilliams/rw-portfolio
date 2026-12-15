@@ -4,7 +4,7 @@ description: A logo and website for an IT company.
 slug: your-it-hero
 category: Web Development
 client: Your IT Hero
-date: '2017-05-08'
+date: '2016-11-15'
 featured: false
 live_url: 'https://www.yourithero.com/'
 github_url: ''

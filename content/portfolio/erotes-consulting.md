@@ -4,7 +4,7 @@ description: 'A website for a consulting firm that works with gentlemen''s clubs
 slug: erotes-consulting
 category: Web Development
 client: Erotes Consulting
-date: '2017-05-08'
+date: '2016-10-15'
 featured: false
 live_url: ''
 github_url: ''

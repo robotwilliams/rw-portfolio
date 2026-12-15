@@ -1,8 +1,8 @@
 ---
 title: 'American Dad! Magnet Kit'
-description: Packaging for a mix-and-match magnet kit.
+description: A magnet kit for dressing up Roger the alien.
 slug: american-dad-magnet-kit
-category: Print
+category: Product Design
 client: Running Press
 date: '2014-09-15'
 featured: false

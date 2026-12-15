@@ -4,7 +4,7 @@ description: A cover and interior redesign for a young adult novel.
 slug: broken
 category: Print
 client: Running Press
-date: '2014-02-07'
+date: '2013-08-01'
 featured: false
 live_url: ''
 github_url: ''

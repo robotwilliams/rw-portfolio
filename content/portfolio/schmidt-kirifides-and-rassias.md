@@ -4,7 +4,7 @@ description: 'A website for a workers'' compensation law firm.'
 slug: schmidt-kirifides-and-rassias
 category: Web Development
 client: 'Schmidt, Kirifides & Rassias'
-date: '2017-05-08'
+date: '2016-05-15'
 featured: false
 live_url: ''
 github_url: ''

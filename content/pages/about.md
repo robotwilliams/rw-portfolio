@@ -11,7 +11,7 @@ I work with businesses, nonprofits and creative studios, in Seattle and remotely
 
 ## What I Do
 
-I do web design and frontend development, plus the brand and print design that goes with them. Some projects start from nothing. Others are redesigns, web apps or existing websites that need to be faster, clearer or easier to maintain. You can read more in [Services](/services).
+I do web design and frontend development, plus the brand and print design that goes with them. I started out in print, where I designed books in-house and freelance and dabbled in illustration. Some projects start from nothing. Others are redesigns, web apps or existing websites that need to be faster, clearer or easier to maintain. You can read more in [Services](/services).
 
 ## How I Work
 

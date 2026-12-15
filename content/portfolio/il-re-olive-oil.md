@@ -4,7 +4,7 @@ description: A website and shop for an Italian olive oil.
 slug: il-re-olive-oil
 category: Web Development
 client: Il Re
-date: '2017-05-08'
+date: '2016-07-15'
 featured: false
 live_url: ''
 github_url: ''
