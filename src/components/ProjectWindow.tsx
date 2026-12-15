@@ -1,10 +1,11 @@
 import type { ProjectView } from "@/types";
 import PageLayout, { ContentSection, LinkButton } from "./PageLayout";
 import ProjectImageGallery from "./ProjectImageGallery";
+import VintageButton from "./VintageButton";
 
 // What a project window shows
 export default function ProjectWindow({ project }: { project: ProjectView }) {
-  const { gallery = [], html, live_url, github_url } = project;
+  const { gallery = [], html, live_url, github_url, category } = project;
 
   return (
     <PageLayout title={project.title} description={project.description} icon="folder-open">
@@ -30,7 +31,12 @@ export default function ProjectWindow({ project }: { project: ProjectView }) {
               ))}
             </dd>
           </dl>
-          {live_url && <LinkButton href={live_url}>View Live Site</LinkButton>}
+          {/* A website with no link, such as an older one that is gone, gets a grayed out button */}
+          {live_url ? (
+            <LinkButton href={live_url}>View Live Site</LinkButton>
+          ) : (
+            category === "Web Development" && <VintageButton disabled>No Live Link</VintageButton>
+          )}
           {github_url && <LinkButton href={github_url}>View Code</LinkButton>}
         </aside>
 
