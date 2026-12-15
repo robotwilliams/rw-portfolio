@@ -21,4 +21,4 @@ I made this poster for AIGA Blue Ridge's Poster Clash 2011. The theme was unity.
 
 # The Idea
 
-The poster is built around a pair of 3D glasses, where two different lenses come together as one view. From across the room it reads as a simple poster. Up close, each lens is filled with the issues that split America's two main parties.
+The poster is a pair of 3D glasses. From across the room it reads as a simple poster. Up close, each lens is filled with the issues that split America's two main parties.
