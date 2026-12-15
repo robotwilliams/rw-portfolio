@@ -16,7 +16,7 @@ export async function login(username: string, password: string): Promise<{ succe
     const response = await fetch("/api/admin/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      credentials: "include", // Ensures cookies are sent and received
+      credentials: "include", // Sends and keeps the login cookie
       body: JSON.stringify({ username, password }),
     });
     const data = await response.json();

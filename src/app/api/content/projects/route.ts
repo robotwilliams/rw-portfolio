@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAllPortfolioProjects } from "@/lib/markdown";
 
-// Disable Next.js caching for this route to ensure fresh content
+// Always read the content fresh, never from the Next.js cache
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const projects = getAllPortfolioProjects();
 
-    // Disable caching to ensure admin updates are immediately visible
+    // No caching, so admin edits show up right away
     return NextResponse.json(
       {
         success: true,
