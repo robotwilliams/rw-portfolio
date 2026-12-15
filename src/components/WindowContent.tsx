@@ -7,7 +7,12 @@ import PixelIcon, { type IconName } from "./PixelIcon";
 import ProjectWindow from "./ProjectWindow";
 
 function WorkPage({ projects }: { projects: ProjectView[] }) {
-  const categories = [...new Set(projects.flatMap((project) => splitCategories(project.category)))];
+  // Every category in use, the busiest first
+  const counts = new Map<string, number>();
+  for (const name of projects.flatMap((project) => splitCategories(project.category))) {
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  const categories = [...counts].sort((a, b) => b[1] - a[1]);
 
   return (
     <PageLayout
@@ -35,16 +40,11 @@ function WorkPage({ projects }: { projects: ProjectView[] }) {
 
       <ContentSection title="Project Categories">
         <div className="info-cards">
-          {categories.map((category) => {
-            const count = projects.filter((project) =>
-              splitCategories(project.category).includes(category)
-            ).length;
-            return (
-              <InfoCard key={category} title={category}>
-                {count} {count === 1 ? "project" : "projects"}
-              </InfoCard>
-            );
-          })}
+          {categories.map(([category, count]) => (
+            <InfoCard key={category} title={category}>
+              {count} {count === 1 ? "project" : "projects"}
+            </InfoCard>
+          ))}
         </div>
       </ContentSection>
     </PageLayout>
