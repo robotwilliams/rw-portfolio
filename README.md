@@ -303,6 +303,7 @@ Every address has its own title and description in its `page.tsx`. Project pages
 - `src/app/robots.ts` points search engines at the sitemap.
 - `JsonLd.tsx` describes the site and me in the format search engines read. Keep it to things the site already says.
 - `opengraph-image.png` beside a page is the picture people see when they share the link.
+- `public/f9b99413f508a2a78d49eb63fbed5966.txt` is the IndexNow key. It lets the site tell Bing, Yandex and others about changed pages. Keep the file name and its contents the same.
 
 ## Counting visits
 
