@@ -320,7 +320,11 @@ Opening a window is not a page view, so the site sends a few events of its own:
 
 | Event | When it is sent |
 | --- | --- |
-| `window_open` | A window opens. `window_name` says which one. Photo windows are left out |
+| `window_open` | A window opens. `window_name` says which one and `opened_from` says where it was opened from: another window, the Start menu, the tray menu or the desktop. Photo windows are left out |
+| `window_read` | Somebody scrolls to the end of a window. `window_name` says which one. Windows too short to scroll are left out |
+| `button_click` | Somebody presses a button with a `data-track` name. `button_name` is that name and `source_window` says where it was |
+| `app_use` | Somebody first uses Paint, the Calculator or Controls after opening it. `app` says which one |
+| `boot_skip` | Somebody skips the start-up screen |
 | `image_view` | A project photo opens. `project` and `image_number` say which one |
 | `scenery_change` | Somebody picks a setting in Controls. `setting` and `setting_value` say which |
 | `start_menu_open` | The Start menu opens |
@@ -330,7 +334,9 @@ Opening a window is not a page view, so the site sends a few events of its own:
 
 Google Analytics also counts outbound link clicks and file downloads by itself.
 
-Nothing anyone types is ever sent. A new event also needs a tag in Tag Manager, and each new field a custom dimension in Google Analytics, before it shows up there. The `robotwilliams` dashboard under Custom dashboards in Google Analytics shows all of it in one place.
+To count a new button, give it a short, fixed `data-track` name, like `data-track="Paint: Clear"`. Never use text that changes, such as a place name. Buttons that open a window usually don't need one, because `opened_from` already says where they were.
+
+Nothing anyone types is ever sent. A new event needs a tag in Tag Manager, and each new field a custom dimension in Google Analytics, before it shows up there. The Site interactions report in Google Analytics shows all of it in one place. Contact form sends and email link clicks are marked as key events.
 
 Visitors in the European Economic Area, the UK and Switzerland get no Google cookies, because the site has no cookie banner. The admin pages are never counted by Google.
 

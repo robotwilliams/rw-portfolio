@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { RESUME_URL } from "@/lib/site";
+import { placeOf, trackedName } from "@/lib/track";
 import { nextZIndex } from "@/lib/window-layout";
 import type { DesktopContent } from "@/types";
 import CrtGlass from "./CrtGlass";
@@ -13,7 +14,7 @@ import DesktopHelper from "./DesktopHelper";
 import DesktopSky from "./DesktopSky";
 import NotFoundMessage, { NOT_FOUND_ID } from "./NotFoundMessage";
 import PixelIcon from "./PixelIcon";
-import RetroWindow, { windowTitleOf } from "./RetroWindow";
+import RetroWindow from "./RetroWindow";
 import SystemClock from "./SystemClock";
 import Calculator from "./Calculator";
 import Controls from "./Controls";
@@ -128,22 +129,40 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
     setOpenMenu((prev) => (prev === menu ? null : menu));
   };
 
+  // Where the last click happened, so a window can say where it was opened from
+  const lastClickPlace = useRef<string>(undefined);
+
   // Counts each newly opened window. The first ones came with the page view.
   // Photo windows are counted as image_view by the gallery instead.
   const countedIds = useRef(windows.map(({ id }) => id));
   useEffect(() => {
     windows
       .filter(({ id, icon }) => !countedIds.current.includes(id) && icon !== "image")
-      .forEach(({ title }) => sendGTMEvent({ event: "window_open", window_name: title }));
+      .forEach(({ title }) =>
+        sendGTMEvent({ event: "window_open", window_name: title, opened_from: lastClickPlace.current })
+      );
     countedIds.current = windows.map(({ id }) => id);
   }, [windows]);
 
-  // Links between pages open a window instead of reloading the desktop
-  const handleLinkClick = (e: React.MouseEvent) => {
-    const link = (e.target as Element).closest("a");
+  // Counts named buttons and email links. Links between pages open a window
+  // instead of reloading the desktop.
+  const handleClick = (e: React.MouseEvent) => {
+    const target = e.target as Element;
+    lastClickPlace.current = placeOf(target);
+
+    const tracked = target.closest("[data-track]");
+    if (tracked) {
+      sendGTMEvent({
+        event: "button_click",
+        button_name: trackedName(tracked),
+        source_window: placeOf(tracked),
+      });
+    }
+
+    const link = target.closest("a");
     const href = link?.getAttribute("href");
     if (href?.startsWith("mailto:")) {
-      sendGTMEvent({ event: "email_click", source_window: windowTitleOf(link) });
+      sendGTMEvent({ event: "email_click", source_window: placeOf(link) });
     }
 
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -203,7 +222,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
         onPointerDown={(e) => {
           if (!(e.target as Element).closest(".desktop-icon")) setSelectedIcon(null);
         }}
-        onClick={handleLinkClick}
+        onClick={handleClick}
       >
         <DesktopSky>
           <Wordmark className="wordmark-name">Robot Williams</Wordmark>
@@ -211,6 +230,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
           <div className="hero-actions">
             <a
               href={WORK_PATH}
+              data-track="View Work"
               className={vintageButtonClass({ variant: "purple", className: "hero-button" })}
             >
               <PixelIcon name="work" />
@@ -219,6 +239,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
             {RESUME_URL && (
               <a
                 href={RESUME_URL}
+                data-track="Resume"
                 className={vintageButtonClass({ variant: "face", className: "hero-button" })}
               >
                 <PixelIcon name="resume" />
@@ -265,7 +286,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
           </RetroWindow>
         ))}
 
-        <nav className="taskbar" aria-label="Taskbar">
+        <nav className="taskbar" aria-label="Taskbar" data-place="Taskbar">
           <button
             type="button"
             className="start-button"
@@ -278,7 +299,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
           </button>
 
           {openMenu === "start" && (
-            <div className="os-menu start-menu" id="start-menu">
+            <div className="os-menu start-menu" id="start-menu" data-place="Start menu">
               <div className="start-menu-banner">
                 <Image
                   className="pixel-icon"
@@ -303,6 +324,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
                 key={w.id}
                 type="button"
                 className="taskbar-button"
+                data-track="Taskbar window"
                 onClick={() => (w.id === activeId ? minimizeWindow(w.id) : openWindow(w))}
                 aria-pressed={w.id === activeId}
               >
@@ -316,6 +338,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
             <button
               type="button"
               className="system-tray-icon"
+              data-track="System tray"
               onClick={() => toggleMenu("tray")}
               aria-label="System tray"
               aria-expanded={openMenu === "tray"}
@@ -334,7 +357,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
             </button>
 
             {openMenu === "tray" && (
-              <div className="os-menu system-tray-menu" id="system-tray-menu">
+              <div className="os-menu system-tray-menu" id="system-tray-menu" data-place="Tray menu">
                 {[...tools, controls].map(menuItem)}
               </div>
             )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGTMEvent } from "@next/third-parties/google";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import {
   clampWindowPosition,
@@ -14,10 +15,6 @@ import {
 import type { IconName } from "./PixelIcon";
 import WindowLoader from "./WindowLoader";
 import WindowTitlebar from "./WindowTitlebar";
-
-// The title of the window an element sits in, for counting where things happen
-export const windowTitleOf = (el: Element | null) =>
-  el?.closest(".desktop-window")?.getAttribute("aria-label") ?? undefined;
 
 const LOADING_MS = 400;
 const MIN_WIDTH = 220;
@@ -83,6 +80,8 @@ export default function RetroWindow({
   const [frame, setFrame] = useState(() => getDefaultFrame(index, size));
   const [isLoading, setIsLoading] = useState(true);
   const windowRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
 
   // Keyboard focus follows the active window
   useEffect(() => {
@@ -96,6 +95,28 @@ export default function RetroWindow({
     const timer = setTimeout(() => setIsLoading(false), LOADING_MS);
     return () => clearTimeout(timer);
   }, []);
+
+  // Counts the window as read once, when somebody scrolls to the end of it.
+  // A window too short to scroll does not count.
+  useEffect(() => {
+    const content = contentRef.current;
+    const end = endRef.current;
+
+    if (isDialog || !content || !end || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || content.scrollHeight <= content.clientHeight) return;
+
+        sendGTMEvent({ event: "window_read", window_name: title });
+        observer.disconnect();
+      },
+      { root: content }
+    );
+
+    observer.observe(end);
+    return () => observer.disconnect();
+  }, [title, isDialog]);
 
   useEffect(() => {
     const handleResize = () => setFrame(getDefaultFrame(index, size));
@@ -161,9 +182,10 @@ export default function RetroWindow({
         onMinimize={isDialog ? undefined : onMinimize}
         onClose={onClose}
       />
-      <div className={`window-content ${isLoading ? "is-loading" : ""}`}>
+      <div ref={contentRef} className={`window-content ${isLoading ? "is-loading" : ""}`}>
         {isLoading && <WindowLoader />}
         {children}
+        <div ref={endRef} aria-hidden="true" />
       </div>
       {!isDialog && (
         <div

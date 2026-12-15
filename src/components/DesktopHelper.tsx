@@ -10,7 +10,7 @@ export default function DesktopHelper({ featured }: Pick<StickyNoteProps, "featu
 
   return (
     <div className="desktop-helper" {...popupProps}>
-      <button className="helper-button" aria-label="What I'm up to" {...buttonProps}>
+      <button className="helper-button" aria-label="What I'm up to" data-track="What I'm up to" {...buttonProps}>
         <Image
           className="pixel-icon"
           src="/images/helper.svg"

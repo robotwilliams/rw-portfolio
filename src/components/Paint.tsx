@@ -10,6 +10,7 @@ import {
   paintCell,
   type Rgba,
 } from "@/lib/paint";
+import { useCountFirstUse } from "@/lib/track";
 import VintageButton from "./VintageButton";
 
 const WHITE = "#ffffff";
@@ -55,6 +56,7 @@ export default function Paint() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const undoRef = useRef<ImageData[]>([]);
   const drawingRef = useRef(false);
+  const countUse = useCountFirstUse("Paint");
   const lastRef = useRef<[number, number] | null>(null);
   const [tool, setTool] = useState<Tool>("pencil");
   const [color, setColor] = useState<string>(colors[0].hex);
@@ -82,7 +84,9 @@ export default function Paint() {
     return { canvas, ctx };
   }
 
+  // Runs before every change to the picture
   function remember() {
+    countUse();
     const pair = context();
 
     if (!pair) return;
@@ -173,6 +177,7 @@ export default function Paint() {
             variant="face"
             className="paint-tool p-0"
             aria-label={toolLabels[name]}
+            data-track={`Paint tool: ${toolLabels[name]}`}
             aria-pressed={tool === name}
             onClick={() => setTool(name)}
           >
@@ -270,6 +275,7 @@ export default function Paint() {
               className="paint-swatch"
               style={{ background: swatch.hex }}
               aria-label={swatch.name}
+              data-track={`Paint color: ${swatch.name}`}
               aria-pressed={color === swatch.hex && tool !== "eraser"}
               onClick={() => {
                 setColor(swatch.hex);
@@ -279,10 +285,10 @@ export default function Paint() {
           ))}
         </div>
         <div className="paint-actions">
-          <VintageButton type="button" variant="face" onClick={undo} disabled={!canUndo}>
+          <VintageButton type="button" variant="face" onClick={undo} disabled={!canUndo} data-track="Paint: Undo">
             Undo
           </VintageButton>
-          <VintageButton type="button" variant="face" onClick={clear}>
+          <VintageButton type="button" variant="face" onClick={clear} data-track="Paint: Clear">
             Clear
           </VintageButton>
         </div>

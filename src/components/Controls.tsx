@@ -1,5 +1,6 @@
 import { sendGTMEvent } from "@next/third-parties/google";
 import { useContext, useState } from "react";
+import { useCountFirstUse } from "@/lib/track";
 import { WEATHER_LABELS, type WeatherKind } from "@/lib/weather";
 import { DesktopContext, type TimeOfDay } from "./DesktopContext";
 
@@ -46,10 +47,11 @@ function Control({ label, options, value, onPick }: ControlProps) {
 // Changes the sky until the page is refreshed. Live follows the visitor's weather and clock.
 export default function Controls() {
   const { scenery, setScenery } = useContext(DesktopContext);
+  const countUse = useCountFirstUse("Controls");
   const [scene, setScene] = useState(() => document.documentElement.dataset.scene ?? "meadow");
 
   return (
-    <div className="controls">
+    <div className="controls" onChange={countUse}>
       <Control
         label="Weather"
         options={{ live: "Live", ...weathers }}

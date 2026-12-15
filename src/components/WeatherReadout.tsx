@@ -10,7 +10,7 @@ export default function WeatherReadout({ kind, temperature, place }: Weather) {
 
   return (
     <div className="weather-readout" {...popupProps}>
-      <button className="weather-button" aria-label="Weather in your area" {...buttonProps}>
+      <button className="weather-button" aria-label="Weather in your area" data-track="Weather" {...buttonProps}>
         <PixelIcon name={icon} />
       </button>
       {isOpen && (

@@ -29,6 +29,7 @@ export default function WindowTitlebar({
           <button
             type="button"
             className="window-button minimize"
+            data-track="Minimize"
             onClick={onMinimize}
             aria-label={`Minimize ${title} window`}
           />

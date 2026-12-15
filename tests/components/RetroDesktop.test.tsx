@@ -14,6 +14,10 @@ const content = mockContent({ projects });
 
 beforeEach(() => jest.mocked(sendGTMEvent).mockClear());
 
+const events = () =>
+  jest.mocked(sendGTMEvent).mock.calls.map(([data]) => data as { event: string });
+const windowOpens = () => events().filter(({ event }) => event === "window_open");
+
 describe("desktop", () => {
   it("opens the window for the address", () => {
     mockPath = "/about";
@@ -42,13 +46,39 @@ describe("desktop", () => {
     fireEvent.click(icon);
     fireEvent.click(screen.getByRole("button", { name: "Minimize Services window" }));
     fireEvent.click(icon);
-    expect(jest.mocked(sendGTMEvent).mock.calls).toEqual([
-      [{ event: "window_open", window_name: "Services" }],
+    expect(windowOpens()).toEqual([
+      { event: "window_open", window_name: "Services", opened_from: "Desktop" },
     ]);
 
     fireEvent.click(screen.getByRole("button", { name: "Close Services window" }));
     fireEvent.click(icon);
-    expect(sendGTMEvent).toHaveBeenCalledTimes(2);
+    expect(windowOpens()).toHaveLength(2);
+  });
+
+  it("counts where a window was opened from", () => {
+    mockPath = "/about";
+    render(<RetroDesktop content={content} />);
+    fireEvent.click(screen.getByRole("button", { name: "Start" }));
+    fireEvent.click(screen.getByRole("button", { name: "Contact" }));
+    fireEvent.click(screen.getByRole("button", { name: "System tray" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calculator" }));
+    expect(windowOpens()).toEqual([
+      { event: "window_open", window_name: "Contact", opened_from: "Start menu" },
+      { event: "window_open", window_name: "Calculator", opened_from: "Tray menu" },
+    ]);
+  });
+
+  it("counts named buttons with the place they were pressed", () => {
+    mockPath = "/about";
+    render(<RetroDesktop content={content} />);
+    fireEvent.click(screen.getByRole("button", { name: "Minimize About window" }));
+    fireEvent.click(screen.getByRole("button", { name: "What I'm up to" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start" }));
+    expect(events()).toEqual([
+      { event: "button_click", button_name: "Minimize", source_window: "About" },
+      { event: "button_click", button_name: "What I'm up to", source_window: "Desktop" },
+      { event: "start_menu_open" },
+    ]);
   });
 
   it("counts a click on the email address", () => {

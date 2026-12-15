@@ -1,7 +1,10 @@
+import { sendGTMEvent } from "@next/third-parties/google";
 import { StrictMode } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import PageLoadWrapper from "@/components/PageLoadWrapper";
 import { BOOT_LINES } from "@/lib/boot-messages";
+
+jest.mock("@next/third-parties/google", () => ({ sendGTMEvent: jest.fn() }));
 
 const firstLine = BOOT_LINES[0].text;
 const lastLine = BOOT_LINES[BOOT_LINES.length - 1].text;
@@ -36,7 +39,10 @@ function expectDesktopReady() {
 describe("boot screen", () => {
   const { matchMedia } = window;
 
-  beforeEach(() => jest.useFakeTimers());
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.mocked(sendGTMEvent).mockClear();
+  });
 
   afterEach(() => {
     jest.useRealTimers();
@@ -65,6 +71,7 @@ describe("boot screen", () => {
     run(1000);
     expectDesktopReady();
     expect(jest.getTimerCount()).toBe(0);
+    expect(sendGTMEvent).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -73,7 +80,9 @@ describe("boot screen", () => {
   ])("skips on any %s", (_name, skip) => {
     renderBoot();
     skip();
+    skip();
     expect(document.querySelector(".boot")).toHaveAttribute("data-closing");
+    expect(jest.mocked(sendGTMEvent).mock.calls).toEqual([[{ event: "boot_skip" }]]);
     run(350);
     expectDesktopReady();
   });

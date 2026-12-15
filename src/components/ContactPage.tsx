@@ -4,11 +4,11 @@ import { sendGTMEvent } from "@next/third-parties/google";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { every } from "@/lib/every";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
+import { placeOf } from "@/lib/track";
 import ContactForm from "./ContactForm";
 import { ContentSection } from "./PageLayout";
 import PixelGlyph from "./PixelGlyph";
 import PixelIcon from "./PixelIcon";
-import { windowTitleOf } from "./RetroWindow";
 import VintageButton from "./VintageButton";
 
 const STATUS_MS = 2000;
@@ -30,7 +30,7 @@ function CopyEmail() {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
       setStatus(COPIED);
-      sendGTMEvent({ event: "email_copy", source_window: windowTitleOf(addressRef.current) });
+      sendGTMEvent({ event: "email_copy", source_window: placeOf(addressRef.current) });
     } catch {
       // Some browsers block copying, so select the address instead
       if (addressRef.current) getSelection()?.selectAllChildren(addressRef.current);

@@ -32,7 +32,7 @@ describe("contact page", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Copy" })));
 
     expect(writeText).toHaveBeenCalledWith(CONTACT_EMAIL);
-    expect(sendGTMEvent).toHaveBeenCalledWith({ event: "email_copy" });
+    expect(sendGTMEvent).toHaveBeenCalledWith({ event: "email_copy", source_window: "Desktop" });
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
     act(() => jest.advanceTimersByTime(2000));
     expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();

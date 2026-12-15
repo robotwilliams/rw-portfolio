@@ -15,7 +15,7 @@ export default function StickyNote({ featured, onClose }: StickyNoteProps) {
         {NOTE.lines.map((line) => (
           <p key={line}>{line}</p>
         ))}
-        {featured && <a href={`/work/${featured.slug}`}>See featured: {featured.title}</a>}
+        {featured && <a href={`/work/${featured.slug}`} data-track="Sticky note project">See featured: {featured.title}</a>}
       </div>
     </aside>
   );

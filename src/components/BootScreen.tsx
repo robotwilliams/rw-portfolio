@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { preload } from "react-dom";
 import { BOOT_LINES } from "@/lib/boot-messages";
@@ -56,15 +57,22 @@ export default function BootScreen({ onDone }: BootScreenProps) {
     return () => clearTimeout(timer);
   }, [step, closing, reducedMotion, onDone]);
 
+  // Once it is closing there is nothing left to skip
   useEffect(() => {
-    const skip = () => (reducedMotion ? onDone() : setClosing(true));
+    if (closing) return;
+
+    const skip = () => {
+      sendGTMEvent({ event: "boot_skip" });
+      if (reducedMotion) onDone();
+      else setClosing(true);
+    };
     window.addEventListener("keydown", skip);
     window.addEventListener("pointerdown", skip);
     return () => {
       window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
     };
-  }, [reducedMotion, onDone]);
+  }, [closing, reducedMotion, onDone]);
 
   return (
     <div className="boot" data-closing={closing || undefined}>

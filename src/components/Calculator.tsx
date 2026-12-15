@@ -34,6 +34,7 @@ import {
   tipStatus,
   type TipState,
 } from "@/lib/tip";
+import { useCountFirstUse } from "@/lib/track";
 import VintageButton from "./VintageButton";
 
 type Mode = "plain" | "tip" | "sci";
@@ -164,6 +165,7 @@ export default function Calculator() {
   const rootRef = useRef<HTMLDivElement>(null);
   const plotRef = useRef<HTMLCanvasElement>(null);
   const backKey = keys.find((key) => key.id === "back");
+  const countUse = useCountFirstUse("Calculator");
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -186,6 +188,7 @@ export default function Calculator() {
       if (!key) return;
 
       event.preventDefault();
+      countUse();
 
       if (mode === "tip") {
         setTip((current) => {
@@ -210,7 +213,7 @@ export default function Calculator() {
     document.addEventListener("keydown", onKeyDown);
 
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mode]);
+  }, [mode, countUse]);
 
   useEffect(() => {
     if (mode !== "sci" || !plot || !plotRef.current) return;
@@ -248,6 +251,9 @@ export default function Calculator() {
     <div
       className={`calculator${mode === "sci" ? " is-sci" : ""}`}
       ref={rootRef}
+      onClick={(event) => {
+        if ((event.target as Element).closest("button")) countUse();
+      }}
       onMouseDown={(event) => {
         // Focus stays on the window, so Enter means equals and not the last key clicked
         event.preventDefault();
@@ -261,6 +267,7 @@ export default function Calculator() {
             type="button"
             variant="face"
             aria-label={item.name}
+            data-track={`Calculator mode: ${item.label}`}
             aria-pressed={mode === item.id}
             onClick={() => chooseMode(item.id)}
           >
@@ -323,6 +330,7 @@ export default function Calculator() {
               type="button"
               variant="teal"
               aria-label={item.name}
+              data-track={`Calculator: ${item.name}`}
               aria-pressed={plot === item.id}
               onClick={() => runScience(item.id)}
             >
@@ -345,6 +353,7 @@ export default function Calculator() {
                 variant={"op" in key || key.id === "equals" ? "teal" : "face"}
                 className={key.id === "0" ? "calculator-wide" : undefined}
                 aria-label={key.name}
+                data-track={key.id === "clear" ? "Calculator: Clear" : undefined}
                 onClick={() => {
                   if ("action" in key && key.action === "clear") setPlot(null);
                   setState((current) => press(current, key));
@@ -373,6 +382,7 @@ function TipKeys({ tip, onChange }: { tip: TipState; onChange: (next: TipState) 
         variant="face"
         className="calculator-wide"
         aria-label="Clear"
+        data-track="Calculator: Clear"
         onClick={() => onChange(initialTip)}
       >
         C
