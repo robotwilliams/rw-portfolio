@@ -2,7 +2,7 @@
 title: Spy Museum Posters
 description: A poster series for a Cold War spy exhibition.
 slug: spy-museum-posters
-category: 'Print, Design'
+category: 'Print, Design, Illustration'
 client: International Spy Museum
 date: '2013-05-09'
 featured: false

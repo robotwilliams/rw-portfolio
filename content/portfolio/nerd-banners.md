@@ -2,7 +2,7 @@
 title: Nerd Banners
 description: Three banners packed with science and math icons.
 slug: nerd-banners
-category: 'Print, Design'
+category: 'Print, Design, Illustration'
 client: Science festival
 date: '2013-05-09'
 featured: false

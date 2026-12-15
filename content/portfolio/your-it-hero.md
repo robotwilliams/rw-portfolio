@@ -2,7 +2,7 @@
 title: Your IT Hero
 description: A logo and website for an IT company.
 slug: your-it-hero
-category: Web Development
+category: 'Web Development, Illustration'
 client: Your IT Hero
 date: '2016-11-15'
 featured: false

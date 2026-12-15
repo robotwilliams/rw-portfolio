@@ -2,7 +2,7 @@
 title: City Harvest
 description: A subway poster campaign for a New York food charity.
 slug: city-harvest
-category: 'Print, Design'
+category: 'Print, Design, Illustration'
 client: City Harvest
 date: '2013-05-08'
 featured: false
