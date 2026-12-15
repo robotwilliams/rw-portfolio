@@ -7,21 +7,21 @@ description: Web designer and frontend developer in Seattle.
 
 I'm Rob Williams, a web designer and frontend developer in Seattle. I design websites and write the code behind them, so very little gets lost between the two.
 
-I work with businesses, nonprofits and creative studios, in Seattle and remotely. I'm also fond of old operating systems and pixel art, which is how my portfolio ended up as a desktop.
+I work with businesses, nonprofits and creative studios here in Seattle and remotely. I also have a soft spot for old operating systems and pixel art. That's how my portfolio ended up looking like a desktop.
 
 ## What I Do
 
-I do web design and frontend development, plus the brand and print design that goes with them. I started out in print, where I designed books in-house and freelance and dabbled in illustration. Some projects start from nothing. Others are redesigns, web apps or existing websites that need to be faster, clearer or easier to maintain. You can read more in [Services](/services).
+I started out in print, designing books in-house and freelance with a little illustration on the side. These days I do web design and frontend development, plus the brand and print work that often comes with it. Some projects start from scratch. Others are redesigns, web apps or existing sites that could be faster or easier to keep up. There's more on the [Services](/services) page.
 
 ## How I Work
 
-I start with the audience and the goal. Structure, design and code follow from there, and I check speed and accessibility along the way.
+I start by figuring out who the site is for and what it needs to do. The structure, design and code all follow from that. I keep an eye on speed and accessibility the whole way through.
 
-I write code that other developers can pick up without a guided tour. I'm happy working on my own or as part of a team.
+I write code that another developer can pick up without a guided tour. I'm just as happy working on my own as I am on a team.
 
 ## Skills
 
-I know the fundamentals well and keep up with the tools built on them.
+I know the basics inside out and keep up with the tools built on top of them.
 
 - **Frontend**: HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue.js, Astro, Tailwind CSS and jQuery
 - **CMS and backend**: WordPress, custom CMS development, Shopify, Webflow, Wix, Squarespace, Drupal, Contentful, Sanity, Strapi, PHP, MySQL, Node.js and REST APIs
@@ -42,4 +42,4 @@ I know the fundamentals well and keep up with the tools built on them.
 
 ## Work With Me
 
-If you have a project in mind or a website that needs attention, [get in touch](/contact).
+Got something new in mind or a site that needs work? [I'd like to hear about it](/contact).
