@@ -303,7 +303,8 @@ You can skip all of them if you never open `/admin`. Vercel only picks up a chan
 
 Every address has its own title and description in its `page.tsx`. Project pages build theirs from the project file. The rest is small:
 
-- `src/app/sitemap.ts` lists every page and picks up new projects by itself.
+- Search should land people on the main pages: home, About, Work, Services and Contact. So project pages tell search engines not to list them (`robots` in `src/app/work/[slug]/page.tsx`), they're left out of the sitemap, and their outside links are `nofollow`.
+- `src/app/sitemap.ts` lists the main pages and Privacy.
 - `src/app/robots.ts` points search engines at the sitemap.
 - `JsonLd.tsx` describes the site and me in the format search engines read. Keep it to things the site already says.
 - `opengraph-image.png` beside a page is the picture people see when they share the link.

@@ -22,7 +22,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const tools = new Intl.ListFormat("en-GB").format(project.technologies);
   return {
     title: project.title,
-    description: `${project.description} Rob Williams, a Seattle web designer, built it with ${tools}.`,
+    description: `${project.description} Work by Rob Williams, a Seattle web designer, using ${tools}.`,
+    // Search should send people to the main pages, so project pages stay out of results
+    robots: { index: false, follow: true },
   };
 }
 

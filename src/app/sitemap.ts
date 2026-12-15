@@ -1,10 +1,9 @@
-import { getAllPortfolioProjects } from "@/lib/markdown";
 import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getAllPortfolioProjects().map(({ slug }) => `/work/${slug}`);
-  return ["/", "/about", "/work", "/services", "/contact", "/privacy", ...projects].map((path) => ({
+  // Project pages stay out on purpose so search focuses on the main pages
+  return ["/", "/about", "/work", "/services", "/contact", "/privacy"].map((path) => ({
     url: `${SITE_URL}${path}`,
   }));
 }

@@ -43,9 +43,10 @@ export function InfoCard({ title, children }: { title: string; children: ReactNo
   );
 }
 
+// An outside link that search engines should not follow
 export function LinkButton({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={vintageButtonClass()}>
+    <a href={href} target="_blank" rel="nofollow noopener noreferrer" className={vintageButtonClass()}>
       {children}
     </a>
   );
