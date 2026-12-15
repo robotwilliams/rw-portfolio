@@ -5,7 +5,7 @@ slug: "sbn-philadelphia"
 category: "Web Development"
 client: "SBN Philadelphia"
 duration: "2 months"
-date: "2021-06-20"
+date: "2017-10-20"
 featured: false
 live_url: "https://sbnphiladelphia.org"
 github_url: ""
@@ -13,7 +13,7 @@ technologies: ["WordPress", "PHP", "CSS3", "JavaScript", "MySQL"]
 gallery: []
 ---
 
-SBN stands for the Sustainable Business Network of Greater Philadelphia. Local businesses join to find each other and learn how to run in a greener way. Their website had to work for members and for people who had never heard of them.
+SBN stands for the Sustainable Business Network of Greater Philadelphia. Local businesses join to find each other and learn how to go green. Their website had to work for members and for people who had never heard of them.
 
 # What's on It
 

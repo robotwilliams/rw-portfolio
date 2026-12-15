@@ -75,7 +75,7 @@ export default function Controls() {
           setScene(value);
         }}
       />
-      <p>Live matches your weather and clock. A refresh resets everything.</p>
+      <p>Live matches your weather and clock. Changes last until you refresh.</p>
     </div>
   );
 }

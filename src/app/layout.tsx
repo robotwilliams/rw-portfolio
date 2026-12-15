@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Robot Williams",
   },
   description:
-    "I'm Rob Williams, also known as Robot Williams. I design and build websites in Seattle and work remotely. My portfolio works like an old desktop computer.",
+    "I'm Rob Williams, also known as Robot Williams. I design and build websites in Seattle and remotely. My portfolio works like an old desktop computer.",
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: SITE_NAME, url: "./" },
   twitter: { card: "summary_large_image" },

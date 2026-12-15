@@ -51,7 +51,7 @@ export default function ContactForm() {
     if (!name || !email || !message) {
       fail(
         !name ? "name" : !email ? "email" : "message",
-        "Name, email, and a message are required."
+        "Fill in your name, email and message."
       );
       return;
     }
@@ -100,7 +100,7 @@ export default function ContactForm() {
 
       {sent && (
         <p className="form-note success" role="status">
-          Your email app should open with this message addressed to {CONTACT_EMAIL}.
+          Your email app should open with your note. If not, write to {CONTACT_EMAIL}.
         </p>
       )}
 

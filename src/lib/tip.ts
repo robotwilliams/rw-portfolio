@@ -109,7 +109,7 @@ export function tipEquals(state: TipState): TipState {
 }
 
 export function tipStatus(state: TipState): string {
-  if (state.display === "nope") return "That will not work.";
+  if (state.display === "nope") return "That won't work.";
   if (state.tip !== null) return `Tip ${state.tip}`;
   if (state.typing === "rate") return "The rate.";
 

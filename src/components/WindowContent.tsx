@@ -11,7 +11,7 @@ function WorkPage({ projects }: { projects: ProjectView[] }) {
   return (
     <PageLayout
       title="Work"
-      description="Things I've worked on. Click a folder to peek inside."
+      description="Things I've worked on. Open a folder to look inside."
       icon="work"
     >
       <ContentSection title="Projects">

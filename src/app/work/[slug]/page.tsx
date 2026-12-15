@@ -18,10 +18,11 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getPortfolioProject((await params).slug);
   if (!project) return {};
 
-  const tools = new Intl.ListFormat("en").format(project.technologies);
+  // British English lists leave out the last comma, like the rest of the site
+  const tools = new Intl.ListFormat("en-GB").format(project.technologies);
   return {
     title: project.title,
-    description: `${project.description} Built by Rob Williams, a Seattle web designer, with ${tools}.`,
+    description: `${project.description} Rob Williams, a Seattle web designer, built it with ${tools}.`,
   };
 }
 

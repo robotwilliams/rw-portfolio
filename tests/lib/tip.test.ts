@@ -67,7 +67,7 @@ describe("tip", () => {
     const paid = tipPreset({ ...bill("5"), display: "-5" }, 20);
 
     expect(paid.display).toBe("nope");
-    expect(tipStatus(paid)).toBe("That will not work.");
+    expect(tipStatus(paid)).toBe("That won't work.");
   });
 
   it("rounds a half cent up at any typed rate", () => {

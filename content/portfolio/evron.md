@@ -5,7 +5,7 @@ slug: "evron"
 category: "Web Development"
 client: "Evron"
 duration: "3 months"
-date: "2021-03-15"
+date: "2017-05-15"
 featured: false
 live_url: ""
 github_url: ""

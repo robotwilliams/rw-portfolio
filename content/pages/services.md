@@ -1,6 +1,6 @@
 ---
 title: Services
-description: "Web design, frontend development, brand and print."
+description: "Web design, frontend development, brand, print and digital art."
 ---
 
 ## Web Design
@@ -13,7 +13,7 @@ I build responsive, accessible websites and web apps with HTML, CSS, JavaScript,
 
 ## Website Redesigns
 
-If your site is slow, confusing or hard to update, I find out why. Then I repair it or redesign it, whichever makes more sense.
+If your site is slow, confusing or hard to update, I find out why. Then I fix it or redesign it, whichever makes more sense.
 
 ## Brand Design
 
@@ -25,7 +25,7 @@ I design printed pieces that match your website and your brand, with clear layou
 
 ## Digital Art
 
-I create icons and pixel art for websites and interfaces. The artwork on this site is a working example.
+I make icons and pixel art for websites and interfaces. The artwork on this site is a working example.
 
 ## Start a Project
 

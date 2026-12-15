@@ -5,7 +5,7 @@ slug: "springboard-collaborative"
 category: "Web Development"
 client: "Springboard Collaborative"
 duration: "4 months"
-date: "2020-11-20"
+date: "2016-11-15"
 featured: false
 live_url: "https://springboardcollaborative.org"
 github_url: ""
@@ -13,7 +13,7 @@ technologies: ["WordPress", "PHP", "CSS3", "JavaScript", "MySQL", "LMS"]
 gallery: []
 ---
 
-Springboard Collaborative is a nonprofit that works on closing the literacy gap. Teachers, parents and donors all use the site, and they all come for different reasons.
+Springboard Collaborative is a nonprofit that works on closing the literacy gap. Teachers, parents and donors all use the site for different reasons.
 
 # One Site, Three Crowds
 

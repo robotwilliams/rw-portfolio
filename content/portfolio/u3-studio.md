@@ -5,7 +5,7 @@ slug: "u3-studio"
 category: "Web Development"
 client: "U3 Studio"
 duration: "2 months"
-date: "2020-08-10"
+date: "2018-08-10"
 featured: false
 live_url: ""
 github_url: ""

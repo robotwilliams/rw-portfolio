@@ -24,7 +24,7 @@ slug: "smps-new-york"
 category: "Web Development"
 client: "SMPS New York"
 duration: "4 months"
-date: "2021-09-10"
+date: "2018-03-10"
 featured: false
 live_url: "https://smpsny.org"
 github_url: ""
