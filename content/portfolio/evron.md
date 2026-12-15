@@ -17,7 +17,7 @@ Evron is a lifestyle brand that sells sustainable products. They needed an onlin
 
 # The Brand
 
-I worked on the logo, the colors and the type. We went for something clean and simple with natural colors, so the products could do the talking.
+I worked on the logo, the colors and the type. We kept it simple, with natural colors that let the products stand out.
 
 # The Store
 

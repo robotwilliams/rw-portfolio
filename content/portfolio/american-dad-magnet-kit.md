@@ -22,4 +22,4 @@ This kit lets you dress up Roger, the alien from American Dad!, with mix-and-mat
 
 # The Design
 
-The box and the book both carry the show's logo with a lineup of Roger in disguise on the front. The magnets are cut so his outfits, hats and glasses swap on and off.
+Both the box and the book carry the show's logo and a lineup of Roger in his disguises. The magnets are cut so his outfits, hats and glasses swap on and off.

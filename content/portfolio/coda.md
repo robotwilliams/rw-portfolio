@@ -35,13 +35,13 @@ gallery:
     height: 992
 ---
 
-Coda is a young adult novel by Emma Trevayne. It's set in a future where music is an addictive drug used to keep people in line. I designed it while I was a book designer at Perseus Books, for their Running Press imprint.
+Coda is a young adult novel by Emma Trevayne. It's set in a future where music is an addictive drug used to keep people in line. It was one of the books I designed at Perseus Books for the Running Press imprint.
 
 # The Cover
 
 I went for a worn, modern look. Audio cables wind around a record and the title looks like a rough old print. Coda is also a musical symbol, so I worked one into the O.
 
-The back cover carries on with the same art, with "Play Me" spelled out next to a string of binary.
+The art carries on to the back, where "Play Me" is spelled out next to a string of binary.
 
 # The Inside
 

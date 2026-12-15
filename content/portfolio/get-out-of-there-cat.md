@@ -35,7 +35,7 @@ gallery:
     height: 768
 ---
 
-Get Out of There, Cat! is a gift book based on Kristina Knapp's blog of the same name. It's full of photos of cats in places they shouldn't be, with silly captions the editor pulled from the blog. I designed it while I was a book designer at Perseus Books, for their Running Press imprint.
+Get Out of There, Cat! is a gift book based on Kristina Knapp's blog of the same name. It's full of photos of cats in places they shouldn't be, with silly captions the editor pulled from the blog. Running Press published it, and I designed it during my time at Perseus Books.
 
 # The Design
 

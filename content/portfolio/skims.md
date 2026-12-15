@@ -32,4 +32,4 @@ SKIMS is Kim Kardashian's shapewear and clothing brand. The online store launche
 
 # My Part
 
-I was one of the frontend developers on the team that built and launched the site. My work was mostly page templates, layouts and typography, keeping the clean, simple look consistent from the home page down to the product pages.
+I was one of the frontend developers on the launch. The designers handed off their designs and I built them into working pages. Everything was new, so most of my time went into building pages from scratch and having them ready for opening day.

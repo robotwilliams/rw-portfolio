@@ -27,7 +27,7 @@ gallery:
     height: 465
 ---
 
-Thomas Hardy: The Complete Novels in One Sitting sums up all 14 of Hardy's novels in one small hardcover. I designed it while I was a book designer at Perseus Books, for their Running Press imprint.
+Thomas Hardy: The Complete Novels in One Sitting sums up all 14 of Hardy's novels in one small hardcover. It's another one I designed for Running Press at Perseus Books.
 
 # The Look
 

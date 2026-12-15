@@ -33,8 +33,8 @@ Erotes Consulting advises gentlemen's clubs on legal, operational and financial 
 
 The home page says what they do in one line and offers a free consultation right under it. The colors are deep purple and gold. Further down there's a section on dancers being misclassified as contractors, which can be a costly mistake for a club.
 
-On a phone the form stays near the top, with the phone number and email above it.
+Phone visitors still find the form near the top, with the number and email above it.
 
-# How I Built It
+# The Build
 
-It's a WordPress site that works on desktops, tablets and phones.
+I built it on WordPress.

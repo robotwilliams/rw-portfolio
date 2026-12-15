@@ -32,4 +32,4 @@ UNTUCKit makes shirts cut to be worn untucked, along with a full line of clothin
 
 # My Part
 
-I was on the frontend team that built and launched the site. I worked on page templates and layouts and set up typography styles, so the home page, collections and product pages all read as one store on any screen.
+I worked on the frontend team for the online store. Their designers sent over the designs and I turned them into page templates for the home page, collections and product pages. Each template had to work with whatever products went into it, on any screen.

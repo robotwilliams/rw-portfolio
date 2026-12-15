@@ -34,7 +34,7 @@ gallery:
     height: 823
 ---
 
-Be Kind is a small hardcover of Peanuts quotes and comics for kids and grown-ups. The art is all Charles M. Schulz. I did the type and the layout while I was a book designer at Perseus Books, for their Running Press imprint.
+Be Kind is a small hardcover of Peanuts quotes and comics for kids and grown-ups. The art is all Charles M. Schulz. I handled the type and layout for Running Press while I was at Perseus Books.
 
 # The Type
 

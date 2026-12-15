@@ -37,10 +37,10 @@ Planetary Group promotes musicians on the radio and online. They have offices in
 
 # The Site
 
-The home page opens on a concert crowd with "Music Promotion Done Right" on top. A contact form sits right next to it, so an artist can reach out without hunting for a page. Below that, each service gets an icon and a short pitch: radio promotion, online promotion, consulting and event and festival promotion.
+A concert crowd fills the top of the home page, with "Music Promotion Done Right" over it. A contact form sits right next to it, so an artist can reach out without hunting for a page. Below that, each service gets an icon and a short pitch: radio promotion, online promotion, consulting and event and festival promotion.
 
-On a phone everything stacks into one column and the office map is easy to find.
+Everything stacks into one column on a phone, and the office map is easy to find.
 
 # How I Built It
 
-It's a WordPress site with my own HTML, CSS and JavaScript on top. I kept the code in Git.
+WordPress runs underneath, with my own HTML, CSS and JavaScript on top. I kept the code in Git.

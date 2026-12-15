@@ -37,8 +37,8 @@ Schmidt, Kirifides & Rassias is a law firm in Media, Pennsylvania. They help peo
 
 The headline says it plainly: Delaware County's workers' compensation specialists. A free consultation form sits right beside it, so asking for help takes one step. Further down is a row of results from past cases.
 
-On a tablet or phone the form moves under the headline and keeps its bright green button.
+On smaller screens the form moves under the headline and keeps its bright green button.
 
 # How I Built It
 
-It's a WordPress site with some jQuery, built to fit any screen.
+Like my other law firm sites from that time, it runs on WordPress with a bit of jQuery.

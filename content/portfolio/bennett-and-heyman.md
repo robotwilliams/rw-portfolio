@@ -36,10 +36,10 @@ Bennett & Heyman is a Maryland law firm that handles medical malpractice and cat
 
 # The Site
 
-The home page leads with a big operating room photo and one line about what the firm does. A badge points out their 70 years of experience. Below that is a video about the firm and photos of the team.
+Up top is a big operating room photo and one line about what the firm does. A badge points out their 70 years of experience. Below that is a video about the firm and photos of the team.
 
-On a phone the call button sits at the very top, where it's easy to reach.
+Phone visitors get a call button at the very top, where it's easy to reach.
 
-# How I Built It
+# The Build
 
-It's WordPress with custom PHP and a little jQuery. It works on desktops, tablets and phones.
+Under the hood it's WordPress with custom PHP and a bit of jQuery.

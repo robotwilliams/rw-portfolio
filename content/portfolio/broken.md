@@ -27,7 +27,7 @@ gallery:
     height: 600
 ---
 
-Broken is a young adult novel by Elizabeth Pulford, with illustrations by Angus Gomes. It first came out in New Zealand. I redesigned it while I was a book designer at Perseus Books, for their Running Press imprint.
+Broken is a young adult novel by Elizabeth Pulford, with illustrations by Angus Gomes. It first came out in New Zealand. I redesigned it for Running Press, part of Perseus Books, where I worked as a book designer.
 
 # The Cover
 

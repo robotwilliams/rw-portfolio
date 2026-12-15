@@ -25,7 +25,7 @@ gallery:
     height: 900
 ---
 
-Edgewater Landscapes takes care of yards and gardens for homes and businesses. They needed a website that showed what they do and made it easy to get in touch.
+Edgewater Landscapes takes care of yards and gardens for homes and businesses. Their website needed to show what they do and make getting in touch easy.
 
 # The Site
 

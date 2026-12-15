@@ -30,10 +30,10 @@ gallery:
     height: 1280
 ---
 
-City Harvest helps feed the more than one million New Yorkers who face hunger each year. This is a poster campaign I designed for the subway.
+City Harvest helps feed the more than one million New Yorkers who face hunger each year. I designed this poster campaign for them to run in the subway.
 
 # The Posters
 
 Each poster gets one big line and one simple picture. We Produce! has a pea pod full of skyscrapers. We Cook! puts the skyline in a frying pan. We Deliver! packs the city into a grocery bag.
 
-The big type and bright colors are there to pull people in, so they stop and read the small print about how City Harvest works.
+The big type and bright colors pull people in. Once they stop, the small print explains how City Harvest works.
