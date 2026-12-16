@@ -1,7 +1,8 @@
 import { sendGTMEvent } from "@next/third-parties/google";
 import { StrictMode } from "react";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import PageLoadWrapper from "@/components/PageLoadWrapper";
+import { bootScript } from "@/lib/boot";
 import { BOOT_LINES } from "@/lib/boot-messages";
 
 jest.mock("@next/third-parties/google", () => ({ sendGTMEvent: jest.fn() }));
@@ -42,9 +43,45 @@ describe("boot screen", () => {
   beforeEach(() => {
     jest.useFakeTimers();
     jest.mocked(sendGTMEvent).mockClear();
+    sessionStorage.clear();
+    delete document.documentElement.dataset.booted;
+  });
+
+  // Starts a fresh page in the same tab
+  const reload = () => {
+    cleanup();
+    delete document.documentElement.dataset.booted;
+    new Function(bootScript)();
+    renderBoot();
+  };
+
+  it("plays once per visit", () => {
+    renderBoot();
+    run(4000);
+    reload();
+    expectDesktopReady();
+    fireEvent.keyDown(window, { key: "a" });
+    expect(sendGTMEvent).not.toHaveBeenCalled();
+
+    sessionStorage.clear();
+    reload();
+    expect(lineCount()).toBe(1);
+  });
+
+  it("still plays and ends when storage is blocked", () => {
+    const blocked = () => {
+      throw new Error("blocked");
+    };
+    jest.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    new Function(bootScript)();
+    renderBoot();
+    run(4000);
+    expectDesktopReady();
   });
 
   afterEach(() => {
+    jest.restoreAllMocks();
     jest.useRealTimers();
     window.matchMedia = matchMedia;
   });

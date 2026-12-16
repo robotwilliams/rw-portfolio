@@ -1,4 +1,5 @@
 import ConditionalLayout from "@/components/ConditionalLayout";
+import { bootScript } from "@/lib/boot";
 import { getDesktopContent } from "@/lib/markdown";
 import { sceneScript } from "@/lib/scenes";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -56,10 +57,11 @@ export default async function RootLayout({
     <html
       lang="en"
       className={`${uiFont.variable} ${bodyFont.variable} ${terminalFont.variable}`}
-      suppressHydrationWarning // The script below adds data-scene
+      suppressHydrationWarning // The scripts below add data-scene and data-booted
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: sceneScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="antialiased">
         {/* Desktop interface for main site, admin and 404 render their own page */}

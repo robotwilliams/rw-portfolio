@@ -46,7 +46,7 @@ All of it arrives with the first page, so a window opens without waiting. It als
 Say you go to `/about`.
 
 1. A tiny script in the page head picks the scenery before anything is drawn. Otherwise you would see one background flash into another.
-2. The boot screen plays. Any key or tap skips it. The real desktop is already loaded underneath and it just can't be clicked yet.
+2. The boot screen plays, once per visit. Open a new tab to see it again. Any key or tap skips it. The real desktop is already loaded underneath and it just can't be clicked yet.
 3. The desktop looks at the address and sees `/about` so the About window is open when the boot screen goes away.
 4. The words came with the page, so the window has them right away.
 
@@ -395,6 +395,7 @@ src/
     scenes.ts          Picks the scenery
     weather.ts         Names the weather
     markdown.ts        Reads the content folder
+    boot.ts            Remembers that the boot screen has played
     site.ts            Email, links and the robot's note
 tests/                 Set out the same way as src
 ```

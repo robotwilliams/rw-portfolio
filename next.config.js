@@ -30,20 +30,18 @@ const nextConfig = {
       },
     ];
   },
-  // Configure headers for security and performance
-  // async headers() {
-  //   return [
-  //     {
-  //       source: '/(.*)',
-  //       headers: [
-  //         {
-  //           key: 'X-Frame-Options',
-  //           value: 'DENY',
-  //         },
-  //       ],
-  //     },
-  //   ];
-  // },
+  // Stops other sites from framing this one and browsers from guessing file types
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ],
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

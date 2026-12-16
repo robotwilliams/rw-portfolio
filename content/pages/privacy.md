@@ -25,7 +25,7 @@ The desktop shows the weather near you and the name of the nearest city. My web 
 
 ## Your browser
 
-The site remembers which background you saw last so it can show you a different one next time. That stays in your browser.
+The site remembers which background you saw last so it can show you a different one next time. It also remembers that you've seen the start-up screen, so it only plays once per visit. Both stay in your browser.
 
 ## Opting out
 

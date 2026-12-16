@@ -52,6 +52,11 @@ export default function ProjectWindow({ project }: { project: ProjectView }) {
           <ContentSection title="Project Details">
             <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
           </ContentSection>
+          <ContentSection title="Need Something Similar?">
+            <p className="prose">
+              <a href="/contact">Tell me about your project</a>. A rough idea is plenty to get started.
+            </p>
+          </ContentSection>
         </div>
       </div>
     </PageLayout>

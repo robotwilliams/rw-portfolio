@@ -1,4 +1,4 @@
-/* Boot screen: a small CRT terminal shown over the desktop on first load. */
+/* Boot screen: a small CRT terminal shown over the desktop once per visit. */
 
 .boot {
   --boot-glass: #150c2e;
@@ -38,6 +38,11 @@
   color: var(--boot-text);
   font: 400 var(--boot-size) / var(--boot-row) var(--font-terminal, monospace);
   user-select: none;
+}
+
+/* Already seen this visit, so it never flashes up before React removes it */
+[data-booted] .boot {
+  display: none;
 }
 
 /* Scanlines */
