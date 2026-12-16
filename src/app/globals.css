@@ -1407,7 +1407,7 @@
     display: flex;
     justify-content: center;
     padding: 12px 12px 14px;
-    background: linear-gradient(#aaddd7 2px, #73bfba 0 calc(100% - 4px), #469895 0);
+    background: linear-gradient(var(--teal-light) 2px, var(--teal) 0 calc(100% - 4px), var(--teal-dark) 0);
   }
 
   .start-menu-banner > .pixel-icon {
