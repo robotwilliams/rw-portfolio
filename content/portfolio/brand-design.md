@@ -1,8 +1,8 @@
 ---
 title: "Edgewater Landscapes LLC"
-description: "A website for a landscaping company."
+description: "A website and brand identity for a landscaping company."
 slug: "brand-design"
-category: "Design"
+category: "Web Development, Design"
 client: "Edgewater Landscapes LLC"
 duration: "3 months"
 date: "2022-01-15"
@@ -32,6 +32,10 @@ Edgewater Landscapes takes care of yards and gardens for homes and businesses. T
 I kept it short. There's a big garden photo up top, then who they are, what they offer and how to reach them. The greens and browns come from the work itself.
 
 On a phone the menu folds away behind a button, so the photo still gets plenty of room.
+
+# The Brand
+
+I designed their brand identity too, including the logo.
 
 # How I Built It
 

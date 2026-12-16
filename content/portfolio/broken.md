@@ -3,7 +3,7 @@ title: Broken
 description: A cover and interior redesign for a young adult novel.
 slug: broken
 category: 'Print, Design'
-client: Running Press
+client: ''
 date: '2013-08-01'
 featured: false
 live_url: ''

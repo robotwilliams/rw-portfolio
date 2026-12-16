@@ -3,7 +3,7 @@ title: 'Peanuts: Be Brave'
 description: Type and layout for a second Peanuts gift book.
 slug: peanuts-be-brave
 category: 'Print, Design, Typography'
-client: Running Press
+client: ''
 date: '2013-04-23'
 featured: false
 live_url: ''

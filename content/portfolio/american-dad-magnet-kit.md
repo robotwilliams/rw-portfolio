@@ -3,7 +3,7 @@ title: 'American Dad! Magnet Kit'
 description: A magnet kit for dressing up Roger the alien.
 slug: american-dad-magnet-kit
 category: 'Product Design, Design'
-client: Running Press
+client: ''
 date: '2014-09-15'
 featured: false
 live_url: ''

@@ -1,6 +1,6 @@
 ---
 title: "Evron"
-description: "An online store and a brand to go with it."
+description: "An online store for a lifestyle brand."
 slug: "evron"
 category: "Web Development"
 client: "Evron"
@@ -9,15 +9,11 @@ date: "2017-05-15"
 featured: false
 live_url: ""
 github_url: ""
-technologies: ["Shopify", "Liquid", "CSS3", "JavaScript", "Figma"]
+technologies: ["Shopify", "Liquid", "CSS3", "JavaScript"]
 gallery: []
 ---
 
-Evron is a lifestyle brand that sells sustainable products. They needed an online store and a look to go with it, so this project was half design and half code.
-
-# The Brand
-
-I worked on the logo, the colors and the type. We kept it simple, with natural colors that let the products stand out.
+Evron is a lifestyle brand that sells sustainable products. They needed an online store.
 
 # The Store
 

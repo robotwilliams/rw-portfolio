@@ -3,7 +3,7 @@ title: Thomas Hardy
 description: 'Cover and interior design for a mini book about Thomas Hardy''s novels.'
 slug: thomas-hardy
 category: 'Print, Design'
-client: Running Press
+client: ''
 date: '2013-08-13'
 featured: false
 live_url: ''

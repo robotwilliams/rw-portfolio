@@ -13,19 +13,19 @@ I build responsive, accessible websites and web apps with HTML, CSS, JavaScript,
 
 ## Website Redesigns
 
-If your site is slow, confusing or a pain to update, I'll find out why. Then I'll fix it or redesign it, whichever makes more sense.
+If your site is slow, confusing or a pain to update, I'll find out why. Then I'll either fix it or redesign it.
 
 ## Brand Design
 
-Logos come first, then the type and colors that fit them. For [Evron](/work/evron) I worked on the visual identity and built the online store.
+Logos come first, then the type and colors that fit them. I did the brand identity for [HyTek Computer Solutions](/work/hytek-computer-solutions) and [Edgewater Landscapes](/work/brand-design).
 
 ## Print Design
 
-Over the years I've designed books, posters and banners. Whatever you need printed, I'll make it match your website and brand, with clean layouts and type that's easy to read.
+Over the years I've designed books, posters and banners. Anything you need printed will match your website and brand. The layouts stay clean and the type stays easy to read.
 
 ## Digital Art
 
-The icons and pixel art on this site are my own, and I draw them for other websites and apps too.
+The icons and pixel art on this site are my own. I draw them for other websites and apps too.
 
 ## Start a Project
 

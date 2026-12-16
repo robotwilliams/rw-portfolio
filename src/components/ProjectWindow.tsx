@@ -13,8 +13,12 @@ export default function ProjectWindow({ project }: { project: ProjectView }) {
       <div className="project-layout">
         <aside className="project-facts" aria-label="Project Overview">
           <dl>
-            <dt>Client</dt>
-            <dd>{project.client}</dd>
+            {project.client && (
+              <>
+                <dt>Client</dt>
+                <dd>{project.client}</dd>
+              </>
+            )}
             {project.duration && (
               <>
                 <dt>Duration</dt>
