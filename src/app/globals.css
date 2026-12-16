@@ -841,7 +841,7 @@
     background: var(--ink);
     color: var(--paper);
     font-family: var(--font-ui), sans-serif;
-    font-size: min(32px, 6vw);
+    font-size: min(32px, 7vw);
     line-height: 1.2;
     text-wrap: balance;
   }
@@ -2319,7 +2319,7 @@
 
     .wordmark > p {
       padding-block: 2px;
-      font-size: min(24px, 6vw);
+      font-size: 24px;
     }
 
     .hero-actions {
@@ -2347,17 +2347,6 @@
 
     .page-header p {
       font-size: 16px;
-    }
-  }
-
-  /* Sideways phones are short, so the intro goes on one line */
-  @media (max-height: 480px) and (min-width: 560px) {
-    .wordmark > p {
-      font-size: min(24px, 3.2vw);
-    }
-
-    .wordmark > p br {
-      display: none;
     }
   }
 

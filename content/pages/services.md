@@ -9,15 +9,7 @@ The first step is working out how the site should be organized and how people wi
 
 ## Frontend Development
 
-I build responsive, accessible websites and web apps with HTML, CSS, JavaScript, TypeScript, React and Next.js. I can also set up a custom CMS your team can update without calling a developer. I go with the simplest tool that does the job well.
-
-## WordPress
-
-I build WordPress sites and write the custom PHP when a project needs it. [SMPS New York](/work/smps-new-york) has a member area and an events calendar. [SBN Philadelphia](/work/sbn-philadelphia) has a business directory you can search. [Springboard Collaborative](/work/springboard-collaborative) has a learning system.
-
-## Online Stores
-
-I build Shopify stores and customize the templates to fit the brand. I built the store for [Evron](/work/evron) and worked on the frontend for [SKIMS](/work/skims) and [UNTUCKit](/work/untuckit).
+I build responsive, accessible websites and web apps with HTML, CSS, JavaScript, TypeScript, React and Next.js. That covers WordPress sites, online stores and custom CMSs your team can update without calling a developer. I go with the simplest tool that does the job well.
 
 ## Website Redesigns
 
@@ -37,4 +29,4 @@ The icons and pixel art on this site are my own, and I draw them for other websi
 
 ## Start a Project
 
-[Tell me a bit about your project](/contact). A rough idea is plenty to get started. I'm in Seattle and work with clients here and remotely.
+[Tell me a bit about your project](/contact). A rough idea is plenty to get started.

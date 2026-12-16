@@ -226,11 +226,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
       >
         <DesktopSky>
           <Wordmark className="wordmark-name">Robot Williams</Wordmark>
-          <p>
-            Rob Williams. Frontend Maker.{" "}
-            <br />
-            I design and build websites in Seattle.
-          </p>
+          <p>Rob Williams. Frontend Maker.</p>
           <div className="hero-actions">
             <a
               href={WORK_PATH}
