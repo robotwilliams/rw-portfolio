@@ -1,17 +1,17 @@
 ---
 title: About
-description: Web designer and frontend developer in Seattle.
+description: Frontend developer and designer in Seattle.
 ---
 
 ## Hello
 
-My name is Rob Williams and I'm a web designer and frontend developer in Seattle. I design websites and write the code behind them. That way very little gets lost between the two.
+My name is Rob Williams and I'm a frontend developer and designer in Seattle. I design websites and write the code behind them. That way very little gets lost between the two.
 
 My clients are businesses, nonprofits and creative studios. Some are here in Seattle and some are remote. I also have a soft spot for old operating systems and pixel art. That's how my portfolio ended up looking like a desktop.
 
 ## What I Do
 
-Print came first. I designed books in-house and freelance. I did a little illustration on the side too. These days I do web design and frontend development. Brand and print work often comes along with it. Some projects start from scratch. Others are redesigns, web apps or existing sites that could be faster or easier to keep up. There's more on the [Services](/services) page.
+Print came first. I designed books in-house and freelance. I did a little illustration on the side too. These days I do frontend development and UI design. Brand and print work often comes along with it. Some projects start from scratch. Others are redesigns, web apps or existing sites that could be faster or easier to keep up. There's more on the [Services](/services) page.
 
 ## How I Work
 

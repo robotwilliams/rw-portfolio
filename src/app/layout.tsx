@@ -27,7 +27,7 @@ const terminalFont = VT323({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Rob Williams | Web Designer and Developer in Seattle",
+    default: "Rob Williams | Frontend Developer and Designer in Seattle",
     template: "%s | Robot Williams",
   },
   description:

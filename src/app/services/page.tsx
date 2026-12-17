@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Web Design and Frontend Development",
+  title: "Frontend Development and UI Design",
   description:
-    "Seattle web designer and frontend developer. I build websites and do brand, print and digital art for clients in the Northwest, Philadelphia and remotely.",
+    "Seattle frontend developer and designer. I build websites and do brand, print and digital art for clients in the Northwest, Philadelphia and remotely.",
 };
 
 // The layout draws the desktop and its windows

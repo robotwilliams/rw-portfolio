@@ -1,9 +1,9 @@
 ---
 title: Services
-description: "Web design, frontend development, brand, print and digital art."
+description: "Frontend development, UI design, brand, print and digital art."
 ---
 
-## Web Design
+## UI Design
 
 The first step is working out how the site should be organized and how people will find their way around it. Then I design pages that work as well on a phone as on a big screen.
 

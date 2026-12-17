@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Web Design and Development Work",
+  title: "Frontend Development and UI Design Work",
   description:
     "Websites, books, posters and more, with work for Evergreen Moving Systems, SMPS New York and Springboard Collaborative. Open a folder to look inside.",
 };

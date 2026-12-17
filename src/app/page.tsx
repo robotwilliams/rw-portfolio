@@ -18,7 +18,7 @@ export default function HomePage() {
           "@type": "Person",
           name: "Rob Williams",
           alternateName: "Robot Williams",
-          jobTitle: "Web Designer and Frontend Developer",
+          jobTitle: "Frontend Developer and Designer",
           workLocation: { "@type": "Place", name: "Seattle, Washington" },
           url: `${SITE_URL}/`,
           sameAs: SOCIAL_LINKS.map(({ url }) => url),
