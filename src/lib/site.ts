@@ -20,7 +20,7 @@ export const SOCIAL_LINKS = [
   {
     name: "LinkedIn",
     handle: "Robert Williams",
-    url: "https://www.linkedin.com/pub/robert-williams/30/80b/5b0",
+    url: "https://www.linkedin.com/in/robotwilliams",
     icon: "case",
   },
   {
