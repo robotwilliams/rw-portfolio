@@ -9,7 +9,7 @@ export interface StickyNoteProps {
 
 export default function StickyNote({ featured, onClose }: StickyNoteProps) {
   return (
-    <aside className="retro-window sticky-note" aria-label={NOTE.title}>
+    <aside className="retro-window sticky-note" aria-label={NOTE.title} data-place={NOTE.title}>
       <WindowTitlebar title={NOTE.title} icon="note" onClose={onClose} />
       <div className="sticky-note-paper">
         {NOTE.lines.map((line) => (

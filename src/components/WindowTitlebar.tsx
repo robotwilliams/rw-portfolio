@@ -38,6 +38,7 @@ export default function WindowTitlebar({
           <button
             type="button"
             className="window-button close"
+            data-track="Close"
             onClick={onClose}
             aria-label={`Close ${title} window`}
           />

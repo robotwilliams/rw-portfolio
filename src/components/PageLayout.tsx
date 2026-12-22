@@ -36,7 +36,7 @@ export function ContentSection({ title, children }: { title: string; children: R
 
 export function InfoCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="info-card">
+    <div className="info-card" data-looks-pressable={`Category: ${title}`}>
       <strong>{title}</strong>
       <span>{children}</span>
     </div>
@@ -44,9 +44,15 @@ export function InfoCard({ title, children }: { title: string; children: ReactNo
 }
 
 // An outside link that search engines should not follow
-export function LinkButton({ href, children }: { href: string; children: ReactNode }) {
+export function LinkButton({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} target="_blank" rel="nofollow noopener noreferrer" className={vintageButtonClass()}>
+    <a
+      href={href}
+      target="_blank"
+      rel="nofollow noopener noreferrer"
+      className={vintageButtonClass()}
+      data-track={children}
+    >
       {children}
     </a>
   );

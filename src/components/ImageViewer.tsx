@@ -87,6 +87,7 @@ export default function ImageViewer({ images, index, onShow, onClose }: ImageVie
           target="_blank"
           rel="noopener noreferrer"
           className={vintageButtonClass({ variant: "face" })}
+          data-track="Full size photo"
         >
           Full size
           <PixelGlyph name="arrow-out" />

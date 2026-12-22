@@ -1,11 +1,10 @@
 "use client";
 
-import { sendGTMEvent } from "@next/third-parties/google";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { RESUME_URL } from "@/lib/site";
-import { placeOf, trackedName } from "@/lib/track";
+import { placeOf, track, trackedName, useRapidClicks } from "@/lib/track";
 import { nextZIndex } from "@/lib/window-layout";
 import type { DesktopContent } from "@/types";
 import CrtGlass from "./CrtGlass";
@@ -125,24 +124,60 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
     setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, isMinimized: true } : w)));
 
   const toggleMenu = (menu: "start" | "tray") => {
-    if (menu === "start" && openMenu !== "start") sendGTMEvent({ event: "start_menu_open" });
+    if (menu === "start" && openMenu !== "start") track("start_menu_open");
     setOpenMenu((prev) => (prev === menu ? null : menu));
   };
 
   // Where the last click happened, so a window can say where it was opened from
   const lastClickPlace = useRef<string>(undefined);
 
-  // Counts each newly opened window. The first ones came with the page view.
+  // Counts each newly opened window, in order. The first ones came with the page view.
   // Photo windows are counted as image_view by the gallery instead.
   const countedIds = useRef(windows.map(({ id }) => id));
+  const openCount = useRef(0);
   useEffect(() => {
     windows
       .filter(({ id, icon }) => !countedIds.current.includes(id) && icon !== "image")
       .forEach(({ title }) =>
-        sendGTMEvent({ event: "window_open", window_name: title, opened_from: lastClickPlace.current })
+        track("window_open", {
+          window_name: title,
+          opened_from: lastClickPlace.current,
+          open_number: ++openCount.current,
+        })
       );
     countedIds.current = windows.map(({ id }) => id);
   }, [windows]);
+
+  // Counts clicks on things that only look like buttons, and quick clicks in one spot.
+  // Quick clicks are normal in the apps, on photos and on words, where they select text.
+  const isRapidClick = useRapidClicks();
+  const countConfusion = (e: React.MouseEvent) => {
+    const target = e.target as Element;
+    const source_window = placeOf(target);
+
+    const lookalike = target.closest("[data-looks-pressable]")?.getAttribute("data-looks-pressable");
+    if (lookalike) track("dead_click", { button_name: lookalike, source_window });
+
+    const isKeyboard = e.detail === 0;
+    if (isKeyboard || target.closest(".calculator, .paint, .image-viewer")) return;
+    if (!isRapidClick(e)) return;
+
+    const control = target.closest("button, a");
+    if (!control && target.closest("p, li, dt, dd, h1, h2, h3, input, textarea")) return;
+
+    track("rapid_clicks", {
+      button_name: control ? trackedName(control) : "Not a button",
+      source_window,
+    });
+  };
+
+  // Counts that text was copied and where, never the text itself
+  const countCopy = (e: React.ClipboardEvent) => {
+    const target = e.target as Element;
+    if (target.closest("input, textarea") || !getSelection()?.toString()) return;
+
+    track("text_copy", { source_window: placeOf(target) });
+  };
 
   // Counts named buttons and email links. Links between pages open a window
   // instead of reloading the desktop.
@@ -152,17 +187,15 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
 
     const tracked = target.closest("[data-track]");
     if (tracked) {
-      sendGTMEvent({
-        event: "button_click",
-        button_name: trackedName(tracked),
-        source_window: placeOf(tracked),
-      });
+      track("button_click", { button_name: trackedName(tracked), source_window: placeOf(tracked) });
     }
+
+    countConfusion(e);
 
     const link = target.closest("a");
     const href = link?.getAttribute("href");
     if (href?.startsWith("mailto:")) {
-      sendGTMEvent({ event: "email_click", source_window: placeOf(link) });
+      track("email_click", { source_window: placeOf(link) });
     }
 
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -223,6 +256,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
           if (!(e.target as Element).closest(".desktop-icon")) setSelectedIcon(null);
         }}
         onClick={handleClick}
+        onCopy={countCopy}
       >
         <DesktopSky>
           <Wordmark className="wordmark-name">Robot Williams</Wordmark>
@@ -271,6 +305,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
           <RetroWindow
             key={w.id}
             title={w.title}
+            place={w.place}
             icon={w.icon}
             index={index}
             zIndex={w.zIndex}

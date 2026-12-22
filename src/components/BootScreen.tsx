@@ -1,9 +1,9 @@
 "use client";
 
-import { sendGTMEvent } from "@next/third-parties/google";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { preload } from "react-dom";
 import { BOOT_LINES } from "@/lib/boot-messages";
+import { track } from "@/lib/track";
 
 // Time each step stays up before the next one, in milliseconds.
 // POWER_OFF matches the boot-off animation in boot.css.
@@ -42,37 +42,42 @@ export default function BootScreen({ onDone }: BootScreenProps) {
   const [closing, setClosing] = useState(false);
   const shown = reducedMotion ? BOOT_LINES.length : step;
 
+  const end = useCallback(
+    (event: "boot_finish" | "boot_skip") => {
+      track(event);
+      if (reducedMotion) onDone();
+      else setClosing(true);
+    },
+    [reducedMotion, onDone]
+  );
+
   useEffect(() => {
-    const close = () => setClosing(true);
+    const finish = () => end("boot_finish");
 
     function nextStep(): [() => void, number] {
-      if (reducedMotion) return [onDone, STILL];
+      if (reducedMotion) return [finish, STILL];
       if (closing) return [onDone, POWER_OFF];
-      if (step === BOOT_LINES.length) return [close, LAST_LINE];
+      if (step === BOOT_LINES.length) return [finish, LAST_LINE];
       const { kind } = BOOT_LINES[step - 1];
       return [() => setStep(step + 1), kind === "command" ? COMMAND : OUTPUT];
     }
 
     const timer = setTimeout(...nextStep());
     return () => clearTimeout(timer);
-  }, [step, closing, reducedMotion, onDone]);
+  }, [step, closing, reducedMotion, onDone, end]);
 
   // Once it is closing there is nothing left to skip
   useEffect(() => {
     if (closing) return;
 
-    const skip = () => {
-      sendGTMEvent({ event: "boot_skip" });
-      if (reducedMotion) onDone();
-      else setClosing(true);
-    };
+    const skip = () => end("boot_skip");
     window.addEventListener("keydown", skip);
     window.addEventListener("pointerdown", skip);
     return () => {
       window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
     };
-  }, [closing, reducedMotion, onDone]);
+  }, [closing, end]);
 
   return (
     <div className="boot" data-closing={closing || undefined}>

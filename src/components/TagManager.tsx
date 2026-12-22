@@ -1,6 +1,7 @@
 import { GoogleTagManager } from "@next/third-parties/google";
 import Script from "next/script";
 import { GOOGLE_TAG_MANAGER_ID } from "@/lib/site";
+import WebVitals from "./WebVitals";
 
 // The European Economic Area, the UK and Switzerland, where cookies need a yes first
 const NO_COOKIE_REGIONS = [
@@ -28,6 +29,7 @@ export default function TagManager() {
     <>
       <Script id="consent-default" dangerouslySetInnerHTML={{ __html: consentScript }} />
       <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
+      <WebVitals />
     </>
   );
 }

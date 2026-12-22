@@ -41,6 +41,16 @@ describe("image viewer", () => {
     );
   });
 
+  it("names photo windows after their project", () => {
+    openImage("Two");
+    fireEvent.click(screen.getByRole("link", { name: "Full size" }));
+    expect(sendGTMEvent).toHaveBeenLastCalledWith({
+      event: "button_click",
+      button_name: "Full size photo",
+      source_window: "Test Project photos",
+    });
+  });
+
   it("steps through the images in one window and wraps around", () => {
     openImage("Three");
     expect(viewer("IMG_03.PNG")).toHaveClass("active");

@@ -1,8 +1,8 @@
 "use client";
 
-import { sendGTMEvent } from "@next/third-parties/google";
 import { type FormEvent, type ReactNode, useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { track } from "@/lib/track";
 import VintageButton from "./VintageButton";
 
 type FieldName = "name" | "email" | "message";
@@ -42,7 +42,8 @@ export default function ContactForm() {
     const email = read("email");
     const message = read("message");
 
-    const fail = (field: FieldName, text: string) => {
+    const fail = (field: FieldName, problem: "empty" | "invalid", text: string) => {
+      track("form_blocked", { form_problem: `${field} ${problem}` });
       setError({ field, text });
       setSent(false);
       form.querySelector<HTMLElement>(`[name="${field}"]`)?.focus();
@@ -51,18 +52,19 @@ export default function ContactForm() {
     if (!name || !email || !message) {
       fail(
         !name ? "name" : !email ? "email" : "message",
+        "empty",
         "Fill in your name, email and message."
       );
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      fail("email", "Enter a valid email address.");
+      fail("email", "invalid", "Enter a valid email address.");
       return;
     }
 
     setError(null);
-    sendGTMEvent({ event: "generate_lead" });
+    track("generate_lead");
     const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
     const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`);
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;

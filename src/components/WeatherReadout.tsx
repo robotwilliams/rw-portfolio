@@ -14,7 +14,7 @@ export default function WeatherReadout({ kind, temperature, place }: Weather) {
         <PixelIcon name={icon} />
       </button>
       {isOpen && (
-        <aside className="retro-window active weather-popup" aria-label="Weather">
+        <aside className="retro-window active weather-popup" aria-label="Weather" data-place="Weather">
           <WindowTitlebar title="Weather" icon={icon} onClose={close} />
           <div className="weather-paper">
             <p className="weather-now">

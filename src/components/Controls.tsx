@@ -1,6 +1,5 @@
-import { sendGTMEvent } from "@next/third-parties/google";
 import { useContext, useState } from "react";
-import { useCountFirstUse } from "@/lib/track";
+import { track, useCountFirstUse } from "@/lib/track";
 import { WEATHER_LABELS, type WeatherKind } from "@/lib/weather";
 import { DesktopContext, type TimeOfDay } from "./DesktopContext";
 
@@ -27,11 +26,7 @@ function Control({ label, options, value, onPick }: ControlProps) {
         value={value}
         onChange={(e) => {
           onPick(e.target.value);
-          sendGTMEvent({
-            event: "scenery_change",
-            setting: label,
-            setting_value: options[e.target.value],
-          });
+          track("scenery_change", { setting: label, setting_value: options[e.target.value] });
         }}
       >
         {Object.entries(options).map(([option, name]) => (

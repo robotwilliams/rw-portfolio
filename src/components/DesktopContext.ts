@@ -16,6 +16,8 @@ export interface Scenery {
 export interface DesktopApp {
   id: string;
   title: string;
+  /** What tracking calls the window, when its title would not say much */
+  place?: string;
   icon: IconName;
   content: ReactNode;
   onClose?: () => void;

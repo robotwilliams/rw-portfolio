@@ -30,7 +30,7 @@ export default function ProjectWindow({ project }: { project: ProjectView }) {
             <dt>Technologies Used</dt>
             <dd className="tags">
               {project.technologies.map((tech) => (
-                <span key={tech} className="tag">
+                <span key={tech} className="tag" data-looks-pressable={`Tag: ${tech}`}>
                   {tech}
                 </span>
               ))}

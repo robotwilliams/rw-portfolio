@@ -56,6 +56,16 @@ describe("contact page", () => {
 
     expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid email address.");
     expect(screen.getByLabelText("Where can I reply?")).toHaveFocus();
-    expect(sendGTMEvent).not.toHaveBeenCalled();
+    expect(jest.mocked(sendGTMEvent).mock.calls).toEqual([
+      [{ event: "form_blocked", form_problem: "email invalid" }],
+    ]);
+  });
+
+  it("says which field was left empty", () => {
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(jest.mocked(sendGTMEvent).mock.calls).toEqual([
+      [{ event: "form_blocked", form_problem: "name empty" }],
+    ]);
   });
 });

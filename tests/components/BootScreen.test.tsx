@@ -58,6 +58,7 @@ describe("boot screen", () => {
   it("plays once per visit", () => {
     renderBoot();
     run(4000);
+    jest.mocked(sendGTMEvent).mockClear();
     reload();
     expectDesktopReady();
     fireEvent.keyDown(window, { key: "a" });
@@ -108,7 +109,7 @@ describe("boot screen", () => {
     run(1000);
     expectDesktopReady();
     expect(jest.getTimerCount()).toBe(0);
-    expect(sendGTMEvent).not.toHaveBeenCalled();
+    expect(jest.mocked(sendGTMEvent).mock.calls).toEqual([[{ event: "boot_finish" }]]);
   });
 
   it.each([
@@ -134,5 +135,6 @@ describe("boot screen", () => {
     expect(lineCount()).toBe(BOOT_LINES.length);
     run(1500);
     expectDesktopReady();
+    expect(jest.mocked(sendGTMEvent).mock.calls).toEqual([[{ event: "boot_finish" }]]);
   });
 });

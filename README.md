@@ -321,23 +321,37 @@ Opening a window is not a page view, so the site sends a few events of its own:
 
 | Event | When it is sent |
 | --- | --- |
-| `window_open` | A window opens. `window_name` says which one and `opened_from` says where it was opened from: another window, the Start menu, the tray menu or the desktop. Photo windows are left out |
+| `window_open` | A window opens. `window_name` says which one and `opened_from` says where it was opened from: another window, the Start menu, the tray menu or the desktop. `open_number` says if it was the first, second or third one they opened since the page loaded. Photo windows are left out |
+| `window_time` | A window has been in front for 10 seconds, 30 seconds, 1 minute or 3 minutes while the tab was showing. `window_name` and `seconds` say which |
+| `project_interest` | A project window has been in front for 30 seconds. `project` says which one |
+| `window_halfway` | Somebody scrolls to the middle of a window. `window_name` says which one. Windows that show the middle right away are left out |
 | `window_read` | Somebody scrolls to the end of a window. `window_name` says which one. Windows too short to scroll are left out |
 | `button_click` | Somebody presses a button with a `data-track` name. `button_name` is that name and `source_window` says where it was |
 | `app_use` | Somebody first uses Paint, the Calculator or Controls after opening it. `app` says which one |
 | `boot_skip` | Somebody skips the start-up screen |
+| `boot_finish` | The start-up screen plays to the end |
+| `rapid_clicks` | Somebody clicks three times fast in one spot. `button_name` and `source_window` say what and where. Paint, the Calculator, photos and text are left out |
+| `dead_click` | Somebody clicks a tag or category card, which look like buttons but do nothing. `button_name` and `source_window` say which and where |
+| `text_copy` | Somebody copies text. `source_window` says where. The text is never sent |
 | `image_view` | A project photo opens. `project` and `image_number` say which one |
 | `scenery_change` | Somebody picks a setting in Controls. `setting` and `setting_value` say which |
 | `start_menu_open` | The Start menu opens |
 | `email_click` | Somebody clicks the email address. `source_window` says which window it was in |
 | `email_copy` | Somebody copies the email address. `source_window` says which window it was in |
+| `form_blocked` | The contact form stops a send. `form_problem` is the first thing to fix, like `email empty` |
 | `generate_lead` | Somebody fills in the contact form and their email app is asked to open |
+| `web_vitals` | The browser reports a Core Web Vitals speed score. `metric_name`, `metric_value` and `metric_rating` say which, how much and how good |
+| `site_error` | A script on the site breaks. Tag Manager sends this one by itself, with `error_message` |
 
-Google Analytics also counts outbound link clicks and file downloads by itself.
+Send events with `track()` from `src/lib/track.ts`. It clears the details of the last event first, because Tag Manager remembers them. Add any new detail to the list there.
+
+Photo windows go by their project, like `SKIMS photos`, because their titles are only file names.
+
+Google Analytics also counts outbound link clicks, file downloads and starting the contact form by itself.
 
 To count a new button, give it a short, fixed `data-track` name, like `data-track="Paint: Clear"`. Never use text that changes, such as a place name. Buttons that open a window usually don't need one, because `opened_from` already says where they were.
 
-Nothing anyone types is ever sent. A new event needs a tag in Tag Manager, and each new field a custom dimension in Google Analytics, before it shows up there. The Site interactions report in Google Analytics shows all of it in one place. Contact form sends and email link clicks are marked as key events.
+Nothing anyone types is ever sent. A new event needs a tag in Tag Manager, and each new field a custom dimension in Google Analytics, before it shows up there. The Site interactions report in Google Analytics shows all of it in one place. Contact form sends, email link clicks and project interest are marked as key events.
 
 Visitors in the European Economic Area, the UK and Switzerland get no Google cookies, because the site has no cookie banner. The admin pages are never counted by Google.
 

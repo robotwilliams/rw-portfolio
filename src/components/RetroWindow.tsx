@@ -1,7 +1,7 @@
 "use client";
 
-import { sendGTMEvent } from "@next/third-parties/google";
 import { CSSProperties, useEffect, useRef, useState } from "react";
+import { track, useCountWindowTime } from "@/lib/track";
 import {
   clampWindowPosition,
   getCascadedPosition,
@@ -22,6 +22,7 @@ const MIN_HEIGHT = 160;
 
 interface RetroWindowProps {
   title: string;
+  place?: string;
   icon: IconName;
   index: number;
   zIndex: number;
@@ -65,6 +66,7 @@ function trackPointer(
 // A desktop window that can be dragged, resized, minimized and closed
 export default function RetroWindow({
   title,
+  place = title,
   icon,
   index,
   zIndex,
@@ -82,6 +84,12 @@ export default function RetroWindow({
   const windowRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const countedHalfway = useRef(false);
+
+  useCountWindowTime(windowRef, place, {
+    isCounting: isActive && !isDialog,
+    isProject: icon === "folder",
+  });
 
   // Keyboard focus follows the active window
   useEffect(() => {
@@ -108,7 +116,7 @@ export default function RetroWindow({
       ([entry]) => {
         if (!entry.isIntersecting || content.scrollHeight <= content.clientHeight) return;
 
-        sendGTMEvent({ event: "window_read", window_name: title });
+        track("window_read", { window_name: place });
         observer.disconnect();
       },
       { root: content }
@@ -116,7 +124,19 @@ export default function RetroWindow({
 
     observer.observe(end);
     return () => observer.disconnect();
-  }, [title, isDialog]);
+  }, [place, isDialog]);
+
+  // Counts once when somebody scrolls to the middle.
+  // A window that shows the middle from the start does not count.
+  const countHalfway = ({ currentTarget }: React.UIEvent<HTMLElement>) => {
+    const { scrollTop, clientHeight, scrollHeight } = currentTarget;
+    const middle = scrollHeight / 2;
+    if (isDialog || countedHalfway.current || clientHeight >= middle) return;
+    if (scrollTop + clientHeight < middle) return;
+
+    countedHalfway.current = true;
+    track("window_halfway", { window_name: place });
+  };
 
   useEffect(() => {
     const handleResize = () => setFrame(getDefaultFrame(index, size));
@@ -172,6 +192,7 @@ export default function RetroWindow({
         } as CSSProperties
       }
       aria-label={title}
+      data-place={place}
       onPointerDown={onActivate}
       onFocus={() => !isActive && onActivate()}
     >
@@ -182,7 +203,11 @@ export default function RetroWindow({
         onMinimize={isDialog ? undefined : onMinimize}
         onClose={onClose}
       />
-      <div ref={contentRef} className={`window-content ${isLoading ? "is-loading" : ""}`}>
+      <div
+        ref={contentRef}
+        className={`window-content ${isLoading ? "is-loading" : ""}`}
+        onScroll={countHalfway}
+      >
         {isLoading && <WindowLoader />}
         {children}
         <div ref={endRef} aria-hidden="true" />
