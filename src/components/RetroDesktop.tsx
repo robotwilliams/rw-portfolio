@@ -159,7 +159,7 @@ export default function RetroDesktop({ content, isNotFound = false }: RetroDeskt
     if (lookalike) track("dead_click", { button_name: lookalike, source_window });
 
     const isKeyboard = e.detail === 0;
-    if (isKeyboard || target.closest(".calculator, .paint, .image-viewer")) return;
+    if (isKeyboard || target.closest(".calculator, .paint, .image-viewer, .video-player")) return;
     if (!isRapidClick(e)) return;
 
     const control = target.closest("button, a");

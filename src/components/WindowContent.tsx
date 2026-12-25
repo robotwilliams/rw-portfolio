@@ -5,6 +5,7 @@ import type { DesktopApp } from "./DesktopContext";
 import PageLayout, { ContentSection, InfoCard } from "./PageLayout";
 import PixelIcon, { type IconName } from "./PixelIcon";
 import ProjectWindow from "./ProjectWindow";
+import VideoPlayer from "./VideoPlayer";
 
 function WorkPage({ projects }: { projects: ProjectView[] }) {
   // Every category in use, the busiest first
@@ -71,10 +72,26 @@ export const getApps = ({
   services,
   contact,
   projects,
+  videos,
 }: DesktopContent): DesktopApp[] => [
   getPageApp("/about", "About", "about", about),
   { id: WORK_PATH, title: "Work", icon: "work", content: <WorkPage projects={projects} /> },
   getPageApp("/services", "Services", "services", services),
+  {
+    id: "/videos",
+    title: "Videos",
+    icon: "videos",
+    size: { width: 1000, height: 860 },
+    content: (
+      <PageLayout title={videos.title} description={videos.description} icon="videos">
+        {videos.items.length > 0 ? (
+          <VideoPlayer videos={videos.items} />
+        ) : (
+          <p>Nothing on right now. Check back later.</p>
+        )}
+      </PageLayout>
+    ),
+  },
   {
     id: "/contact",
     title: "Contact",

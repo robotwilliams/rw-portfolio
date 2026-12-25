@@ -34,7 +34,7 @@ It is a Next.js app with React and TypeScript. Tailwind handles small layout bit
 ```
 content/pages/about.md
   -> src/lib/markdown.ts      reads the file and makes HTML
-  -> src/app/layout.tsx       passes every page and project to the desktop
+  -> src/app/layout.tsx       passes every page, project and video to the desktop
   -> WindowContent.tsx        puts the HTML in a window
   -> RetroDesktop.tsx         opens that window
 ```
@@ -56,7 +56,7 @@ After that you are on a desktop. Opening another window does not load a new page
 
 Next.js wants every address to have its own page. I want every address to show the same desktop. `ConditionalLayout.tsx` sorts that out. If the address belongs to the portfolio it ignores the page and shows `RetroDesktop`. Anything else like `/admin` gets its normal page.
 
-It has one catch. What the pages in `src/app/about`, `src/app/work`, `src/app/services` and `src/app/contact` draw never reaches the screen. They are there so the address exists and so search engines get a title. If you want to change what a window says then go to the markdown or `src/components/WindowContent.tsx`.
+It has one catch. What the pages in `src/app/about`, `src/app/work`, `src/app/services`, `src/app/videos` and `src/app/contact` draw never reaches the screen. They are there so the address exists and so search engines get a title. If you want to change what a window says then go to the markdown or `src/components/WindowContent.tsx`.
 
 ## Windows
 
@@ -155,6 +155,25 @@ To add a setting to Controls:
 
 To add a program, put it in `tools` at the top of `RetroDesktop.tsx`. That gives it a place in the Tools folder and by the clock.
 
+## Videos
+
+The Videos window is a small media player. It has chunky buttons, a seek bar and a green clock that shows how far along you are. Tall, wide or square, a video always shows whole.
+
+Nothing downloads until you press play. Until then you only get the cover picture. Pick a row in the playlist and it plays right away. With only one video there is no playlist and no previous or next button. When a video ends the player stops there and does not start the next one.
+
+| Key | What it does |
+| --- | --- |
+| Space or K | Play and pause |
+| Left and right arrows | Back and forward 5 seconds |
+| M | Mute |
+| F | Full screen |
+
+The keys work while you are in the Videos window. The arrows need a video that has started, and on the volume slider they change the volume.
+
+The picture gives up height first, so it and the buttons fit in the window together. `--around` in the Videos part of `globals.css` is the height of everything that isn't the picture. It is set once for normal windows and again for each short size, so change them all if you change the header or the buttons.
+
+The videos are too big for the repo, so they sit in Vercel Blob. Each one has a small markdown file that points to it. Add them in the browser, which is in [Editing from the browser](#editing-from-the-browser).
+
 ## The art direction
 
 The idea is a home computer from the 16 and 32-bit years that somebody kept in good shape. It should feel warm and a little funny but never get in the way of reading. The scenery is playful. The windows are tidy. The words are plain.
@@ -195,7 +214,7 @@ The shared parts:
 - **`PixelIcon`** draws an icon by name at 32 or 64 pixels.
 - **`PixelGlyph`** draws the tiny arrows and checks inside buttons.
 - **`VintageButton`** is every button. Links that look like buttons borrow its classes.
-- **`PageLayout`** and **`ContentSection`** give every window the same header and headings.
+- **`PageLayout`** and **`ContentSection`** give every window the same header and headings. The icon and the title line up along the top.
 - **Frames** are small SVG files in `public/images/frames`. CSS stretches the sides and leaves the corners alone.
 
 `globals.css` holds the desktop and `boot.css` holds the boot screen. Tailwind is for small one-off layout bits.
@@ -207,6 +226,7 @@ On very big monitors the whole scene is drawn larger so it does not look like a 
 1. Draw it at 32 by 32 and again at 16 by 16, with the dark outline and the colors above.
 2. Save them as `name.png` and `name-16.png` in `public/images/icons`.
 3. Add the name to `IconName` in `PixelIcon.tsx`.
+4. If a window header uses it and there are empty rows above the art, add them to `BLANK_ROWS` in `PageLayout.tsx`.
 
 ## Adding a window
 
@@ -237,8 +257,9 @@ Most of it is in `content`. The top of each page file has the heading and intro 
 
 ```
 content/
-  pages/       about.md, services.md, contact.md and privacy.md
+  pages/       about.md, services.md, videos.md, contact.md and privacy.md
   portfolio/   one file for each project
+  videos/      one file for each video
 ```
 
 A project file has its facts at the top and the write up below:
@@ -276,7 +297,32 @@ The email address, social links and the rest of the note are in `src/lib/site.ts
 
 ### Editing from the browser
 
-Go to `/admin` and log in. You can edit the About, Services, Contact and Privacy pages and any project that already exists. New projects start as a file.
+Go to `/admin` and log in. You can edit the About, Services, Videos, Contact and Privacy pages and any project that already exists. New projects start as a file. The Videos page only shows its title and description, so leave its big text box empty.
+
+Videos are the one thing you can add and delete there too:
+
+1. Press Add Video and pick an MP4 (H.264) up to 100 MB. That is the format every browser can play. iPhones save `.mov` files, so export those first.
+2. Pause on the frame you want as the cover.
+3. Give it a title, a date and a line or two, then save.
+
+The browser sends the file straight to Vercel Blob, because a request to the site can't be bigger than 4.5 MB. Then it saves `content/videos/<title>.md`:
+
+```markdown
+---
+title: Eggnog
+date: '2026-12-25'
+src: https://...
+poster: https://...
+width: 960
+height: 720
+duration: 34.7
+---
+A line or two about it.
+```
+
+To swap a file or its cover, delete the video and add it again. Deleting on the live site removes the files too. On your computer it only removes the markdown, because the live site still plays the files.
+
+The free Vercel plan holds 1 GB and sends out 10 GB a month. Go over that and the videos stop for 30 days, so keep the files small.
 
 Saving does one of two things:
 
@@ -296,6 +342,7 @@ Put these in a file called `.env.local` on your computer. On Vercel they go in t
 | `GITHUB_TOKEN` | Lets the live editor save. It needs write access to this repo |
 | `GITHUB_REPO` | Where to save. Defaults to this repo |
 | `GITHUB_BRANCH` | Which branch. Defaults to `main` |
+| `BLOB_READ_WRITE_TOKEN` | Lets the editor upload and delete videos. Vercel adds it when you connect a public Blob store |
 
 You can skip all of them if you never open `/admin`. Vercel only picks up a changed setting on the next deploy.
 
@@ -303,11 +350,11 @@ You can skip all of them if you never open `/admin`. Vercel only picks up a chan
 
 Every address has its own title and description in its `page.tsx`. Project pages build theirs from the project file. The rest is small:
 
-- Search should land people on the main pages: home, About, Work, Services and Contact. So project pages tell search engines not to list them (`robots` in `src/app/work/[slug]/page.tsx`), they're left out of the sitemap, and their outside links are `nofollow`.
+- Search should land people on the main pages: home, About, Work, Services, Videos and Contact. So project pages tell search engines not to list them (`robots` in `src/app/work/[slug]/page.tsx`), they're left out of the sitemap, and their outside links are `nofollow`.
 - `src/app/sitemap.ts` lists the main pages and Privacy.
 - `src/app/robots.ts` points search engines at the sitemap.
 - Old blog addresses under `/posts/` from the site before this one send people to Work for good (`redirects` in `next.config.js`), so links out there still land somewhere.
-- `JsonLd.tsx` describes the site and me in the format search engines read. Keep it to things the site already says.
+- `JsonLd.tsx` describes the site, each video and me in the format search engines read. Keep it to things the site already says.
 - `opengraph-image.png` beside a page is the picture people see when they share the link.
 - `public/f9b99413f508a2a78d49eb63fbed5966.txt` is the IndexNow key. It lets the site tell Bing, Yandex and others about changed pages. Keep the file name and its contents the same.
 
@@ -330,10 +377,12 @@ Opening a window is not a page view, so the site sends a few events of its own:
 | `app_use` | Somebody first uses Paint, the Calculator or Controls after opening it. `app` says which one |
 | `boot_skip` | Somebody skips the start-up screen |
 | `boot_finish` | The start-up screen plays to the end |
-| `rapid_clicks` | Somebody clicks three times fast in one spot. `button_name` and `source_window` say what and where. Paint, the Calculator, photos and text are left out |
+| `rapid_clicks` | Somebody clicks three times fast in one spot. `button_name` and `source_window` say what and where. Paint, the Calculator, photos, the video player and text are left out |
 | `dead_click` | Somebody clicks a tag or category card, which look like buttons but do nothing. `button_name` and `source_window` say which and where |
 | `text_copy` | Somebody copies text. `source_window` says where. The text is never sent |
 | `image_view` | A project photo opens. `project` and `image_number` say which one |
+| `video_play` | A video starts. `video` says which one. Carrying on after a pause is not counted again |
+| `video_finish` | A video plays to the end. `video` says which one |
 | `scenery_change` | Somebody picks a setting in Controls. `setting` and `setting_value` say which |
 | `start_menu_open` | The Start menu opens |
 | `email_click` | Somebody clicks the email address. `source_window` says which window it was in |
@@ -383,15 +432,16 @@ src/
     boot.css           The boot screen
     admin/             The editor
     api/content/       Project list for the editor
-    api/admin/         Login and saving
+    api/admin/         Login, saving and video uploads
     api/weather/       The weather near the visitor
   components/
     RetroDesktop.tsx   Icons, window list, Start menu and taskbar
     RetroWindow.tsx    One window frame
     MenuFolder.tsx     The Tools folder in the Start menu
-    WindowContent.tsx  About, Work, Services and Contact
+    WindowContent.tsx  About, Work, Services, Videos and Contact
     ProjectWindow.tsx  One project
     ImageViewer.tsx    The photo window
+    VideoPlayer.tsx    The media player and its playlist
     ContactPage.tsx    Email, links, form and the Seattle clock
     PageLayout.tsx     The header and sections inside a window
     DesktopSky.tsx     Sky, clouds, weather and ground
@@ -409,6 +459,8 @@ src/
     scenes.ts          Picks the scenery
     weather.ts         Names the weather
     markdown.ts        Reads the content folder
+    content-files.ts   Saves to the content folder, or to GitHub from the live site
+    video-file.ts      Checks a video and takes its cover before the upload
     boot.ts            Remembers that the boot screen has played
     site.ts            Email, links and the robot's note
 tests/                 Set out the same way as src

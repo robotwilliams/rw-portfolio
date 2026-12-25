@@ -41,6 +41,22 @@ export interface PageView {
   html: string;
 }
 
+/** A video. The file sits in Vercel Blob and the words are markdown. */
+export interface Video {
+  slug: string;
+  title: string;
+  date: string;
+  src: string; // Address of the MP4
+  poster: string; // Address of the cover picture
+  width: number;
+  height: number;
+  duration: number; // Seconds
+  content: string;
+}
+
+/** A video with its markdown turned into HTML */
+export type VideoView = Omit<Video, "content"> & { html: string };
+
 /** Everything the windows show */
 export interface DesktopContent {
   about: PageView;
@@ -48,4 +64,5 @@ export interface DesktopContent {
   contact: PageView;
   privacy: PageView;
   projects: ProjectView[];
+  videos: PageView & { items: VideoView[] };
 }

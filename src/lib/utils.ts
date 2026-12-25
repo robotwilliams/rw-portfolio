@@ -18,3 +18,19 @@ export function splitCategories(category: string): string[] {
 export function isValidSlug(slug: unknown): slug is string {
   return typeof slug === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug);
 }
+
+// Seconds as minutes and seconds, like 1:05
+export function formatTime(seconds: number): string {
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+// A title as a file name, like "My Video!" to "my-video"
+export function slugify(title: string): string {
+  return title
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f']/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

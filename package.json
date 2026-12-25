@@ -16,6 +16,7 @@
     "@next/third-parties": "^16.5.1",
     "@types/mdast": "^4.0.4",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^3.0.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "gray-matter": "^4.0.3",

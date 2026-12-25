@@ -18,6 +18,7 @@ const NO_DETAILS = {
   setting: undefined,
   setting_value: undefined,
   source_window: undefined,
+  video: undefined,
   window_name: undefined,
 };
 

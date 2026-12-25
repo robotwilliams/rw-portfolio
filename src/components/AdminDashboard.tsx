@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import AdminPageEditor from "./AdminPageEditor";
 import AdminProjectEditor from "./AdminProjectEditor";
+import AdminVideoEditor from "./AdminVideoEditor";
+import type { Video } from "@/types";
 
 interface AdminDashboardProps {
   onLogout: () => void;
@@ -14,6 +16,7 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [pages] = useState([
     { name: "About", slug: "about" },
     { name: "Services", slug: "services" },
+    { name: "Videos", slug: "videos" },
     { name: "Contact", slug: "contact" },
     { name: "Privacy", slug: "privacy" },
   ]);
@@ -23,6 +26,9 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
   const [projects, setProjects] = useState<Array<{ slug: string; title?: string }>>([]);
   const [selectedPage, setSelectedPage] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  const [videos, setVideos] = useState<Video[]>([]);
+  const [selectedVideo, setSelectedVideo] = useState<Video | "new" | null>(null);
+  const [videoNote, setVideoNote] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -41,6 +47,24 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
     }
     loadProjects();
   }, []);
+
+  useEffect(() => {
+    fetch("/api/admin/videos", { credentials: "include" })
+      .then((res) => res.json())
+      .then((data) => data.success && setVideos(data.data))
+      .catch((error) => console.error("Error loading videos:", error));
+  }, []);
+
+  // The site keeps the old list until it redeploys, so this one is changed by hand
+  const replaceVideo = (slug: string, saved: Video[], note: string) => {
+    setVideos((prev) =>
+      [...saved, ...prev.filter((video) => video.slug !== slug)].sort((a, b) =>
+        b.date.localeCompare(a.date)
+      )
+    );
+    setSelectedVideo(null);
+    setVideoNote(`${note} The live site catches up after it redeploys, usually in 1-2 minutes.`);
+  };
 
   const handleSave = () => {
     // Refresh projects list after save
@@ -71,6 +95,18 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
         slug={selectedProject}
         onSave={handleSave}
         onCancel={() => setSelectedProject(null)}
+      />
+    );
+  }
+
+  if (selectedVideo) {
+    return (
+      <AdminVideoEditor
+        video={selectedVideo === "new" ? undefined : selectedVideo}
+        taken={videos.map(({ slug }) => slug)}
+        onSave={(video) => replaceVideo(video.slug, [video], `Saved "${video.title}".`)}
+        onDelete={(video) => replaceVideo(video.slug, [], `Deleted "${video.title}".`)}
+        onCancel={() => setSelectedVideo(null)}
       />
     );
   }
@@ -124,6 +160,36 @@ export default function AdminDashboard({ onLogout }: AdminDashboardProps) {
                   className="w-full text-left px-4 py-2 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors"
                 >
                   {page.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Videos Section */}
+          <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-semibold">Videos</h2>
+              <button
+                onClick={() => setSelectedVideo("new")}
+                className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+              >
+                Add Video
+              </button>
+            </div>
+            {videoNote && (
+              <p role="status" className="mb-4 p-3 bg-green-100 text-green-800 rounded-md">
+                {videoNote}
+              </p>
+            )}
+            <div className="space-y-2">
+              {videos.length === 0 && <p className="text-gray-500">No videos yet.</p>}
+              {videos.map((video) => (
+                <button
+                  key={video.slug}
+                  onClick={() => setSelectedVideo(video)}
+                  className="w-full text-left px-4 py-2 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors"
+                >
+                  {video.title}
                 </button>
               ))}
             </div>

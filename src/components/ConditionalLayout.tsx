@@ -26,6 +26,7 @@ export default function ConditionalLayout({
     "/about",
     "/work",
     "/services",
+    "/videos",
     "/contact",
     "/privacy",
     ...content.projects.map(({ slug }) => `/work/${slug}`),

@@ -139,7 +139,16 @@ export default function RetroWindow({
   };
 
   useEffect(() => {
-    const handleResize = () => setFrame(getDefaultFrame(index, size));
+    let screen = `${window.innerWidth} ${window.innerHeight}`;
+
+    // A video that fills the screen and comes back leaves the window as it was
+    const handleResize = () => {
+      if (document.fullscreenElement) return;
+
+      const next = `${window.innerWidth} ${window.innerHeight}`;
+      if (next !== screen) setFrame(getDefaultFrame(index, size));
+      screen = next;
+    };
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);

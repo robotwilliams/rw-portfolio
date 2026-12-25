@@ -1,4 +1,4 @@
-import { isValidSlug, splitCategories } from "@/lib/utils";
+import { formatTime, isValidSlug, slugify, splitCategories } from "@/lib/utils";
 
 describe("splitCategories", () => {
   it("splits on commas and trims", () => {
@@ -20,5 +20,17 @@ describe("isValidSlug", () => {
     (slug) => {
       expect(isValidSlug(slug)).toBe(false);
     }
+  );
+});
+
+describe("formatTime", () => {
+  it.each([[0, "0:00"], [9.9, "0:09"], [65, "1:05"], [600, "10:00"]])("%s is %s", (seconds, time) =>
+    expect(formatTime(seconds)).toBe(time)
+  );
+});
+
+describe("slugify", () => {
+  it.each([["My Clip!", "my-clip"], ["Rob's Café  2", "robs-cafe-2"], ["!!!", ""]])("%s is %s", (title, slug) =>
+    expect(slugify(title)).toBe(slug)
   );
 });

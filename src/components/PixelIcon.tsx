@@ -5,6 +5,7 @@ export type IconName =
   | "about"
   | "work"
   | "services"
+  | "videos"
   | "contact"
   | "folder"
   | "folder-open"

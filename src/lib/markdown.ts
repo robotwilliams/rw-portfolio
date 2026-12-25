@@ -8,7 +8,7 @@ import type { Root, Heading } from "mdast";
 
 const contentDirectory = path.join(process.cwd(), "content");
 
-import type { DesktopContent, PageView, PortfolioProject, ProjectImage } from "@/types";
+import type { DesktopContent, PageView, PortfolioProject, ProjectImage, Video } from "@/types";
 
 // Older projects list gallery images as plain paths
 function transformGalleryData(gallery: unknown): ProjectImage[] {
@@ -83,6 +83,21 @@ export function getPortfolioProject(slug: string): PortfolioProject | null {
   }
 }
 
+// Newest first. The folder is gone when there are no videos, because git drops empty folders.
+export function getAllVideos(): Video[] {
+  const folder = path.join(contentDirectory, "videos");
+  if (!fs.existsSync(folder)) return [];
+
+  return fs
+    .readdirSync(folder)
+    .filter((fileName) => fileName.endsWith(".md"))
+    .map((fileName) => {
+      const { data, content } = matter(fs.readFileSync(path.join(folder, fileName), "utf8"));
+      return { ...data, slug: fileName.replace(/\.md$/, ""), content } as Video;
+    })
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
 function shiftHeadings(levels: number) {
   return (tree: Root) =>
     visit(tree, "heading", (node: Heading) => {
@@ -109,5 +124,14 @@ export async function getDesktopContent(): Promise<DesktopContent> {
         html: await markdownToHtml(content, 2),
       })),
     ),
+    videos: {
+      ...(await getPage("videos")),
+      items: await Promise.all(
+        getAllVideos().map(async ({ content, ...video }) => ({
+          ...video,
+          html: await markdownToHtml(content, 2),
+        })),
+      ),
+    },
   };
 }

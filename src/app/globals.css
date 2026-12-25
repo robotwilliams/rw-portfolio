@@ -1505,14 +1505,21 @@
   }
 
   .page-header {
+    --icon: 64px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 24px;
     padding: 28px var(--gutter) 30px;
     border-bottom: 3px solid var(--purple);
     background:
       repeating-conic-gradient(var(--purple-light) 0 25%, transparent 0 50%) 0 100% / 4px 4px repeat-x,
       var(--lilac);
+  }
+
+  .page-header > .pixel-icon {
+    width: var(--icon);
+    height: var(--icon);
+    margin-top: calc(var(--icon) / -32 * var(--blank-rows));
   }
 
   .page-header h1,
@@ -1527,9 +1534,10 @@
     text-shadow: 2px 2px 0 var(--purple), 4px 4px 0 var(--purple-dark);
   }
 
-  /* Keeps the drop shadow inside the title's box */
+  /* Lifts the letters level with the icon, past the space the font keeps above
+     them, and keeps the drop shadow inside the title's box */
   .page-header h1 {
-    margin-left: 2px;
+    margin: calc(5px - 0.21em) 0 0 2px;
     padding: 0 4px 4px 0;
   }
 
@@ -1799,6 +1807,358 @@
     min-width: 120px;
     font-size: 16px;
     line-height: 1.4;
+  }
+
+  /* ========================================================================
+     Videos
+     The picture gives up height first, so it and the buttons always fit in the
+     window together. --around is everything above and below the picture.
+     ======================================================================== */
+
+  .window-content:has(.video-player) {
+    container-type: size;
+  }
+
+  .video-layout {
+    --around: 320px;
+    display: grid;
+    gap: 24px;
+  }
+
+  .video-player {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    margin: 3px;
+    background: var(--face);
+    box-shadow: var(--frame), 9px 9px 0 var(--ink);
+    container: player / inline-size;
+  }
+
+  .video-stage {
+    --focus: var(--sun);
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--ratio);
+    max-height: max(120px, 100cqb - var(--around));
+    background: repeating-conic-gradient(#2c2150 0 25%, var(--ink) 0 50%) 0 0 / 16px 16px;
+  }
+
+  .video-stage > * {
+    grid-area: 1 / 1;
+  }
+
+  .video-stage > video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .video-stage > :not(video) {
+    z-index: 1;
+  }
+
+  .video-start {
+    width: 72px;
+    height: 64px;
+    padding: 0;
+  }
+
+  .video-start > .pixel-icon {
+    width: 28px;
+    height: 28px;
+    filter: invert(1) brightness(2);
+  }
+
+  .video-problem {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    max-width: 320px;
+    padding: 12px;
+    background: var(--face);
+    box-shadow: var(--frame-thin);
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .video-deck {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 12px;
+    border-top: 3px solid var(--ink);
+    box-shadow: var(--bevel);
+  }
+
+  .video-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .video-extras {
+    margin-left: auto;
+  }
+
+  .video-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .video-time {
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* A sunken groove that fills with the same yellow blocks as the loading bar */
+  .video-slider {
+    --thumb: 16px;
+    height: 28px;
+    background: none;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .video-seek {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  .video-volume {
+    width: 88px;
+  }
+
+  .video-slider::-webkit-slider-runnable-track {
+    height: 16px;
+    border: 2px solid var(--ink);
+    background:
+      linear-gradient(90deg, transparent 6px, var(--ink) 0) 0 0 / 8px 100%,
+      linear-gradient(var(--sun-light) 4px, var(--sun) 0 8px, var(--sun-dark) 0) 0 0 /
+        calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--done)) 100% no-repeat,
+      var(--ink);
+    box-shadow: 2px 2px 0 var(--face-light), -2px -2px 0 var(--face-shadow);
+  }
+
+  .video-slider::-moz-range-track {
+    height: 12px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    box-shadow: 2px 2px 0 var(--face-light), -2px -2px 0 var(--face-shadow);
+  }
+
+  .video-slider::-moz-range-progress {
+    height: 12px;
+    background:
+      linear-gradient(90deg, transparent 6px, var(--ink) 0) 0 0 / 8px 100%,
+      linear-gradient(var(--sun-light) 4px, var(--sun) 0 8px, var(--sun-dark) 0);
+  }
+
+  .video-slider::-webkit-slider-thumb {
+    width: var(--thumb);
+    height: 28px;
+    margin-top: -8px;
+    border: 2px solid var(--ink);
+    background: var(--face);
+    box-shadow: var(--bevel);
+    appearance: none;
+  }
+
+  .video-slider::-moz-range-thumb {
+    width: 12px;
+    height: 24px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--face);
+    box-shadow: var(--bevel);
+  }
+
+  .video-slider[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .video-button:focus-visible {
+    outline-offset: -6px;
+  }
+
+  /* Easier to hit with a thumb. Phones set their own volume. */
+  @media (pointer: coarse) {
+    .video-slider {
+      height: 44px;
+      margin-block: -8px;
+    }
+
+    .video-volume {
+      display: none;
+    }
+  }
+
+  .video-player:fullscreen {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .video-player:fullscreen > .video-stage {
+    flex: 1;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .video-info > h2 {
+    margin-bottom: 10px;
+  }
+
+  .playlist {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 2px;
+  }
+
+  .playlist button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px;
+    background: var(--white);
+    box-shadow: var(--frame-thin), inset -2px -2px 0 var(--lilac-dark);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .playlist button:hover,
+  .playlist [aria-current="true"] {
+    background: var(--lilac);
+  }
+
+  .playlist [aria-current="true"] {
+    box-shadow: var(--frame-thin), inset 6px 0 0 var(--purple);
+    padding-left: 14px;
+  }
+
+  .playlist img {
+    flex: none;
+    width: 60px;
+    height: 45px;
+    background: var(--ink);
+    object-fit: contain;
+  }
+
+  .playlist-time {
+    margin-left: auto;
+    color: var(--ink-soft);
+  }
+
+  @container player (max-width: 519px) {
+    .video-volume,
+    .video-time > span {
+      display: none;
+    }
+
+    /* Shares its row with the time, and the buttons go below */
+    .video-seek {
+      flex-basis: calc(100% - 100px);
+    }
+  }
+
+  @container player (max-width: 349px) {
+    .video-stop {
+      display: none;
+    }
+  }
+
+  @container player (max-width: 267px) {
+    .video-deck {
+      gap: 8px 6px;
+      padding: 8px;
+    }
+
+    .video-mute {
+      display: none;
+    }
+  }
+
+  @container window (min-width: 900px) {
+    .video-layout {
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 32px;
+    }
+  }
+
+  /* Short windows save their height for the picture */
+  @container window (max-height: 700px) {
+    .page-header {
+      padding-block: 12px 14px;
+    }
+
+    .page-header {
+      --icon: 48px;
+    }
+
+    .page-header h1 {
+      font-size: 34px;
+    }
+
+    .page-header p {
+      margin-top: 4px;
+      font-size: 18px;
+    }
+
+    .page-body {
+      padding-top: 20px;
+    }
+
+    .video-layout {
+      --around: 252px;
+    }
+  }
+
+  /* The narrow header and buttons stack, so they take more */
+  @container window (max-width: 590px) and (max-height: 700px) {
+    .video-layout {
+      --around: 312px;
+    }
+  }
+
+  /* A phone on its side. The title bar already says Videos. */
+  @container window (max-height: 300px) and (min-width: 480px) {
+    .page-header {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    .page-body {
+      padding-top: 8px;
+    }
+
+    .video-layout {
+      --around: 88px;
+    }
+
+    .video-deck {
+      flex-wrap: nowrap;
+      padding: 6px 12px;
+    }
+
+    .video-seek {
+      flex: 1 1 0;
+    }
+
+    .video-volume,
+    .video-time > span {
+      display: none;
+    }
   }
 
   .copy-email {
@@ -2243,9 +2603,8 @@
       text-shadow: 2px 2px 0 var(--purple), 3px 3px 0 var(--purple-dark);
     }
 
-    .page-header .pixel-icon {
-      width: 48px;
-      height: 48px;
+    .page-header {
+      --icon: 48px;
     }
   }
 
@@ -2426,10 +2785,12 @@
   }
 
   /* Keeps the column of icons above the taskbar */
-  @media (min-width: 640px) and (min-height: 481px) and (max-height: 600px) {
+  @media (min-width: 640px) and (min-height: 481px) and (max-height: 740px) {
     .desktop-icons {
       top: 8px;
+      flex-wrap: wrap;
       gap: 4px;
+      max-height: calc(100% - var(--taskbar-height) - 16px);
     }
 
     .desktop-icon {
@@ -2438,14 +2799,34 @@
     }
   }
 
-  @media (max-width: 359px) {
+  /* Five icons share the width of a phone */
+  @media (max-width: 639px) {
+    .desktop-icons {
+      right: max(8px, env(safe-area-inset-right));
+      gap: 0;
+    }
+
     .desktop-icon {
+      flex: 1 1 0;
+      min-width: 0;
       padding-inline: 0;
     }
 
     .icon-label {
-      padding-inline: 6px;
-      font-size: 18px;
+      padding-inline: 4px;
+      font-size: 19px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .desktop-icon > .pixel-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .icon-label {
+      padding-inline: 1px;
+      font-size: 17px;
     }
   }
 
@@ -2473,15 +2854,6 @@
       width: 10px;
       height: 10px;
       background-image: url("/images/frames/crt-corner-10.svg");
-    }
-
-    .desktop-icons {
-      right: max(8px, env(safe-area-inset-right));
-      justify-content: space-around;
-    }
-
-    .desktop-icon {
-      width: min(112px, 24vw);
     }
 
     .sky-orb {
@@ -2570,9 +2942,8 @@
       padding-block: 20px 22px;
     }
 
-    .page-header .pixel-icon {
-      width: 48px;
-      height: 48px;
+    .page-header {
+      --icon: 48px;
     }
 
     .page-header > div {

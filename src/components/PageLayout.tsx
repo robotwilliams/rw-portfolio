@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import PixelIcon, { type IconName } from "./PixelIcon";
 import { vintageButtonClass } from "./VintageButton";
 
@@ -9,11 +9,23 @@ interface PageLayoutProps {
   children: ReactNode;
 }
 
+// Empty pixel rows above the art in these sprites. The header takes them off,
+// so the top of every icon lines up with the top of the title.
+const BLANK_ROWS: Partial<Record<IconName, number>> = {
+  about: 2,
+  services: 6,
+  contact: 1,
+  "folder-open": 3,
+};
+
 // The header and body that every window page shares
 export default function PageLayout({ title, description, icon, children }: PageLayoutProps) {
   return (
     <>
-      <header className="page-header">
+      <header
+        className="page-header"
+        style={{ "--blank-rows": BLANK_ROWS[icon] ?? 0 } as CSSProperties}
+      >
         <PixelIcon name={icon} size={64} />
         <div>
           <h1>{title}</h1>
