@@ -356,6 +356,7 @@ Every address has its own title and description in its `page.tsx`. Project pages
 - Old blog addresses under `/posts/` from the site before this one send people to Work for good (`redirects` in `next.config.js`), so links out there still land somewhere.
 - `JsonLd.tsx` describes the site, each video and me in the format search engines read. Keep it to things the site already says.
 - `opengraph-image.png` beside a page is the picture people see when they share the link.
+- `favicon.ico`, `icon.png` and `apple-icon.png` in `src/app` are the logo in browser tabs, search results and on iPhones. `src/app/manifest.ts` is what Android and desktop browsers use when somebody saves the site as an app. Its larger logos are `rw-logo.png` and `rw-logo-maskable.png` in `public/images`. If the logo changes, replace all five.
 - `public/f9b99413f508a2a78d49eb63fbed5966.txt` is the IndexNow key. It lets the site tell Bing, Yandex and others about changed pages. Keep the file name and its contents the same.
 
 ## Counting visits
