@@ -1840,6 +1840,7 @@
     position: relative;
     display: grid;
     place-items: center;
+    width: 100%; /* Some browsers shrink it with the height otherwise */
     aspect-ratio: var(--ratio);
     max-height: max(120px, 100cqb - var(--around));
     background: repeating-conic-gradient(#2c2150 0 25%, var(--ink) 0 50%) 0 0 / 16px 16px;

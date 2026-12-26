@@ -8,4 +8,4 @@ height: 720
 duration: 34.7
 ---
 
-A punch bowl, a few glasses and one glowing egg. It gets creamy, then eggsistential.
+Creamy and eggsistential.
