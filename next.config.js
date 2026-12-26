@@ -20,12 +20,19 @@ const nextConfig = {
   // images: {
   //   domains: ['example.com'],
   // },
-  // Blog posts from the old site still get visits
   async redirects() {
     return [
+      // Blog posts from the old site still get visits
       {
         source: '/posts/:path*',
         destination: '/work',
+        permanent: true,
+      },
+      // Vercel's own address would show a second copy of the site
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'rw-portfolio-ten.vercel.app' }],
+        destination: 'https://robotwilliams.com/:path*',
         permanent: true,
       },
     ];

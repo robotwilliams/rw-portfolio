@@ -354,6 +354,7 @@ Every address has its own title and description in its `page.tsx`. Project pages
 - `src/app/sitemap.ts` lists the main pages and Privacy.
 - `src/app/robots.ts` points search engines at the sitemap.
 - Old blog addresses under `/posts/` from the site before this one send people to Work for good (`redirects` in `next.config.js`), so links out there still land somewhere.
+- Vercel gives every site its own address too. That one sends people to robotwilliams.com, so there is only one copy of the site for search engines to find.
 - `JsonLd.tsx` describes the site, each video and me in the format search engines read. Keep it to things the site already says.
 - `opengraph-image.png` beside a page is the picture people see when they share the link.
 - `favicon.ico`, `icon.png` and `apple-icon.png` in `src/app` are the logo in browser tabs, search results and on iPhones. `src/app/manifest.ts` is what Android and desktop browsers use when somebody saves the site as an app. Its larger logos are `rw-logo.png` and `rw-logo-maskable.png` in `public/images`. If the logo changes, replace all five.
