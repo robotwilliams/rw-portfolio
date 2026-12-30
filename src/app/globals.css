@@ -1360,7 +1360,7 @@
 
   .clock {
     gap: 6px;
-    height: 34px;
+    height: 30px;
     padding: 0 8px;
     font-size: 20px;
   }
@@ -1377,7 +1377,7 @@
     letter-spacing: 0;
     text-align: left;
     /* Digital-7 ink sits high in the em box */
-    transform: translateY(2px);
+    transform: translateY(1px);
   }
 
   .os-menu {
@@ -1915,6 +1915,7 @@
 
   .video-time {
     gap: 8px;
+    padding-top: 4px; /* Digital-7 ink sits high in the em box */
     letter-spacing: 1px;
   }
 
@@ -2606,6 +2607,12 @@
 
     .page-header {
       --icon: 48px;
+      align-items: center;
+    }
+
+    .page-header > .pixel-icon,
+    .page-header h1 {
+      margin-top: 0;
     }
   }
 
@@ -3002,7 +3009,7 @@
     .clock {
       padding: 0 6px;
       font-size: 18px;
-      height: 32px;
+      height: 26px;
       gap: 5px;
     }
   }
